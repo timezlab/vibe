@@ -3,9 +3,9 @@
 Always-on rule packs: short, normative constraints an agent follows in
 every session — the "what". Deep guidance — the "how" — lives in skills,
 loaded on demand (for these packs: the `coding-style`, `security-audit`,
-and `debugging` skills). Rules stay thin because every always-loaded line
-competes with
-the task's own context. Rules are also only *context* — deterministic
+and `debugging` skills, plus `explaining`, `reporting`, `giving-feedback`,
+and `tutoring` for communication). Rules stay thin because every
+always-loaded line competes with the task's own context. Rules are also only *context* — deterministic
 enforcement of the security rules lives in `hooks/security/`.
 
 ## Layout and precedence
@@ -19,10 +19,12 @@ rules/
 ```
 
 Topics per pack: `coding-style` (how code reads), `security` (what's
-safe), and `agent-behavior` (how the agent acts — scope, honesty,
-how it proposes and explains, convention-following). `agent-behavior`
-is common-only: conduct doesn't vary by language, so there's no
-per-language override to write.
+safe), `agent-behavior` (how the agent acts — scope, honesty, what it
+proposes, convention-following), and `communication` (how it writes to
+the person — answer first, stated certainty, warnings before risky steps,
+readback before large work). `agent-behavior` and `communication` are
+common-only: conduct and wording don't vary by programming language, so
+there's no per-language override to write.
 
 - Language packs open with an "extends" line and only add or override.
   Where a language file conflicts with common, the language file wins —
@@ -52,4 +54,5 @@ prohibition teaches nothing and gets ignored. A new *topic* (like
 `agent-behavior`) is a common-only file unless the constraint genuinely
 differs by language. Format decision:
 [ADR 0007](../docs/decisions/0007-adopt-claude-native-rule-packs.md);
-security layering: [ADR 0008](../docs/decisions/0008-adopt-a-layered-security-harness.md).
+security layering: [ADR 0008](../docs/decisions/0008-adopt-a-layered-security-harness.md);
+communication layering: [ADR 0010](../docs/decisions/0010-adopt-a-communication-harness.md).
