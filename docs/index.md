@@ -26,6 +26,7 @@ Navigation only — content lives in the linked documents.
 - [0007 — Claude-native Markdown rule packs](decisions/0007-adopt-claude-native-rule-packs.md) — `rules/<pack>/*.md` with `paths:` scoping; thin rules, deep companion skill.
 - [0008 — Layered security harness](decisions/0008-adopt-a-layered-security-harness.md) — security rules + `security-audit` skill + reviewer agent + fail-closed hooks; live OSV checks over IOC lists.
 - [0009 — Debugging/RCA harness](decisions/0009-adopt-a-debugging-rca-harness.md) — debugging floor rules + `debugging` skill + fresh-context `root-cause-analyst` lane; deliberately no hooks layer.
+- [0010 — Communication harness](decisions/0010-adopt-a-communication-harness.md) — *proposed*: `communication` rule floor + `explaining` / `reporting` / `giving-feedback` / `tutoring` skills; language-neutral bodies with per-language references; standards cited, never ported.
 
 ## Reference
 
