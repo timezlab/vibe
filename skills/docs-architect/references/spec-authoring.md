@@ -6,7 +6,7 @@ Spec Kit generates the scaffolding; this reference governs what makes the conten
 1. The executable-spec checklist (spec.md)
 2. Committable-unit rule (tasks.md)
 3. Banned phrasings
-4. Observable done conditions
+4. Observable done conditions (requirement sentences, requirement keywords, details the request did not give)
 5. Status lifecycle
 6. Tech debt entries
 7. Work bigger than one feature
@@ -18,10 +18,10 @@ Spec Kit generates the scaffolding; this reference governs what makes the conten
 A spec must answer the questions implementation would otherwise answer by accident. Before accepting a `spec.md` (generated or hand-written), check:
 
 - [ ] **Concrete scope** — not "improve UX" or "support auth"; named behaviors, endpoints, screens
-- [ ] **Observable acceptance criteria** — verifiable by reading code or running a command
+- [ ] **Observable acceptance criteria** — verifiable by reading code or running a command; each requirement names its trigger and its response (§4)
 - [ ] **Non-goals are non-empty** — even small features name 1–2 things deliberately not done; empty non-goals = unchecked scope creep
 - [ ] **Named users/callers/systems affected**
-- [ ] **Open questions separated from settled decisions** — no hidden policy inside code examples
+- [ ] **Open questions separated from settled decisions** — no hidden policy inside code examples; a value the request did not give is marked or listed as an assumption (§4)
 - [ ] **No "TBD", "etc.", "and more"**
 
 If a reviewer could interpret the spec in two materially different ways, it is not ready — that's what `/speckit.clarify` is for.
@@ -66,6 +66,40 @@ General rule: if the task could mean five things to five agents, it's a topic, n
 ## 4. Observable done conditions
 
 "Implement auth" is not a done condition. "`POST /login` returns a JWT on valid creds; integration test passes" is. Observable = another agent can verify by reading code or running a command, without asking the author.
+
+### Requirement sentences: when, then what
+
+A requirement that names no trigger is the usual source of two readings ("the system locks the account" — after what, and for how long?). Give each functional requirement the clause order of EARS (Easy Approach to Requirements Syntax): the state and the trigger first, then one system and one observable response.
+
+| Pattern | Shape | Example |
+|---------|-------|---------|
+| Always true | The `<system>` MUST `<response>` | The API MUST return errors as `{"error": {"code", "message"}}`. |
+| Event | WHEN `<trigger>`, the `<system>` MUST `<response>` | WHEN a login fails for the fifth time within 15 minutes from one IP, the API MUST return 429 with a `Retry-After` header. |
+| State | WHILE `<state>`, the `<system>` MUST `<response>` | WHILE an account is locked, the API MUST reject logins without checking the password. |
+| Optional feature | WHERE `<feature is present>`, the `<system>` MUST `<response>` | WHERE SSO is enabled for the tenant, the login page MUST hide the password form. |
+| Unwanted behaviour | IF `<condition>`, THEN the `<system>` MUST `<response>` | IF Redis is unreachable, THEN the API MUST fail the login closed with 503. |
+
+Patterns combine in that order: `WHILE <state>, WHEN <trigger>, the <system> MUST <response>`. Write the unwanted-behaviour lines deliberately — they are the ones a spec forgets and an implementation then decides by accident.
+
+Spec Kit's template words requirements as "System MUST …" and scenarios as Given / When / Then. Keep both: EARS shapes the `FR-NNN` lines (EARS itself says SHALL; use the template's MUST so one spec has one keyword), and Given / When / Then stays for the acceptance scenarios that test them.
+
+### Requirement keywords
+
+MUST, SHOULD, and MAY carry their RFC 2119 meaning only in capitals (RFC 8174); in lower case they are ordinary words. So:
+
+- **MUST / MUST NOT** — acceptance depends on it. Each one needs a check someone can run.
+- **SHOULD / SHOULD NOT** — expected, with a named case where doing otherwise is acceptable. A SHOULD with no stated exception is a MUST or an opinion; decide which.
+- **MAY** — permitted, not required. Use it only where a reader would otherwise assume the thing is forbidden or required.
+- One keyword per requirement, and none in narrative prose — capitals everywhere stop meaning anything.
+
+A keyword marks how binding a requirement is; it does not make the requirement testable. The trigger, the threshold, and the handling of each edge case do that.
+
+### Details the request did not give
+
+A requirement often needs a value the request never stated: a threshold, a lifetime, a limit, what a second attempt does. Written straight into the line, a value you chose reads exactly like one the user gave, and nobody reviews it. Spec Kit's template has two places for such a detail; use them even when you draft only part of a spec:
+
+- **It changes scope, security, or what the user sees, and no default is clearly reasonable** → leave it open inside the line: "WHEN a login fails for the fifth time within [NEEDS CLARIFICATION: window not specified] from one IP, the API MUST return 429." Spec Kit caps these markers at three per spec and `/speckit.clarify` resolves them, so keep them for the decisions that matter.
+- **A reasonable default exists** → write the value into the requirement and list it under `## Assumptions` with the requirement's number: "FR-003: the lock lasts 15 minutes — the request gave no duration." When you draft only some sections, add that list below them.
 
 ## 5. Status lifecycle
 

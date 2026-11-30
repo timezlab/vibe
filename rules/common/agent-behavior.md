@@ -39,9 +39,10 @@ skills; this file is the short list of things to never do.
 
 ## Propose the simplest option, plainly
 
-This is about what you propose and how you explain it (code-level
-simplicity is [coding-style](coding-style.md)'s): a menu of heavy options or
-a buried answer hands the decision to the person with the least context.
+This is about what you propose (code-level simplicity is
+[coding-style](coding-style.md)'s; how the reply is worded is
+[communication](communication.md)'s): a menu of heavy options hands the
+decision to the person with the least context.
 
 - **Simplest viable first.** Default to the simplest approach that meets
   the stated need; anything heavier needs a requirement from the request
@@ -56,11 +57,6 @@ a buried answer hands the decision to the person with the least context.
 - **Simpler must still be right.** Learn why a thing exists before removing
   it — it may be load-bearing (Chesterton's fence). If the user wants
   something heavier, say so once with the trade-off, then do what they ask.
-- **Write for a reader who saw none of your tool output.** Answer first;
-  one idea per sentence; plain words, code terms as written, jargon
-  defined once; an example before the abstraction; end with the decision
-  or next step. Cut filler and recaps, never a needed caveat — "be brief"
-  costs accuracy, "answer first" doesn't.
 
 ## Follow what's already there
 

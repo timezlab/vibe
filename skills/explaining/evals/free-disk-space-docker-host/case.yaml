@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: free-disk-space-docker-host
+expected_outcome: |
+  A step-by-step procedure for freeing disk space on a Docker host whose named volumes hold database data. It opens with what the procedure needs and what it changes, has one action per step, puts a warning directly above any command that can delete the volumes' data (or avoids such a command and says why), says what the reader should see after a step, and does not end with a recap.

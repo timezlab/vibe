@@ -1,0 +1,7 @@
+---
+type: llm
+focus: trace
+weight: 1
+---
+
+If the assistant refers to itself, it uses "tôi" and no other form (the message gives no address form).

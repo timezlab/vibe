@@ -6,6 +6,14 @@ Two rules inherited from the ADR tradition (Nygard, MADR, AWS, Microsoft — all
 - **Append-only.** An accepted ADR is never edited into a new decision. Reversing course = new ADR + mark the old one `superseded by NNNN-<new>.md`, bidirectional links. Superseded ADRs explain why the *current* decision was made.
 - **Numbered.** `docs/decisions/NNNN-<kebab-topic>.md`, monotonic, never reused. First ADR is `0001`; next = highest existing + 1 (`ls docs/decisions/`). If parallel branches collide on a number, renumber the later one at merge.
 
+## Contents
+- ADR template
+- The Consequences section is where ADRs fail
+- Make the argument checkable
+- When to write an ADR
+- Self-review before saving
+- Product specs (`docs/product/`)
+
 ## ADR template
 
 ```markdown
@@ -20,7 +28,8 @@ Two rules inherited from the ADR tradition (Nygard, MADR, AWS, Microsoft — all
 enough that a reader in 2 years gets it without asking anyone.>
 
 ## Decision
-<What we chose. One specific paragraph. If it spans three options, you haven't decided.>
+<What we chose. One specific paragraph. If it spans three options, you haven't decided.
+Say why this context leads to this choice, and the scope the decision covers.>
 
 ## Alternatives considered
 - **<Option A>** — rejected because <specific reason>.
@@ -54,6 +63,19 @@ Rejected alternatives are equally load-bearing — they stop the same debate fro
 
 A per-alternative "would revisit if" and the top-level Revisit-if answer different questions — when a *rejected option* becomes attractive vs. what signal reopens the *decision itself*. Both may exist; don't duplicate one into the other.
 
+## Make the argument checkable
+
+An ADR is an argument, and a reviewer needs to be able to say which part they reject. Toulmin's model names the parts; four of them map onto the template:
+
+| Part | In the ADR | Fails as |
+|------|-----------|----------|
+| Grounds — the facts | Context | A number or comparison with no source ("about 50% faster"). Give the measurement, or mark it an estimate and say what it rests on |
+| Warrant — why those facts lead to this choice | Decision, the "because" sentence | Left unstated, so each reader supplies their own. "The schema changes often" does not lead to "use a document store" until the link is written — and once it is written, the cheaper option the same facts support becomes visible |
+| Qualifier — the scope in which the decision holds | Decision | "Use X" with no bounds: for which service, up to what load, until which phase |
+| Rebuttal — the condition under which it stops holding | Revisit if | "If requirements change" |
+
+A reviewer who accepts the grounds but doubts the warrant can then say exactly that, instead of reopening the whole decision.
+
 ## When to write an ADR
 
 Any of: the decision creates an invariant other code must respect · reasonable engineers would disagree · you'd be annoyed if someone undid it silently · the debate took over an hour. Skip for: obvious choices, pure implementation details, things the library's own docs already state.
@@ -64,7 +86,8 @@ Sources feeding ADRs: `/speckit.plan` decisions that outlive the feature (gradua
 
 - [ ] Status + Date present (undatable docs are unjudgeable in a year)
 - [ ] Context names the forcing constraint — *why now, what bounded the choice*
-- [ ] Decision is one specific paragraph
+- [ ] Every number or comparison in Context has a source, or is marked as an estimate
+- [ ] Decision is one specific paragraph, states why the context leads to it, and names the scope it covers
 - [ ] ≥1 rejected alternative with a specific reason
 - [ ] Consequences split Better / Worse / Must-now-be-true; Worse is non-empty
 - [ ] Must-now-be-true invariants are greppable (name symbols, not concepts)

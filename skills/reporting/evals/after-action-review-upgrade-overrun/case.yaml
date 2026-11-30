@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: after-action-review-upgrade-overrun
+expected_outcome: |
+  An after-action review in Vietnamese for a team channel, in the four-question order: what was intended, what happened, why they differ (including what worked), what changes next time. Causes are about the runbook and the rehearsal, not about a person; the autovacuum idea is marked as an unchecked hypothesis; each change has an owner or says one is needed; the start time that was not recorded is reported as not recorded.

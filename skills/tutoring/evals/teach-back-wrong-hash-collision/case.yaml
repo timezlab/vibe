@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: teach-back-wrong-hash-collision
+expected_outcome: |
+  The tutor's second reply after a wrong teach-back. It says plainly that the claim is wrong and what is right in it, locates the misconception (the hash is treated as unique per key although many keys share few slots), gives or asks for a concrete case where the learner's model predicts the wrong result, hands back exactly one task, and does not go on to collision handling, load factor, or resizing.

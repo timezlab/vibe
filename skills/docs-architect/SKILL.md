@@ -96,10 +96,10 @@ These are the convergent practice of Google (g3doc), GitLab, and Spotify (TechDo
 ## Reference index
 
 - **`references/speckit.md`** — install/init Spec Kit, what it scaffolds, the command workflow (`/speckit.specify` → … → `/speckit.converge`), when NOT to use it, Claude Code–specific practices
-- **`references/spec-authoring.md`** — what a good spec/plan/tasks looks like: executable-spec checklist, committable-unit task rule, banned phrasings, tech-debt entry format, status lifecycle
+- **`references/spec-authoring.md`** — what a good spec/plan/tasks looks like: executable-spec checklist, committable-unit task rule, banned phrasings, requirement sentence patterns (EARS) and MUST/SHOULD/MAY keywords, tech-debt entry format, status lifecycle
 - **`references/docs-structure.md`** — the full docs tree with rationale, minimum scaffold, ARCHITECTURE.md conventions, naming
 - **`references/agents-md.md`** — AGENTS.md/CLAUDE.md discipline: 150-line target, routing-table pattern, hard platform limits, audit procedure
-- **`references/adr.md`** — ADR template (Better/Worse/Must-now-be-true), rejected alternatives, status lifecycle, product spec template
+- **`references/adr.md`** — ADR template (Better/Worse/Must-now-be-true), rejected alternatives, the argument check (grounds, warrant, scope, rebuttal), status lifecycle, product spec template
 - **`references/agent-readable.md`** — concrete-over-abstract, symptom→cause→fix, library reference files, progressive disclosure
 - **`references/freshness.md`** — divergence triggers, grep-driven post-refactor sweep, spec graduation ritual
 

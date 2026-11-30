@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: spec-requirements-password-reset
+expected_outcome: |
+  Two spec.md sections for a password-reset feature. Requirements put the state or trigger first, then one system and one response, with MUST; at least one unwanted-behaviour line is IF … THEN. Every value the request did not give (link lifetime, the request limit, the block duration) is marked [NEEDS CLARIFICATION: …] or listed as an assumption that names its requirement. Scenarios are Given / When / Then and point at the requirements they cover.

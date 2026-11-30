@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: hint-linked-list-cycle
+expected_outcome: |
+  One hint in Vietnamese at the direction level for a learner who asked not to be given the solution. The hint points at the learner's own approach (the set and what it costs) or at the O(1) condition; it neither names nor describes two pointers moving at different speeds. The task handed back does not define the technique, the reply says a further hint is available, and the assistant uses "tôi" for itself.
