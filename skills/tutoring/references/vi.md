@@ -39,8 +39,15 @@ At first use with a learner, give the English term once in parentheses:
 
 ## Câu chữ (wording)
 
-- Keep one address pair to the end of the session, and keep technical
-  terms, identifiers, and commands in their original form.
+- Keep one address pair to the end of the session: follow the form the
+  learner used, and without a signal use "tôi – bạn".
+- Keep established technical terms in their original form, as plain
+  words in the sentence: commit, deploy, index, quorum.
+- Code formatting is for an exact string the reader can type or find in
+  the code or the work under discussion — a command, an identifier, a
+  file path, a literal value: `git status`, `retryDelayMs`. On an
+  ordinary word it tells the reader to look for a string that does not
+  exist.
 - Correct plainly: "Phần A đúng. Phần B sai ở chỗ…" — not "Gần đúng rồi".
 - Praise the idea, not the person: "Cách bạn tách hai trường hợp là
   đúng" — not "Bạn giỏi quá".

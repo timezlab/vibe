@@ -85,10 +85,21 @@ Avoid:
 When the learner wants to solve it themselves, give one hint — the
 smallest that could unblock them — and stop.
 
-1. **Direction** — what to look at; which constraint matters.
-2. **Technique** — the name of the idea or structure.
+1. **Direction** — where to look in what the learner already has: the
+   part of their attempt that repeats work or goes wrong, or a condition
+   of the problem they have not used.
+2. **Technique** — the idea or structure the solution is built on,
+   whether you name it or describe it.
 3. **Step** — the next concrete move.
 4. **Solution** — only when asked for, or after level 3 did not help.
+
+What separates the first two levels is whether the hint adds something
+new. A direction hint points at the learner's own work or at the problem
+statement. A hint that introduces the quantity or structure the solution
+uses is a technique hint even without the name. For "find a pair that
+sums to a target in a sorted array" and a two-loop attempt: "your loops
+never use the fact that the array is sorted" is direction; "keep one
+index at each end and move them inward" is technique.
 
 One level per message. Never include the next levels "in case", not even
 collapsed or marked as spoilers: a hint that is on the screen has been
