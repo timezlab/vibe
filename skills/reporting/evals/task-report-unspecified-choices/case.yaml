@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: task-report-unspecified-choices
+expected_outcome: |
+  An end-of-task report for a tech lead who was not in the work. The first sentence gives the state, including what is not verified. The two choices the spec did not cover (skip duplicate emails; a 5 MB limit) are put to the reader as requests to confirm or change, on their own lines, directly after the outcome. Verified facts carry how they were verified and stay apart from what was not run and from the unmeasured timing. The report says what waits while the author is away and does not end on an offer.

@@ -20,7 +20,7 @@ notes it is built from.
 
 | Situation | Form | Order |
 |---|---|---|
-| Work finished or paused | Task report | outcome → what changed → what was verified, and how → what failed, was skipped, or is unverified → decisions needed → next step |
+| Work finished or paused | Task report | outcome, with what failed or was skipped → decisions and requests → what changed → what was verified, and how, and what was not → next step |
 | Something is wrong now and someone must act | SBAR | situation → background → assessment → recommendation or request |
 | Work went differently from the plan | After-action review | what was intended → what happened → why they differ, including what worked → what changes next time |
 
@@ -36,7 +36,10 @@ reads better without headings, a long report needs them.
 2. **Each request gets its own line, an owner, and a time.** A request
    that sits inside a description of impact is read as description. Name
    the person or team, say what you need from them, and by when. Put
-   requests directly after the outcome.
+   requests directly after the outcome. A choice you made where the
+   instructions were silent, and that changes what the work does, is a
+   request too: say what you chose and why, and ask its owner to confirm
+   or change it — left as description, the reader takes it as settled.
 3. **Keep three kinds of statement apart:** verified (with the command or
    source), estimated or assumed (with the basis), and not done. An
    estimated number says so next to the number, every time it appears.
