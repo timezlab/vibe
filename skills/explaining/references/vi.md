@@ -19,8 +19,13 @@ adopted (see MAINTENANCE.md).
 
 ## Thuật ngữ (terms)
 
-- Keep established technical terms, identifiers, and commands in their
-  original form: `commit`, `layout`, `quorum`, `idempotent`.
+- Keep established technical terms in their original form, as plain
+  words in the sentence: commit, deploy, index, quorum.
+- Code formatting is for an exact string the reader can type or find in
+  the code or the work under discussion — a command, an identifier, a
+  file path, a literal value: `git status`, `retryDelayMs`. On an
+  ordinary word it tells the reader to look for a string that does not
+  exist.
 - One name per thing also holds across languages: do not alternate
   "layout" and "dàn trang" for the same thing. Pick one. Gloss the other
   once, in parentheses, at first use: "idempotent (gọi nhiều lần vẫn cho

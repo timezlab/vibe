@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: index-why-not-every-column
+expected_outcome: |
+  A short explanation in Vietnamese for a data analyst. The reason not to index every column (each index costs on every write and takes storage) carries the explanation; an index is tied to something the analyst already uses; one worked example with concrete values comes before the general rule; advanced material is at most one closing line. The reply follows the user's own address form ("mình"), and code formatting is kept for exact strings.
