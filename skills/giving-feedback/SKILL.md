@@ -32,7 +32,10 @@ Two classes, never mixed:
 
 - **Must fix** — a warning. Correctness, data loss, security, a broken
   contract. The work should not ship, or the plan should not run, until
-  it is resolved.
+  it is resolved. An item that blocks unless something you cannot see
+  clears it belongs here too, with the condition stated ("blocks unless
+  the migration has already run on staging"): the author then knows it
+  stands until they answer.
 - **Advice** — worth considering. The author may decline.
 
 Raise every must-fix. Among advice, raise the few with the highest
@@ -66,6 +69,9 @@ Where you do not know why the author did something and the answer would
 change your judgement, ask one real question. A question is real only if
 more than one answer is acceptable to you; "why didn't you use X?" with
 one right answer is a criticism in disguise — state it as a finding.
+When the answer decides whether an item blocks, put the question inside
+that must-fix item; the closing questions are the ones whose answers
+change nothing about what blocks.
 
 ## 4. Say what works
 
