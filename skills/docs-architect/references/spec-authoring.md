@@ -6,7 +6,7 @@ Spec Kit generates the scaffolding; this reference governs what makes the conten
 1. The executable-spec checklist (spec.md)
 2. Committable-unit rule (tasks.md)
 3. Banned phrasings
-4. Observable done conditions (requirement sentences, requirement keywords)
+4. Observable done conditions (requirement sentences, requirement keywords, details the request did not give)
 5. Status lifecycle
 6. Tech debt entries
 7. Work bigger than one feature
@@ -21,7 +21,7 @@ A spec must answer the questions implementation would otherwise answer by accide
 - [ ] **Observable acceptance criteria** — verifiable by reading code or running a command; each requirement names its trigger and its response (§4)
 - [ ] **Non-goals are non-empty** — even small features name 1–2 things deliberately not done; empty non-goals = unchecked scope creep
 - [ ] **Named users/callers/systems affected**
-- [ ] **Open questions separated from settled decisions** — no hidden policy inside code examples
+- [ ] **Open questions separated from settled decisions** — no hidden policy inside code examples; a value the request did not give is marked or listed as an assumption (§4)
 - [ ] **No "TBD", "etc.", "and more"**
 
 If a reviewer could interpret the spec in two materially different ways, it is not ready — that's what `/speckit.clarify` is for.
@@ -93,6 +93,13 @@ MUST, SHOULD, and MAY carry their RFC 2119 meaning only in capitals (RFC 8174); 
 - One keyword per requirement, and none in narrative prose — capitals everywhere stop meaning anything.
 
 A keyword marks how binding a requirement is; it does not make the requirement testable. The trigger, the threshold, and the handling of each edge case do that.
+
+### Details the request did not give
+
+A requirement often needs a value the request never stated: a threshold, a lifetime, a limit, what a second attempt does. Written straight into the line, a value you chose reads exactly like one the user gave, and nobody reviews it. Spec Kit's template has two places for such a detail; use them even when you draft only part of a spec:
+
+- **It changes scope, security, or what the user sees, and no default is clearly reasonable** → leave it open inside the line: "WHEN a login fails for the fifth time within [NEEDS CLARIFICATION: window not specified] from one IP, the API MUST return 429." Spec Kit caps these markers at three per spec and `/speckit.clarify` resolves them, so keep them for the decisions that matter.
+- **A reasonable default exists** → write the value into the requirement and list it under `## Assumptions` with the requirement's number: "FR-003: the lock lasts 15 minutes — the request gave no duration." When you draft only some sections, add that list below them.
 
 ## 5. Status lifecycle
 
