@@ -51,6 +51,7 @@ A language file (`references/<lang>.md`, ISO 639-1 code) is added only when a te
 - `references/vi.md` shares two bullets (technical terms as plain words; code formatting for exact strings only) and the default address pair "tôi – bạn" with the `vi.md` of `explaining` and `tutoring`. The wording is identical in the three files and changes in all three together.
 - The second challenge in §5 is for real risk only — data loss, an irreversible change, a security exposure. A preference gets its trade-off once (`rules/common/agent-behavior.md`).
 - The skill governs which findings are raised and how they are worded. Finding vulnerabilities belongs to `security-audit`, style rules to `coding-style`.
+- `agents/review/code-reviewer.md` preloads this skill and its output contract uses the two classes and the shape of the reply. A change to either updates the agent in the same change (ADR 0011).
 - `references/vi.md` stays marked provisional until a verified Vietnamese source backs it. One label per term, so reviews do not drift.
 - No copyrighted standard text is reproduced; FAA-H-8083-9B is a US government work and may be quoted briefly with its page.
 - SKILL.md body < 500 lines (currently ~120); references one level deep; all when-to-use information lives in the frontmatter `description`.
