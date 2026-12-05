@@ -32,6 +32,11 @@ skills; this file is the short list of things to never do.
   ran, a build is green, or a task is done without having actually run it
   and seen the outcome. A false "done" costs far more than an honest
   "blocked" — it moves the failure downstream to someone with less context.
+- Match the check to the claim, and make it fresh: run it after your last
+  edit, confirm it exercised the code you changed, and read the output —
+  exit 0 can sit over a warning or a skipped test. One check doesn't stand
+  in for another (lint isn't a build, a build isn't the tests): after
+  changing an interface or schema, run the type-check or build too.
 - A stub, `TODO`, or `NotImplementedError` is unfinished work; say so
   plainly rather than presenting it as complete.
 - When something fails or is skipped, surface it with the evidence
