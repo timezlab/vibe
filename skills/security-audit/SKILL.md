@@ -35,11 +35,13 @@ B and A. When the user gives no scope, default to the pending diff
 ## Mode A — dependency check
 
 Run the bundled checker (execute it, don't read it) for each package
-being added or updated:
+being added or updated. It lives in this skill's own `scripts/` folder,
+not the project's; Claude Code fills in `${CLAUDE_SKILL_DIR}`, and in any
+other harness use the path of the folder this SKILL.md sits in:
 
 ```bash
-python3 scripts/check-package.py --ecosystem npm --name <pkg> [--version <v>]
-python3 scripts/check-package.py --ecosystem PyPI --name <pkg> [--version <v>]
+python3 "${CLAUDE_SKILL_DIR}/scripts/check-package.py" --ecosystem npm --name <pkg> [--version <v>]
+python3 "${CLAUDE_SKILL_DIR}/scripts/check-package.py" --ecosystem PyPI --name <pkg> [--version <v>]
 ```
 
 It queries OSV.dev (including `MAL-` malware advisories — the coverage
