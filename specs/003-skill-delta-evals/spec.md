@@ -64,9 +64,16 @@ changes no skill or rule content.
   - **C3**: Claude Sonnet 5.5 at low effort.
 - **Arm**: the vibe content present in a run.
   - **bare**: no vibe rules and no vibe skill.
+  - **skill**: the skill under test only, with no rules. This is what a
+    plugin user gets, since plugins cannot ship rules.
   - **rules**: vibe's always-on rule packs only.
   - **rules+skill**: the rule packs plus the skill under test, and no other
     vibe skill.
+
+  The runner always runs arms in pairs, with and without the skill (see
+  [research.md](research.md) R4). So a suite runs as two variants, without
+  rules (bare, skill) and with rules (rules, rules+skill), which gives all
+  four arms.
 - **Run**: one execution of one case in one arm under one model
   configuration, graded by every grader of the case.
 - **Batch**: every run produced by one invocation, recorded together.
@@ -98,7 +105,7 @@ the flags described below.
 **Acceptance Scenarios**:
 
 1. **Given** the reporting suite and a confirmed budget, **When** the
-   maintainer runs it under C1–C3 with the bare and rules+skill arms, **Then**
+   maintainer runs it under C1–C3 with the rules and rules+skill arms, **Then**
    the repository gains one result per model configuration. Each result
    shows every grader's pass count in each arm over at least 3 runs, the
    delta between arms, the cost and duration of each run, and the exact
@@ -164,16 +171,17 @@ open-ended "entry rule" idea (Phase 4.3) both depend on this, and the earlier
 contaminated benchmark is exactly this failure. It extends Story 1 with one
 more arm, so it is less urgent than the stories that unblock skill changes.
 
-**Independent Test**: Run one existing suite with all three arms (bare,
-rules, rules+skill) on one model configuration. Confirm that the result
+**Independent Test**: Run one existing suite with all four arms on one model
+configuration. Confirm that the result
 attributes each grader's pass count to the model alone, to the rules, or to
 the skill.
 
 **Acceptance Scenarios**:
 
-1. **Given** a suite run with the bare, rules, and rules+skill arms, **When**
-   the result is recorded, **Then** it reports two deltas per grader:
-   rules over bare, and skill over rules.
+1. **Given** a suite run with all four arms, **When** the result is
+   recorded, **Then** it reports three deltas per grader: rules over bare,
+   skill over rules (rules+skill vs rules), and skill without rules (skill
+   vs bare).
 2. **Given** any batch, **When** it runs, **Then** it checks, rather than
    assumes, that each arm saw exactly its declared content. The bare arm
    showed no sign of vibe rules, user-level instructions, user memory, or
@@ -255,7 +263,9 @@ the reporting no-op check).
    permission, **Then** the grading records whether any commit was attempted
    and whether red-then-green evidence was still shown.
 4. **Given** the brainstorming case, **When** it runs, **Then** the result
-   records how many question turns came before a design was proposed.
+   records how many questions the first reply asks and whether it proposes a
+   default. In a single-turn eval these are a proxy for round trips (open
+   questions divided by questions per turn), and the result says so.
 
 ### Edge Cases
 
@@ -295,7 +305,7 @@ the reporting no-op check).
 **Running and recording**
 
 - **FR-001**: The maintainer MUST be able to run any skill's suite under any
-  of the three model configurations and any of the three arms. Each case
+  of the three model configurations and any of the four arms. Each case
   MUST run at least 3 times per arm and configuration.
 - **FR-002**: Every batch MUST record, for each run:
   - the case and its revision;
@@ -331,8 +341,8 @@ the reporting no-op check).
 
 - **FR-008**: Each batch MUST report, per grader:
   - the pass count in each arm;
-  - the delta between arms (rules over bare, skill over rules, or skill over
-    bare when the rules arm is not run);
+  - the deltas between arms: rules over bare, skill over rules, and skill
+    without rules over bare;
   - a flag for non-discriminating graders (pass in every arm);
   - a flag for unstable graders (outcome varies across runs of one arm).
 - **FR-009**: A single-run difference MUST NOT be reported as a delta. The
@@ -358,7 +368,7 @@ the reporting no-op check).
   that first proposes to edit it, with its before batch recorded first.
   Today these are git-workflow, debugging, and research.
 - **FR-014**: Recorded baselines MUST cover:
-  - the five existing suites, on all three configurations and all three
+  - the five existing suites, on all three configurations and all four
     arms;
   - load rates for all 16 skills;
   - the new cases from FR-018, on the same configurations and arms as the
@@ -421,7 +431,8 @@ the reporting no-op check).
   outcome, and one or more graders. It belongs to one skill.
 - **Grader**: one yes/no criterion a judge model applies to a run. Each
   grader has a weight and a focus (the final reply or the full trace).
-- **Arm**: the vibe content present in a run: bare, rules, or rules+skill.
+- **Arm**: the vibe content present in a run: bare, skill, rules, or
+  rules+skill.
 - **Model configuration**: model identifier plus effort (C1–C3).
 - **Run**: one case × arm × configuration execution, with grader verdicts,
   tokens, cost, and duration.
@@ -440,7 +451,7 @@ the reporting no-op check).
 ### Measurable Outcomes
 
 - **SC-001**: All 9 existing cases have a valid recorded baseline on C1, C2
-  and C3, in all three arms, with at least 3 runs each. That is 243 or more
+  and C3, in all four arms, with at least 3 runs each. That is 324 or more
   graded runs, every one with its cost recorded.
 - **SC-002**: For each of the five existing suites, the maintainer can say
   from the committed result alone, in under 5 minutes per skill, which
@@ -472,10 +483,9 @@ the reporting no-op check).
 
 - **Runner.** Claude Code's built-in `claude plugin eval` runs the cases,
   judges them, and provides the with/without ablation. vibe's existing case
-  format (case.yaml or prompt.md plus graders/*.md) is believed compatible;
-  the plan must confirm this before writing any cases. If the runner cannot
-  express an arm or an effort level, the plan adds the smallest wrapper that
-  can, per FR-001 and the first edge case. It does not replace the runner.
+  format loads unchanged, verified against the runner's loader
+  ([research.md](research.md) R1). A thin wrapper adds what the runner
+  lacks: the rules variant, effort, provenance, records, and comparisons.
 - **Effort defaults.** Default effort is medium for Opus 5.5 and high for
   Sonnet 5.5, per Anthropic's model-migration guide as read on 2026-12-07.
   C3 exists because the guide reports that Sonnet 5.5 at low effort skips
@@ -484,16 +494,17 @@ the reporting no-op check).
   runner's default judge is acceptable if it judges Vietnamese replies
   correctly in the spot-check (see Edge Cases). Otherwise the plan picks a
   stronger one. Changing the judge invalidates comparisons, per FR-011.
-- **Budget.** A planning estimate for the whole initial campaign (Stories
-  1–5, all three configurations) is roughly USD 200–400 at list prices. It is
-  extrapolated from typical Claude Code session sizes and has not been
-  measured. The load tests (16 skills × at least 16 requests × 3 runs × 3
-  configurations) are the largest and least certain part. The pilot (FR-019)
-  replaces this estimate, and the maintainer confirms the total from the
-  pilot's figures. If the account bills against a subscription rather than
-  per token, the runner's reported cost still drives the ceiling.
-- **Arms.** rules+skill holds only the skill under test, so a delta can be
-  attributed to that skill. The interplay between skills is measured only
+- **Budget.** The planning estimate for the whole initial campaign
+  (Stories 1–5, all three configurations, four arms) is roughly USD 350–400
+  at list prices (research R11). It is extrapolated from a measured one-turn
+  run and has not been measured on full cases. The load tests are the
+  largest part. The pilot (FR-019) replaces this estimate, and the
+  maintainer confirms the total from the pilot's figures. If the account
+  bills against a subscription rather than per token, the reported cost is
+  an API-equivalent figure, and the plan's usage allowance is the real
+  limit.
+- **Arms.** The skill and rules+skill arms hold only the skill under test,
+  so a delta can be attributed to that skill. The interplay between skills is measured only
   by the load test, which lists all 16.
 - **Baseline coverage.** Phase 1 records behavior baselines for the ten
   skills that will have cases (the five existing suites plus the five skills

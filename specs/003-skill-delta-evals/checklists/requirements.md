@@ -40,10 +40,17 @@
   concrete defect being fixed, not a design choice.
 - Zero clarification markers. The total budget is not asked now: FR-019
   defers it to a pilot that measures real per-run cost, and Assumptions
-  carry the unmeasured USD 200–400 planning estimate. Baseline coverage for
+  carry the unmeasured planning estimate (USD 350–400 after research R11). Baseline coverage for
   skills without cases (git-workflow, debugging, research) defaults to
   "when their change is proposed" (FR-013); the maintainer can widen it.
 - Validation pass 1 found three inconsistencies, all fixed: FR-013 listed
   coding-style, which no Phase 2 change edits; FR-014 did not say which
   matrix the new cases use; FR-016 did not say whether rules are present
   during load tests.
+- Amended during planning (2026-12-07), after research verified the
+  runner's behavior. Every item above was re-checked and still passes.
+  - A fourth arm, **skill** (skill without rules). The runner always runs
+    arms in pairs, so two variants give a 2×2 (research R4). SC-001 becomes
+    324 runs.
+  - The brainstorming scenario now measures a single-turn proxy for round
+    trips (research R12).
