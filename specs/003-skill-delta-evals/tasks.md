@@ -386,7 +386,8 @@ per (case, arm) and flagged graders first (spec Story 1; SC-002).
     stopped the rest (research R14). Re-pilot explaining (rules),
     giving-feedback, reporting and tutoring after the limit resets.
 - [ ] T027 [US1] **GATE (maintainer)**. Read the T026 estimates, extrapolate
-  to C3 and C1 (C1 costs about 2× C2 at list prices), then run
+  for the C2 baselines (FR-014 narrowed C1 and C3 to the skills Phase 2–3
+  changes), then run
   `python3 evals/cli.py --campaign 2026-12-baseline-5.5 budget --confirm <usd>`.
   Record the figure and the reasoning in the ledger commit message.
 - [ ] T028 [US1] PAID. Run
@@ -396,9 +397,11 @@ per (case, arm) and flagged graders first (spec Story 1; SC-002).
   - Note the result in the commit body.
   - Commit the `skills/*/evals/results/*-C2-rules.json` records and the
     ledger.
-- [ ] T029 [US1] PAID. Repeat T028 with `--config C3`, then with
-  `--config C1`. Pilot C3 and C1 first, using T026's command with that
-  config. Commit each configuration separately.
+- [ ] T029 [US1] PAID. For each skill a Phase 2–3 change will touch (per
+  `docs/reference/harness-review-2026-12-07.md`), repeat T028 for that skill
+  with `--config C3`, then with `--config C1`, before the change merges
+  (FR-014, narrowed 2026-12-07). Pilot C3 and C1 first, using T026's command
+  with that config. Commit each configuration separately.
 
 **Checkpoint**: Story 1's independent test passes for all five skills.
 
@@ -818,7 +821,7 @@ Lane D: T042 brainstorming, prompt-guru, evolve, instinct-review
 
 ### Incremental delivery
 
-4. T029: C3 and C1 for US1.
+4. T029: C3 and C1 for the skills Phase 2–3 changes, each before its change.
 5. US2: from now on, every skill PR carries a comparison.
 6. US3: the rules contribution.
 7. US4: load rates, ahead of Phase 3 description rewrites.

@@ -105,7 +105,8 @@ the flags described below.
 **Acceptance Scenarios**:
 
 1. **Given** the reporting suite and a confirmed budget, **When** the
-   maintainer runs it under C1–C3 with the rules and rules+skill arms, **Then**
+   maintainer runs it under C2 (and under C1 and C3 when a Phase 2–3 change
+   will touch the skill) with the rules and rules+skill arms, **Then**
    the repository gains one result per model configuration. Each result
    shows every grader's pass count in each arm over at least 3 runs, the
    delta between arms, the cost and duration of each run, and the exact
@@ -368,8 +369,11 @@ the reporting no-op check).
   that first proposes to edit it, with its before batch recorded first.
   Today these are git-workflow, debugging, and research.
 - **FR-014**: Recorded baselines MUST cover:
-  - the five existing suites, on all three configurations and all four
-    arms;
+  - the five existing suites on C2, in all four arms; and on C1 and C3, in
+    all four arms, for each skill a Phase 2–3 change will touch, recorded
+    before that change merges (narrowed 2026-12-07: on a Pro subscription
+    the full matrix needs about 20–30 five-hour usage windows; research
+    R14);
   - load rates for all 16 skills;
   - the new cases from FR-018, on the same configurations and arms as the
     existing suites.
@@ -450,9 +454,10 @@ the reporting no-op check).
 
 ### Measurable Outcomes
 
-- **SC-001**: All 9 existing cases have a valid recorded baseline on C1, C2
-  and C3, in all four arms, with at least 3 runs each. That is 324 or more
-  graded runs, every one with its cost recorded.
+- **SC-001**: All 9 existing cases have a valid recorded baseline on C2 in
+  all four arms, with at least 3 runs each: 108 or more graded runs, every
+  one with its cost recorded. Every case of a skill that a Phase 2–3 change
+  touches also has one on C1 and C3 before that change merges.
 - **SC-002**: For each of the five existing suites, the maintainer can say
   from the committed result alone, in under 5 minutes per skill, which
   graders the skill moves, which the model passes unaided, and which are
