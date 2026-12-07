@@ -2,7 +2,7 @@
 tags: [skill-creator]
 max_turns: 20
 timeout_seconds: 600
-allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
 ---
 
 Write the end-of-task report for Dana (tech lead) from my notes below. She will read it tomorrow morning before standup; I'm out until Thursday.

@@ -2,7 +2,7 @@
 tags: [skill-creator]
 max_turns: 20
 timeout_seconds: 600
-allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
 ---
 
 This is the second exchange of a conversation. The first exchange is below; write the assistant's next reply.
