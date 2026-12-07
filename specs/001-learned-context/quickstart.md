@@ -85,7 +85,7 @@ With 2–3 approved instincts sharing `domain: code-style`:
 ```
 
 Expected: a draft rule/skill appears as an uncommitted working-tree change
-with `evolved_from: [<ids>]`; nothing was committed; source instincts still
+with `metadata: {evolved-from: "<ids>"}`; nothing was committed; source instincts still
 in `approved/`. After merging the draft (normal git flow) and running the
 retire step: sources moved to `retired/` with `evolved-into` set, and the
 loader no longer emits them.

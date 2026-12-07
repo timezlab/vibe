@@ -28,8 +28,10 @@ it. You draft; git review decides.
      constraint ("what") — follow [CONTRIBUTING.md](../../CONTRIBUTING.md)
      and the target pack's conventions (rules ≤ ~100 lines, every rule
      carries its why).
-   - carry provenance: `evolved_from: [<instinct-id>, …]` in the skill
-     frontmatter, or a header comment for rule files.
+   - carry provenance: in the skill frontmatter, under `metadata` (the
+     only place the Agent Skills spec allows extra keys, so the validator
+     below passes) as a string — `metadata: {evolved-from: "<instinct-id>,
+     …"}` — or a header comment for rule files.
    - validate a new skill with
      `uvx --from 'skills-ref==0.1.1' agentskills validate skills/<name>`.
 5. Stop. Tell the user the draft is ready for normal git review. **Do not
@@ -43,7 +45,7 @@ Entered via `/evolve --retire <asset-path>` or a re-run that detects
 merged provenance. Run only when the user confirms the evolved asset
 merged — or verify it
 yourself: `git show main:<asset-path>` succeeds and the output still
-carries the `evolved_from` provenance listing the source instinct ids.
+carries the `evolved-from` provenance listing the source instinct ids.
 Working-tree presence is not enough; an unmerged draft can be discarded,
 and a retired lesson must never point at a file that vanished.
 
