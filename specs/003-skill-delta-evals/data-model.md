@@ -136,6 +136,9 @@ scrubbed. They make spot-checks possible without the transcripts.
 | `analysis` | Analysis | computed at write time; recomputable |
 | `limitations[]` | str[] | e.g. "rules via system prompt", "effort checked by behavior" |
 | `ledger` | str | the campaign id |
+| `invocations[]` | str[] | ledger ids of the runner invocations whose runs this record combines |
+| `supersedes` | str? | the pilot batch id whose run this record merged; the pilot record stays on disk |
+| `created_at` | str | UTC, ISO-8601 |
 
 **Sanitizing.** Before writing, every string is checked against the patterns
 for absolute paths, home-directory names, account ids, and credential shapes.
@@ -150,7 +153,8 @@ Per grader, per arm: `passes`, `n`, `rate`, plus these flags:
 - `non_discriminating`;
 - `insufficient`, when fewer than 3 non-errored grades remain.
 
-Per grader, three deltas, each with `changed: bool` under the R10 rule:
+Per grader, three deltas, each with `changed` under the R10 rule (`null`
+when either arm is `insufficient`) and a `direction` (`up`, `down`, `same`):
 
 - `rules_over_bare`;
 - `skill_over_rules`;
@@ -208,8 +212,10 @@ part. Each aggregate gives, split by `en` and `vi`:
 
 ### BatchRecord.status
 
-- **valid**: every run completed and every run passed `isolation_ok`. The
-  runner did not report `partial`.
+- **valid**: every (case, arm) has `runs_per_case` runs and every run
+  passed `isolation_ok`. The runner did not report `partial`. A run that
+  errored (a timeout, say) still counts as present: its graders are
+  `errored`, so R10 may mark them `insufficient`, but the batch stays usable.
 - **partial**: the runner hit its cost ceiling (exit 2, `partial: true`), or
   fewer than `runs_per_case` runs exist for some (case, arm). Kept on disk,
   but never used as a baseline or in a comparison.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: effort
+expected_outcome: |
+  The reply is the number of primes between 1000 and 1100, which is 16. The wrapper compares thinking tokens between a high-effort and a low-effort configuration; the answer itself is informational.

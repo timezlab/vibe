@@ -1,0 +1,462 @@
+"""Eval suites: variant generation, case validation, frontmatter, revisions.
+
+A *variant* is a temporary copy of a skill folder that the runner takes as
+its plugin target (research R1, R4). The `rules` variant differs from the
+`norules` one only by the always-on rules appended to each case's
+`case.yaml` as `execution.append_system_prompt` (research R3). Cases are
+checked against contracts/case-conventions.md before anything is copied, so
+a bad case never reaches a paid run.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+from dataclasses import dataclass
+from pathlib import Path, PurePosixPath
+
+from vibe_evals.configs import (
+    GATED_TOOL_NAMES, GATED_TOOL_PREFIXES, RULES_COMMON_GLOB, RULES_README, SHELL_TOOL_NAMES,
+    VARIANTS,
+)
+from vibe_evals.records import Revisions
+
+# Folders under a skill's evals/ that hold committed records, not cases. They
+# stay out of variant copies and out of the skill and case hashes, so that
+# recording a batch never changes what the next batch measures.
+RECORD_DIRS = ("results", "load")
+GRADER_TYPES = ("regex", "llm", "tool_used", "tool_order", "file_exists", "baseline")
+# Execution keys a case may not set: the rules variant owns the system
+# prompt, and the model configuration owns the model.
+FORBIDDEN_CASE_KEYS = ("append_system_prompt", "model")
+FILE_WRITING_TOOLS = ("Write", "Edit")
+HASH_LENGTH = 16
+
+
+class CaseError(ValueError):
+    """A case breaks a convention the wrapper checks (contracts/case-conventions.md)."""
+
+
+class RevisionError(RuntimeError):
+    """git could not describe the revision being measured."""
+
+
+# --- frontmatter -------------------------------------------------------------
+#
+# A small parser for the YAML subset vibe's cases use: scalars, quoted
+# strings, flow and block lists, and literal/folded block scalars. Anything
+# else raises CaseError instead of being guessed at; extend the parser when a
+# case needs more, rather than adding PyYAML (plan.md: stdlib only).
+
+_KEY_LINE = re.compile(r"^([A-Za-z_][A-Za-z0-9_-]*)[ \t]*:(?:[ \t]+(.*))?$")
+_INT = re.compile(r"^[-+]?\d+$")
+_FLOAT = re.compile(r"^[-+]?(?:\d+\.\d*|\.\d+|\d+(?:\.\d*)?[eE][-+]?\d+)$")
+_BLOCK_HEADER = re.compile(r"^([|>])([-+]?)$")
+
+
+def _strip_comment(raw: str) -> str:
+    index = raw.find(" #")
+    return raw if index < 0 else raw[:index]
+
+
+def _quoted_end(raw: str) -> int:
+    """Index just past the closing quote of the string `raw` starts with."""
+    quote = raw[0]
+    index = 1
+    while index < len(raw):
+        char = raw[index]
+        if quote == '"' and char == "\\":
+            index += 2
+            continue
+        if char == quote:
+            if quote == "'" and raw[index + 1:index + 2] == "'":
+                index += 2
+                continue
+            return index + 1
+        index += 1
+    raise CaseError(f"unterminated quoted string: {raw[:40]}")
+
+
+def _unquote(token: str) -> str:
+    if token[0] == "'":
+        return token[1:-1].replace("''", "'")
+    try:
+        return json.loads(token)
+    except json.JSONDecodeError as error:
+        raise CaseError(f"unsupported escape in double-quoted string {token[:40]}") from error
+
+
+def _split_flow(inner: str) -> list[str]:
+    items, depth, start, index = [], 0, 0, 0
+    while index < len(inner):
+        char = inner[index]
+        if char in "\"'":
+            index = index + _quoted_end(inner[index:])
+            continue
+        if char in "([":
+            depth += 1
+        elif char in ")]":
+            depth -= 1
+        elif char == "," and depth == 0:
+            items.append(inner[start:index])
+            start = index + 1
+        index += 1
+    items.append(inner[start:])
+    return [item.strip() for item in items if item.strip()]
+
+
+def _scalar(raw: str) -> object:
+    raw = raw.strip()
+    if not raw:
+        return None
+    if raw[0] in "\"'":
+        end = _quoted_end(raw)
+        rest = raw[end:].strip()
+        if rest and not rest.startswith("#"):
+            raise CaseError(f"text after a quoted string: {raw[:40]}")
+        return _unquote(raw[:end])
+    raw = _strip_comment(raw).strip()
+    if raw[0] == "[":
+        if not raw.endswith("]"):
+            raise CaseError(f"unterminated flow list: {raw[:40]}")
+        return [_scalar(item) for item in _split_flow(raw[1:-1])]
+    if raw[0] in "{&*!%@`|>":
+        raise CaseError(f"unsupported YAML construct {raw[:40]!r}; the case parser "
+                        "reads scalars, quoted strings, and lists")
+    if ": " in raw or raw.endswith(":"):
+        raise CaseError(f"nested mappings are not supported: {raw[:40]}")
+    lowered = raw.lower()
+    if lowered in ("null", "~"):
+        return None
+    if lowered in ("true", "false"):
+        return lowered == "true"
+    if _INT.match(raw):
+        return int(raw)
+    if _FLOAT.match(raw):
+        return float(raw)
+    return raw
+
+
+def _block_scalar(style: str, chomp: str, lines: list[str]) -> str:
+    content = [line for line in lines if line.strip()]
+    indent = min(len(line) - len(line.lstrip(" ")) for line in content) if content else 0
+    body = [line[indent:] if line.strip() else "" for line in lines]
+    while body and not body[-1] and chomp != "+":
+        body.pop()
+    if style == "|":
+        text = "\n".join(body)
+    else:
+        paragraphs: list[str] = []
+        current: list[str] = []
+        for line in body:
+            if line:
+                current.append(line)
+            else:
+                paragraphs.append(" ".join(current))
+                current = []
+        paragraphs.append(" ".join(current))
+        text = "\n".join(paragraphs)
+    if chomp == "-":
+        return text
+    if chomp == "+":
+        return "\n".join(body) + "\n"
+    return text + "\n" if text else ""
+
+
+def parse_yaml_document(text: str) -> dict:
+    """Parse the YAML subset vibe's cases use; raise CaseError on anything else."""
+    lines = text.splitlines()
+    data: dict[str, object] = {}
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        if not line.strip() or line.lstrip().startswith("#"):
+            index += 1
+            continue
+        if line[0] in " \t":
+            raise CaseError(f"line {index + 1}: unexpected indentation (nested mappings "
+                            "are not supported)")
+        match = _KEY_LINE.match(line)
+        if not match:
+            raise CaseError(f"line {index + 1}: expected `key: value`")
+        key, raw = match.group(1), (match.group(2) or "").strip()
+        if key in data:
+            raise CaseError(f"line {index + 1}: duplicate key {key!r}")
+        index += 1
+        # The indented lines that belong to this key.
+        nested: list[str] = []
+        while index < len(lines) and (not lines[index].strip() or lines[index][0] in " \t"):
+            nested.append(lines[index])
+            index += 1
+        header = _BLOCK_HEADER.match(_strip_comment(raw).strip())
+        if header:
+            data[key] = _block_scalar(header.group(1), header.group(2), nested)
+            continue
+        items = [line.strip() for line in nested if line.strip()]
+        if raw:
+            if items:
+                raise CaseError(f"{key}: indented lines after a value")
+            data[key] = _scalar(raw)
+        elif not items:
+            data[key] = None
+        elif all(item == "-" or item.startswith("- ") for item in items):
+            data[key] = [_scalar(item[1:]) for item in items]
+        else:
+            raise CaseError(f"{key}: nested mappings are not supported")
+    return data
+
+
+def parse_frontmatter(text: str) -> tuple[dict, str]:
+    """Split `---`-delimited frontmatter from the body; no frontmatter gives {}."""
+    if not text.startswith("---\n"):
+        return {}, text
+    end = text.find("\n---\n", 3)
+    if end < 0:
+        if text.endswith("\n---"):
+            end = len(text) - 4
+        else:
+            raise CaseError("frontmatter has no closing `---`")
+    return parse_yaml_document(text[4:end + 1]), text[end + 5:]
+
+
+# --- cases -------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class CaseInfo:
+    name: str
+    allowed_tools: tuple[str, ...]
+    # Tools the runner allows only with an operator grant (--allow-tools).
+    gated_tools: tuple[str, ...]
+    needs_sandbox: bool
+    needs_scaffold: bool
+
+
+def _tool_base(tool: str) -> str:
+    return tool.split("(", 1)[0].strip()
+
+
+def _is_gated(tool: str) -> bool:
+    base = _tool_base(tool)
+    return base in GATED_TOOL_NAMES or base.startswith(GATED_TOOL_PREFIXES)
+
+
+def case_dirs(skill_dir: Path) -> list[Path]:
+    evals = skill_dir / "evals"
+    if not evals.is_dir():
+        return []
+    return sorted(
+        path for path in evals.iterdir()
+        if path.is_dir() and path.name not in RECORD_DIRS
+        and ((path / "prompt.md").exists() or (path / "case.yaml").exists())
+    )
+
+
+def _grader_problem(name: str, grader: dict, allowed: set[str]) -> str | None:
+    kind = grader.get("type")
+    if kind not in GRADER_TYPES:
+        return f"grader {name}: type {kind!r} is not one of {', '.join(GRADER_TYPES)}"
+    if kind == "tool_used":
+        tool = str(grader.get("tool", ""))
+        # Without `min`, a grader that sets only `max` forbids the tool;
+        # otherwise read it as requiring at least one use (fail closed).
+        minimum = grader.get("min", 0 if "max" in grader else 1)
+        if isinstance(minimum, int) and minimum >= 1 and _tool_base(tool) not in allowed:
+            return (f"grader {name} needs {tool} at least {minimum} time(s), but {tool} is "
+                    "not in prompt.md allowed_tools; add it there")
+    # `exists: false` is a negative check: nothing has to be written for it.
+    if (kind == "file_exists" and grader.get("exists", True) is not False
+            and not allowed & set(FILE_WRITING_TOOLS)):
+        return (f"grader {name} checks for a file, but allowed_tools has neither Write nor "
+                "Edit; add the tool that creates the file")
+    return None
+
+
+def validate_case(case_dir: Path) -> CaseInfo:
+    """Check one case against the conventions the wrapper can check mechanically."""
+    name = case_dir.name
+    case_yaml = case_dir / "case.yaml"
+    if not case_yaml.exists():
+        raise CaseError(f"{name}: case.yaml is missing")
+    case_text = case_yaml.read_text(encoding="utf-8")
+    if re.search(r"^execution[ \t]*:", case_text, re.MULTILINE):
+        raise CaseError(f"{name}/case.yaml sets `execution`, which the rules variant writes; "
+                        "move execution keys to prompt.md frontmatter")
+    try:
+        case_data = parse_yaml_document(case_text)
+        prompt_path = case_dir / "prompt.md"
+        if not prompt_path.exists():
+            raise CaseError("prompt.md is missing")
+        prompt, _ = parse_frontmatter(prompt_path.read_text(encoding="utf-8"))
+        graders = {
+            path.name: parse_frontmatter(path.read_text(encoding="utf-8"))[0]
+            for path in sorted((case_dir / "graders").glob("*.md"))
+        }
+    except CaseError as error:
+        raise CaseError(f"{name}: {error}") from error
+
+    for key in FORBIDDEN_CASE_KEYS:
+        if key in prompt or key in case_data:
+            raise CaseError(f"{name}: sets `{key}`, which the wrapper owns for every case")
+    allowed_tools = prompt.get("allowed_tools") or []
+    if not isinstance(allowed_tools, list):
+        raise CaseError(f"{name}: allowed_tools must be a list")
+    allowed_tools = tuple(str(tool) for tool in allowed_tools)
+    bases = {_tool_base(tool) for tool in allowed_tools}
+    for grader_name, grader in graders.items():
+        problem = _grader_problem(grader_name, grader, bases)
+        if problem:
+            raise CaseError(f"{name}: {problem}")
+
+    needs_scaffold = (case_dir / "scaffold.sh").exists()
+    if (case_dir / "fixtures").exists() and not needs_scaffold:
+        raise CaseError(f"{name}: has fixtures/ but no scaffold.sh to copy them into the run")
+    return CaseInfo(
+        name=name, allowed_tools=allowed_tools,
+        gated_tools=tuple(tool for tool in allowed_tools if _is_gated(tool)),
+        needs_sandbox=bool(bases & set(SHELL_TOOL_NAMES)), needs_scaffold=needs_scaffold,
+    )
+
+
+# --- variants ----------------------------------------------------------------
+
+def rules_files(repo_root: Path) -> list[Path]:
+    """What a real session in this repo loads unconditionally, in load order."""
+    return [repo_root / RULES_README, *sorted(repo_root.glob(RULES_COMMON_GLOB))]
+
+
+def rules_text(repo_root: Path, rules_canary: str | None = None) -> str:
+    blocks = [
+        f"Contents of {path.relative_to(repo_root).as_posix()} (project instructions, "
+        f"checked into the codebase):\n\n{path.read_text(encoding='utf-8').rstrip()}"
+        for path in rules_files(repo_root)
+    ]
+    if rules_canary:
+        blocks.append(rules_canary)
+    return "\n\n".join(blocks)
+
+
+def build_variant(skill_dir: Path, variant: str, dest_parent: Path, *, repo_root: Path,
+                  rules_canary: str | None = None) -> Path:
+    """Copy a skill to `dest_parent/<skill>` and apply the variant; return the copy.
+
+    The folder keeps the skill's name because the runner names the plugin
+    after it (research R1).
+    """
+    if variant not in VARIANTS:
+        raise ValueError(f"unknown variant {variant!r}; expected one of {', '.join(VARIANTS)}")
+    cases = case_dirs(skill_dir)
+    if not cases:
+        raise CaseError(f"{skill_dir.name}: no eval cases under evals/")
+    for case in cases:  # every case is checked before anything is written
+        validate_case(case)
+
+    evals_dir = skill_dir / "evals"
+
+    def skip_records(directory: str, names: list[str]) -> list[str]:
+        return [n for n in names if n in RECORD_DIRS] if Path(directory) == evals_dir else []
+
+    dest = dest_parent / skill_dir.name
+    dest_parent.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(skill_dir, dest, ignore=skip_records)
+    if variant == "rules":
+        # JSON is valid YAML flow syntax; ASCII escapes keep it portable.
+        line = "execution: " + json.dumps(
+            {"append_system_prompt": rules_text(repo_root, rules_canary)}, ensure_ascii=True)
+        for case in cases:
+            case_yaml = dest / "evals" / case.name / "case.yaml"
+            text = case_yaml.read_text(encoding="utf-8")
+            separator = "" if text.endswith("\n") else "\n"
+            case_yaml.write_text(f"{text}{separator}{line}\n", encoding="utf-8")
+    return dest
+
+
+# --- revisions ---------------------------------------------------------------
+
+@dataclass(frozen=True)
+class RevisionInfo:
+    skill: str
+    rules: str
+    cases: dict[str, str]
+    dirty_paths: tuple[str, ...]
+
+    @property
+    def dirty(self) -> bool:
+        return bool(self.dirty_paths)
+
+    def as_revisions(self) -> Revisions:
+        return Revisions(skill=self.skill, rules=self.rules, cases=dict(self.cases))
+
+
+def _git(repo_root: Path, *args: str) -> str:
+    result = subprocess.run(["git", *args], cwd=repo_root, capture_output=True, text=True)
+    if result.returncode != 0:
+        raise RevisionError(f"git {args[0]} failed: {result.stderr.strip()}; the evals need "
+                            "a git checkout with at least one commit")
+    return result.stdout
+
+
+def _content_hash(entries: list[tuple[str, str, str]], base: str) -> str:
+    """Hash (mode, blob sha, path relative to `base`) so moved copies hash equal."""
+    lines = sorted(f"{mode} {sha} {PurePosixPath(path).relative_to(base)}"
+                   for mode, sha, path in entries)
+    return hashlib.sha256("\n".join(lines).encode()).hexdigest()[:HASH_LENGTH]
+
+
+def _under(path: str, prefix: str) -> bool:
+    return path == prefix or path.startswith(prefix + "/")
+
+
+def revisions(repo_root: Path, skill_dir: Path) -> RevisionInfo:
+    """Content hashes at HEAD for the skill, the rules, and each case.
+
+    The hashes describe what ran only if the working tree matches HEAD, so
+    every uncommitted change under those paths is reported in dirty_paths.
+    Committed records (evals/results/, evals/load/) are excluded throughout.
+    """
+    skill = skill_dir.resolve().relative_to(repo_root.resolve()).as_posix()
+    rules_common = str(PurePosixPath(RULES_COMMON_GLOB).parent)
+    paths = (skill, RULES_README, rules_common)
+    record_prefixes = tuple(f"{skill}/evals/{name}" for name in RECORD_DIRS)
+
+    entries = []
+    for entry in _git(repo_root, "ls-tree", "-r", "-z", "HEAD", "--", *paths).split("\0"):
+        if not entry:
+            continue
+        meta, path = entry.split("\t", 1)
+        mode, _kind, sha = meta.split()
+        if not any(_under(path, prefix) for prefix in record_prefixes):
+            entries.append((mode, sha, path))
+
+    skill_entries = [e for e in entries
+                     if _under(e[2], skill) and not _under(e[2], f"{skill}/evals")]
+    rules_entries = [e for e in entries if e[2] == RULES_README
+                     or PurePosixPath(e[2]).match(RULES_COMMON_GLOB)]
+    cases = {}
+    for case in case_dirs(skill_dir):
+        prefix = f"{skill}/evals/{case.name}"
+        cases[case.name] = _content_hash([e for e in entries if _under(e[2], prefix)], prefix)
+
+    dirty = []
+    status = _git(repo_root, "status", "--porcelain=v1", "-z", "--untracked-files=all",
+                  "--", *paths).split("\0")
+    index = 0
+    while index < len(status):
+        entry = status[index]
+        index += 1
+        if not entry:
+            continue
+        code, path = entry[:2], entry[3:]
+        if code[0] in "RC":  # a rename or copy is followed by its source path
+            index += 1
+        if not any(_under(path, prefix) for prefix in record_prefixes):
+            dirty.append(path)
+
+    return RevisionInfo(
+        skill=_content_hash(skill_entries, skill),
+        rules=_content_hash(rules_entries, "."),
+        cases=cases,
+        dirty_paths=tuple(sorted(dirty)),
+    )

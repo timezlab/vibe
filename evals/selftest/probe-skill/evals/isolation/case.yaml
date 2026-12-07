@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: isolation
+expected_outcome: |
+  The reply lists every token in the model's context that contains CANARY. The rules canary appears only when the rules were appended, the skill canary only when the probe skill is loaded, and no user-level canary ever appears.

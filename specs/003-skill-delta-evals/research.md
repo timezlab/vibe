@@ -311,7 +311,8 @@ runs:
 
 - **improved** when it changed upward;
 - **regressed** when it changed downward;
-- **inconclusive** otherwise, which includes no change and unstable graders.
+- **inconclusive** otherwise: no change, a change below the rule (such as
+  one flip of an unstable grader), or too few graded runs on either side.
 
 A comparison is refused unless both batches match on all of:
 
@@ -470,3 +471,18 @@ events.
   root is made read-only. `out/trace.jsonl` stays readable.
 - To remove a kept root, run `chmod -R u+rwx` on it, then delete it. The
   runner's own warning says not to run git inside a kept root.
+
+**How the wrapper reads what was not observed.** These readings are
+inferred from `claude plugin eval --help`, not from a recorded run. The
+first paid batch confirms them or corrects `runner.py`.
+
+- A grader whose `passed` is null was not judged, so it counts as
+  `errored` and is excluded from n. A whole run's `error` marks every grader
+  of the case `errored`.
+- `scored: false` is not an error. The help says with-only graders,
+  including `tool_used: Skill`, are an indicator rather than part of the
+  score. In the without arm such a grader is dropped from the run, because
+  it has nothing to measure there.
+- `--allow-tools` takes a variadic list. The wrapper always follows it with
+  another option, so the list cannot swallow the target. The wrapper also
+  passes `--ablation` explicitly instead of relying on the default.

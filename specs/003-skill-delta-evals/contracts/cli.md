@@ -129,7 +129,7 @@ graders first (SC-002). Free.
 | 0 | success |
 | 1 | usage or input error, e.g. a case fails validation, a request set breaks its contract, or a dirty tree for a baseline |
 | 2 | ceiling reached; partial batch recorded |
-| 3 | self-test failed, or isolation failed in a batch, which is recorded `invalid` |
+| 3 | self-test failed or missing, or a batch was recorded `invalid` (isolation failed, or a run's provenance differs from the pilot it completes) |
 | 4 | budget refusal |
 | 5 | comparison refused because of a provenance mismatch |
 | 6 | preflight failed: runner missing, sandbox tools missing for a Bash-granted case, or unsupported CLI version |

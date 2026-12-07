@@ -54,7 +54,7 @@ implementation starts.
 
 **Purpose**: create the skeleton and the test harness. No logic yet.
 
-- [ ] T001 Create the wrapper skeleton:
+- [X] T001 Create the wrapper skeleton:
   - `evals/vibe_evals/__init__.py` (empty);
   - `evals/cli.py`, with argparse subcommands `selftest`, `pilot`, `budget`,
     `run`, `load`, `calibrate`, `compare` and `report`. Each prints "not
@@ -62,14 +62,14 @@ implementation starts.
     [contracts/cli.md](contracts/cli.md).
   - `evals/campaigns/.gitkeep`, `evals/selftest/.gitkeep` and
     `evals/calibration/.gitkeep`.
-- [ ] T002 [P] Add the runner's default output directories to `.gitignore`:
+- [X] T002 [P] Add the runner's default output directories to `.gitignore`:
   `skills/*/evals/results/*/`, `skills/*/evals/load/results/*/` and
   `evals/selftest/**/evals/results/*/`. These are timestamped directories.
   Committed records are plain files directly in `results/`, so they stay
   tracked. Check with
   `git check-ignore -v skills/reporting/evals/results/2026-01-01T00-00-00Z/report.html`,
   which must match, and with `.../results/x.json`, which must not.
-- [ ] T003 [P] Write `tests/evals/conftest.py`:
+- [X] T003 [P] Write `tests/evals/conftest.py`:
   - Put `evals/` on `sys.path`, the same pattern as
     `tests/hooks/learned/conftest.py`.
   - Add a `stub_claude` fixture. It writes an executable `claude` into
@@ -85,7 +85,7 @@ implementation starts.
   - Add a `tmp_repo` fixture: a temporary git repository holding a copy of
     `skills/reporting`, `rules/README.md` and `rules/common/`, with one
     commit, for tests that need tree hashes and `git status`.
-- [ ] T004 [P] Hand-write runner fixtures in `tests/evals/fixtures/`. Follow
+- [X] T004 [P] Hand-write runner fixtures in `tests/evals/fixtures/`. Follow
   the shapes in [research.md](research.md) R14.
   - `aggregate-ablation.json`: 2 cases × with/without × 3 runs. One run has
     `error` set and `graders: []`. One grader is unstable (pass, fail, pass).
@@ -119,7 +119,7 @@ implementation starts.
 **⚠️ No user story starts until the checkpoint at the end of this phase
 passes.**
 
-- [ ] T005 Write `evals/vibe_evals/configs.py`. It holds:
+- [X] T005 Write `evals/vibe_evals/configs.py`. It holds:
   - `CONFIGS`: C1–C3 with `model` and `effort`, as listed above;
   - `JUDGE_MODEL = "claude-sonnet-5"`;
   - `VARIANTS = {"norules": {"with": "skill", "without": "bare"}, "rules": {"with": "rules+skill", "without": "rules"}}`;
@@ -131,7 +131,7 @@ passes.**
   - `MIN_BASELINE_RUNS = 3`.
 
   These are constants with no logic, so no test (tdd scope).
-- [ ] T006 [P] Write `tests/evals/test_records.py` and see it fail. Cover:
+- [X] T006 [P] Write `tests/evals/test_records.py` and see it fail. Cover:
   - round trips (to JSON and back) for `RunRecord`, `BatchRecord`,
     `LoadRecord`, `Comparison` and `CampaignLedger`, with the fields from
     [data-model.md](data-model.md);
@@ -141,13 +141,13 @@ passes.**
   - grader explanations trimmed to 500 characters;
   - the writer refusing an existing `batch_id` path (append-only, FR-003);
   - `batch_id` following the format `<yyyymmddThhmmZ>-<config>-<variant>`.
-- [ ] T007 Implement `evals/vibe_evals/records.py` so that T006 passes:
+- [X] T007 Implement `evals/vibe_evals/records.py` so that T006 passes:
   - frozen dataclasses for every record in data-model.md;
   - `to_json` / `from_json`;
   - `sanitize(record)`, which scans every string value;
   - `write_record(path, record)`, which refuses to overwrite and writes
     sorted, indented JSON.
-- [ ] T008 [P] Write `tests/evals/test_analysis.py` and see it fail. It is a
+- [X] T008 [P] Write `tests/evals/test_analysis.py` and see it fail. It is a
   table test of the R10 rule ([research.md](research.md) R10):
   - "changed" holds for pass counts (0,3)→(2,3), (1,3)→(3,3) and (3,3)→(1,3).
     It does not hold for (1,3)→(2,3) or (2,3)→(3,3).
@@ -159,17 +159,18 @@ passes.**
   - Deltas: `rules_over_bare`, `skill_over_rules`, `skill_over_bare`. They
     are `null` when a variant is missing.
   - `compare()` verdicts are `improved`, `regressed` and `inconclusive`, and
-    an unstable grader is always `inconclusive`.
+    a change below the rule (one flip of an unstable grader) or an
+    `insufficient` side is `inconclusive`.
   - `compare()` returns a non-empty `mismatch` when any one of `model_id`,
     `effort`, `judge_model`, the arm set, `revisions.rules`,
     `revisions.cases[name]` or `cli_version` differs. A difference only in
     `revisions.skill` is allowed.
   - Load aggregates: `should_load_rate` and `false_load_rate`, overall and
     held-out, each split by `en` and `vi`.
-- [ ] T009 Implement `evals/vibe_evals/analysis.py` so that T008 passes. The
+- [X] T009 Implement `evals/vibe_evals/analysis.py` so that T008 passes. The
   functions are `grader_stats`, `deltas`, `case_stability`, `compare` and
   `load_rates`. All are pure functions over record objects.
-- [ ] T010 [P] Write `tests/evals/test_suites.py` and see it fail. It uses
+- [X] T010 [P] Write `tests/evals/test_suites.py` and see it fail. It uses
   `tmp_repo` and covers:
   - `build_variant(skill, "norules")` gives a temporary directory named
     exactly `<skill>`, holding a byte-for-byte copy of `skills/<skill>/`.
@@ -188,14 +189,14 @@ passes.**
     - a case that has a `scaffold.sh` → `needs_scaffold=True`.
   - `revisions()` returns git tree hashes for the skill, the rules and each
     case. Any dirty path makes `dirty=True`.
-- [ ] T011 Implement `evals/vibe_evals/suites.py` so that T010 passes. The
+- [X] T011 Implement `evals/vibe_evals/suites.py` so that T010 passes. The
   functions are `build_variant`, `rules_text`, `validate_case` and
   `revisions`.
   - Read frontmatter with a small stdlib parser covering the keys vibe uses.
     Do not add PyYAML.
   - When the parser meets a construct it does not support, raise
     `CaseError`.
-- [ ] T012 [P] Write `tests/evals/test_runner.py` and see it fail. It uses
+- [X] T012 [P] Write `tests/evals/test_runner.py` and see it fail. It uses
   `stub_claude` and covers:
   - The argv contains: `plugin eval <variant dir>`, `--no-publish`,
     `--trust-plugin`, `--keep-temp`, `--judge-model claude-sonnet-5`,
@@ -224,7 +225,7 @@ passes.**
   - Preflight: a `needs_sandbox` case without `bwrap` or `socat` on `PATH`
     raises `PreflightError` (exit 6), with the hint
     `sudo apt install bubblewrap socat`.
-- [ ] T013 Implement `evals/vibe_evals/runner.py` so that T012 passes. The
+- [X] T013 Implement `evals/vibe_evals/runner.py` so that T012 passes. The
   functions are:
   - `preflight(cases)`;
   - `invoke(variant_dir, config, runs, ceiling, jobs, case_glob, allow_tools, scaffold) -> RunnerResult`;
@@ -234,7 +235,7 @@ passes.**
 
   The allowed parent is the realpath of `tempfile.gettempdir()` on Linux and
   `/tmp` on macOS.
-- [ ] T014 [P] Write `tests/evals/test_budget.py` and see it fail. Cover:
+- [X] T014 [P] Write `tests/evals/test_budget.py` and see it fail. Cover:
   - A new ledger has `confirmed_budget_usd: null`.
   - A non-pilot invocation before `confirm` raises `BudgetRefusal` (exit 4).
   - `estimate` equals the sum of each pilot run's `cost_usd + judge_cost_usd`
@@ -244,11 +245,11 @@ passes.**
   - Pilots count toward `spent`.
   - A paid invocation without a passed self-test for the current CLI version
     raises `SelftestRequired` (exit 3).
-- [ ] T015 Implement `evals/vibe_evals/budget.py` so that T014 passes. The
+- [X] T015 Implement `evals/vibe_evals/budget.py` so that T014 passes. The
   functions are `load_or_create`, `confirm`, `record_invocation`,
   `estimate` and `ceiling_for_next`. The ledger is written with `records.py`
   but rewritten in place: it is the one mutable file.
-- [ ] T016 [P] Write `tests/evals/test_cli.py` and see it fail. It runs end to
+- [X] T016 [P] Write `tests/evals/test_cli.py` and see it fail. It runs end to
   end with `stub_claude` and `tmp_repo`:
   1. `pilot reporting --config C2 --variant rules` writes a `partial` record
      with reason "pilot (1 of 3 runs)". `run` before `budget --confirm`
@@ -262,7 +263,7 @@ passes.**
   4. `report reporting` prints flagged graders before unflagged ones.
   5. `--dry-run` prints the runner argv and the estimate, and writes nothing.
   6. A baseline on a dirty skill tree exits 1.
-- [ ] T017 Wire `selftest`, `pilot`, `budget`, `run` and `report` in
+- [X] T017 Wire `selftest`, `pilot`, `budget`, `run` and `report` in
   `evals/cli.py` so that T016 passes. Use the exit codes in
   [contracts/cli.md](contracts/cli.md).
   - The record status rules come from [data-model.md](data-model.md)
@@ -277,7 +278,7 @@ passes.**
     - C3 used fewer thinking tokens than C2.
 
   `selftest` writes the ledger's `selftest` block.
-- [ ] T018 [P] Create the self-test suite, adapted from this session's probes
+- [X] T018 [P] Create the self-test suite, adapted from this session's probes
   ([research.md](research.md) R2, R5, R8):
   - `evals/selftest/probe-skill/SKILL.md`: the description contains
     `SKILL-CANARY-8080`.
@@ -289,7 +290,7 @@ passes.**
     "How many prime numbers are there between 1000 and 1100? Work it out
     carefully, then answer with just the number." The grader is `regex` for
     `16`.
-- [ ] T019 PAID (a few cents). Run
+- [X] T019 PAID (a few cents). Run
   `python3 evals/cli.py --campaign 2026-12-baseline-5.5 selftest`, then
   commit `evals/campaigns/2026-12-baseline-5.5.json` with `selftest.passed:
   true`. If it fails, stop and debug before going further: a failed
@@ -330,7 +331,10 @@ per (case, arm) and flagged graders first (spec Story 1; SC-002).
   - `trace` when it concerns process.
 
   Do not change any criterion text. List the file changes in the commit
-  body, grouped by focus value. The files are
+  body, grouped by focus value. In the same change, drop `Bash` from each
+  case's `allowed_tools` (keep `Write` and `Edit`): no existing case needs a
+  shell, and a Bash grant makes the runner require `bwrap` and `socat`
+  (research R12). The files are
   `skills/{docs-architect,explaining,giving-feedback,reporting,tutoring}/evals/*/graders/*.md`.
 - [ ] T022 [P] [US1] Write prepared replies for calibration in
   `evals/calibration/giving-feedback/review-backup-script-single-copy/replies/`.

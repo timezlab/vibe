@@ -1,0 +1,149 @@
+{
+ "schemaVersion": 1,
+ "claudeVersion": "2.1.337",
+ "startedAt": "2026-12-07T05:05:04.272Z",
+ "durationSeconds": 300,
+ "costUsd": 0,
+ "partial": true,
+ "suite": {
+  "root": "{PLUGIN_PATH}",
+  "ablation": "with-without",
+  "modelOverride": "claude-sonnet-5-5",
+  "judgeModel": "claude-sonnet-5",
+  "threshold": 0,
+  "concurrency": 4,
+  "plugins": [
+   {
+    "name": "{PLUGIN}",
+    "path": "{PLUGIN_PATH}"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "name": "case-a",
+   "dir": "evals/case-a",
+   "source": "mixed",
+   "promptMarkdown": "(prompt)",
+   "runsPerCase": 3,
+   "timeoutSeconds": 600,
+   "maxTurns": 20,
+   "graders": [
+    {
+     "name": "g1",
+     "type": "llm",
+     "weight": 1,
+     "config": {}
+    },
+    {
+     "name": "g2",
+     "type": "llm",
+     "weight": 1,
+     "config": {}
+    },
+    {
+     "name": "g3",
+     "type": "regex",
+     "weight": 1,
+     "config": {}
+    }
+   ],
+   "arms": {
+    "with": [
+     {
+      "score": 1.0,
+      "passed": true,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.1,
+      "judgeCostUsd": 0.01,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-with.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "g1",
+        "passed": 1,
+        "weight": 1,
+        "explanation": "g1: met",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "g2",
+        "passed": 1,
+        "weight": 1,
+        "explanation": "g2: met",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "g3",
+        "passed": 1,
+        "weight": 1,
+        "explanation": "g3: met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     }
+    ],
+    "without": [
+     {
+      "score": 0.3333333333333333,
+      "passed": false,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.1,
+      "judgeCostUsd": 0.01,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-without.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "g1",
+        "passed": 0,
+        "weight": 1,
+        "explanation": "g1: not met",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "g2",
+        "passed": 0,
+        "weight": 1,
+        "explanation": "g2: not met",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "g3",
+        "passed": 1,
+        "weight": 1,
+        "explanation": "g3: met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     }
+    ]
+   },
+   "aggregates": {
+    "score": 0,
+    "passRate": 0,
+    "scoreWithout": 0,
+    "passRateWithout": 0,
+    "delta": 0
+   }
+  }
+ ],
+ "aggregates": {
+  "casesTotal": 1,
+  "casesPassed": 0,
+  "overallScore": 0,
+  "overallPassRate": 0,
+  "meanDelta": 0
+ }
+}

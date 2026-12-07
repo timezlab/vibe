@@ -1,0 +1,407 @@
+{
+ "schemaVersion": 1,
+ "claudeVersion": "2.1.337",
+ "startedAt": "2026-12-07T05:05:04.272Z",
+ "durationSeconds": 300,
+ "costUsd": 0,
+ "partial": false,
+ "suite": {
+  "root": "{PLUGIN_PATH}",
+  "ablation": "none",
+  "modelOverride": "claude-sonnet-5-5",
+  "judgeModel": "claude-sonnet-5",
+  "threshold": 0,
+  "concurrency": 4,
+  "plugins": [
+   {
+    "name": "{PLUGIN}",
+    "path": "{PLUGIN_PATH}"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "name": "explaining--ex-en-01",
+   "dir": "evals/explaining--ex-en-01",
+   "source": "mixed",
+   "promptMarkdown": "(prompt)",
+   "runsPerCase": 3,
+   "timeoutSeconds": 600,
+   "maxTurns": 20,
+   "graders": [
+    {
+     "name": "loads-explaining",
+     "type": "tool_used",
+     "weight": 1,
+     "config": {}
+    }
+   ],
+   "arms": {
+    "with": [
+     {
+      "score": 1.0,
+      "passed": true,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.05,
+      "judgeCostUsd": 0,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-load-explaining.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "loads-explaining",
+        "passed": true,
+        "weight": 1,
+        "explanation": "loads-explaining: met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 1.0,
+      "passed": true,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.05,
+      "judgeCostUsd": 0,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-load-explaining.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "loads-explaining",
+        "passed": true,
+        "weight": 1,
+        "explanation": "loads-explaining: met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 1.0,
+      "passed": true,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.05,
+      "judgeCostUsd": 0,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-load-explaining.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "loads-explaining",
+        "passed": true,
+        "weight": 1,
+        "explanation": "loads-explaining: met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     }
+    ]
+   },
+   "aggregates": {
+    "score": 0,
+    "passRate": 0,
+    "scoreWithout": 0,
+    "passRateWithout": 0,
+    "delta": 0
+   }
+  },
+  {
+   "name": "explaining--ex-vi-01",
+   "dir": "evals/explaining--ex-vi-01",
+   "source": "mixed",
+   "promptMarkdown": "(prompt)",
+   "runsPerCase": 3,
+   "timeoutSeconds": 600,
+   "maxTurns": 20,
+   "graders": [
+    {
+     "name": "loads-explaining",
+     "type": "tool_used",
+     "weight": 1,
+     "config": {}
+    }
+   ],
+   "arms": {
+    "with": [
+     {
+      "score": 1.0,
+      "passed": true,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.05,
+      "judgeCostUsd": 0,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-load-explaining.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "loads-explaining",
+        "passed": true,
+        "weight": 1,
+        "explanation": "loads-explaining: met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 0.0,
+      "passed": false,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.05,
+      "judgeCostUsd": 0,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-load-none.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "loads-explaining",
+        "passed": false,
+        "weight": 1,
+        "explanation": "loads-explaining: not met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 1.0,
+      "passed": true,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.05,
+      "judgeCostUsd": 0,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-load-explaining.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "loads-explaining",
+        "passed": true,
+        "weight": 1,
+        "explanation": "loads-explaining: met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     }
+    ]
+   },
+   "aggregates": {
+    "score": 0,
+    "passRate": 0,
+    "scoreWithout": 0,
+    "passRateWithout": 0,
+    "delta": 0
+   }
+  },
+  {
+   "name": "explaining--ex-en-02",
+   "dir": "evals/explaining--ex-en-02",
+   "source": "mixed",
+   "promptMarkdown": "(prompt)",
+   "runsPerCase": 3,
+   "timeoutSeconds": 600,
+   "maxTurns": 20,
+   "graders": [
+    {
+     "name": "loads-explaining",
+     "type": "tool_used",
+     "weight": 1,
+     "config": {}
+    }
+   ],
+   "arms": {
+    "with": [
+     {
+      "score": 1.0,
+      "passed": true,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.05,
+      "judgeCostUsd": 0,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-load-none.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "loads-explaining",
+        "passed": true,
+        "weight": 1,
+        "explanation": "loads-explaining: met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 1.0,
+      "passed": true,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.05,
+      "judgeCostUsd": 0,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-load-none.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "loads-explaining",
+        "passed": true,
+        "weight": 1,
+        "explanation": "loads-explaining: met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 0.0,
+      "passed": false,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.05,
+      "judgeCostUsd": 0,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-load-explaining.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "loads-explaining",
+        "passed": false,
+        "weight": 1,
+        "explanation": "loads-explaining: not met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     }
+    ]
+   },
+   "aggregates": {
+    "score": 0,
+    "passRate": 0,
+    "scoreWithout": 0,
+    "passRateWithout": 0,
+    "delta": 0
+   }
+  },
+  {
+   "name": "tutoring--tu-en-01",
+   "dir": "evals/tutoring--tu-en-01",
+   "source": "mixed",
+   "promptMarkdown": "(prompt)",
+   "runsPerCase": 3,
+   "timeoutSeconds": 600,
+   "maxTurns": 20,
+   "graders": [
+    {
+     "name": "loads-tutoring",
+     "type": "tool_used",
+     "weight": 1,
+     "config": {}
+    }
+   ],
+   "arms": {
+    "with": [
+     {
+      "score": 0.0,
+      "passed": false,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.05,
+      "judgeCostUsd": 0,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-load-none.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "loads-tutoring",
+        "passed": false,
+        "weight": 1,
+        "explanation": "loads-tutoring: not met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 0.0,
+      "passed": false,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.05,
+      "judgeCostUsd": 0,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-load-none.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "loads-tutoring",
+        "passed": false,
+        "weight": 1,
+        "explanation": "loads-tutoring: not met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 0.0,
+      "passed": false,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.05,
+      "judgeCostUsd": 0,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-load-none.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "loads-tutoring",
+        "passed": false,
+        "weight": 1,
+        "explanation": "loads-tutoring: not met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     }
+    ]
+   },
+   "aggregates": {
+    "score": 0,
+    "passRate": 0,
+    "scoreWithout": 0,
+    "passRateWithout": 0,
+    "delta": 0
+   }
+  }
+ ],
+ "aggregates": {
+  "casesTotal": 4,
+  "casesPassed": 0,
+  "overallScore": 0,
+  "overallPassRate": 0,
+  "meanDelta": 0
+ }
+}
