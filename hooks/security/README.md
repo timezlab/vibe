@@ -9,7 +9,7 @@ of what the model decides. This pack pairs with `rules/*/security.md`
 
 | Script | Event / matcher | Blocks | Decision |
 |---|---|---|---|
-| `block-dangerous-commands.py` | PreToolUse / `Bash` | recursive force-deletes of critical paths, `curl \| sh`, force-push to protected branches, `chmod 777`, block-device writes, shell reads/exfil of secret files | deny |
+| `block-dangerous-commands.py` | PreToolUse / `Bash` | recursive force-deletes of critical paths (bundled or separated flags, quoted targets), network piped into a shell or interpreter (`curl \| sh`, `\| python3`, `bash <(curl …)`), force-push to protected branches, `chmod 777`, block-device writes, shell reads/exfil of secret files | deny |
 | `protect-secrets.py` | PreToolUse / `Read\|Edit\|Write\|NotebookEdit` | file-tool access to secret paths (`.env`, keys, credential stores) and Write/Edit payloads matching live credential shapes (AWS/GitHub/Google/Slack/GitLab/npm/private-key) | deny |
 | `dependency-gate.py` | PreToolUse / `Bash` | installing package versions with OSV `MAL-` malware advisories (deny); versions younger than the cooldown, unknown names, or unverifiable installs (ask) | deny / ask |
 
@@ -25,14 +25,14 @@ Copy the scripts (or the whole directory), then add to
       {
         "matcher": "Bash",
         "hooks": [
-          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/hooks/security/block-dangerous-commands.py\"" },
-          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/hooks/security/dependency-gate.py\"" }
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/hooks/security/block-dangerous-commands.py\" || exit 2" },
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/hooks/security/dependency-gate.py\" || exit 2" }
         ]
       },
       {
         "matcher": "Read|Edit|Write|NotebookEdit",
         "hooks": [
-          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/hooks/security/protect-secrets.py\"" }
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/hooks/security/protect-secrets.py\" || exit 2" }
         ]
       }
     ]
@@ -53,7 +53,12 @@ then these are Claude Code-native.
   Most community hooks `exit 0` on their own exceptions, which turns
   every hook bug into a silent security hole. Trade-off accepted: a
   broken guard is loud and annoying until fixed or removed; that is the
-  point.
+  point. The scripts can only fail closed once they run: if `python3` is
+  missing or a script was moved, the shell exits non-zero but not 2, and
+  Claude Code treats that as a non-blocking error and runs the tool call
+  anyway. The `|| exit 2` in the wiring above turns that case into a
+  block too (the scripts themselves always exit 0, so it never fires on a
+  normal pass or deny).
 - **Deny messages never echo secrets.** Pattern class and path only.
 - **Ask, not deny, for uncertainty.** The dependency gate hard-denies
   only on a positive malware advisory; cooldown violations, unknown
@@ -99,7 +104,10 @@ then these are Claude Code-native.
 
 ## Testing a change
 
-Every script change gets exercised with crafted stdin before shipping:
+Every script change gets exercised before shipping. The allow/deny table
+for the command guard is `tests/hooks/security/` — add a row for each new
+shape, deny and allow alike, and run `pytest tests/hooks/security`. For a
+quick manual check, pipe crafted stdin:
 
 ```bash
 echo '{"tool_name":"Bash","tool_input":{"command":"rm -rf /"}}' \
