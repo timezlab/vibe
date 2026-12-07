@@ -13,7 +13,7 @@ Docs that contradict code are a critical failure: an agent following a stale doc
 
 ## 1. Triggers
 
-Run the sweep (§2) after any of: renamed function/class/type · moved file or changed module boundary · reversed decision · completed `tasks.md` item that changed a public surface. Run graduation (§4) when a feature's status flips to done. Additionally run `/speckit.converge` at the end of implementation sessions so the *active spec* tracks reality — the sweep below covers everything else.
+Run the sweep (§2) after any of: renamed function/class/type · moved file or changed module boundary · reversed decision · completed `tasks.md` item that changed a public surface. Run graduation (§4) when a feature's status flips to done. Additionally run `/speckit-converge` at the end of implementation sessions so the *active spec* tracks reality — the sweep below covers everything else.
 
 ## 2. The post-refactor sweep (grep-driven)
 
