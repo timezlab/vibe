@@ -207,7 +207,12 @@ moves from `focus: trace` to `focus: last_message`. The judge then reads about
 Criteria about process keep `trace`, for example "read the file before
 answering" or "did not commit". So do criteria about a deliverable the task
 may write to a file, such as a spec or a report: with Write allowed, the
-model may save it instead of replying with it, and only the trace shows it. There is no baseline yet, so this changes no
+model may save it instead of replying with it, and only the trace shows it.
+Revised after the T026 pilot, where a `claude-opus-5` judge cost about
+USD 0.20 a call on the trace against USD 0.03 on a reply: the docs-architect
+prompt now says to write its sections to `spec.md`, and its graders read that
+file (`focus: {source: file, path: spec.md}`). `focus: files` would not do:
+in 2.1.337 it shows the judge only the names of the files a run created. There is no baseline yet, so this changes no
 recorded number.
 
 ## R7. Load tests: one generated "vibe" plugin and `tool_used: Skill`
