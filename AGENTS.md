@@ -14,7 +14,9 @@ Node/TypeScript, node-pty, xterm.js, Dockview.
 - Canonical sources only: `skills/`, `agents/`, `rules/`, and `hooks/` are
   the source of truth; `.agents/skills/`, `.claude/skills/`,
   `.claude/agents/`, and `.claude/rules/` are symlinks into them — never
-  edit or copy content there. Hooks wire via `settings.json`, not
+  edit or copy content there (the real directories in `.agents/skills/`
+  are third-party installs: `speckit-*`, `skill-creator`).
+  `tests/test_skill_links.py` fails when a canonical skill is not linked. Hooks wire via `settings.json`, not
   symlinks (per-project opt-in).
 - Generated platform outputs are build artifacts — regenerate, never
   hand-patch (constitution principle I).
@@ -36,15 +38,16 @@ Node/TypeScript, node-pty, xterm.js, Dockview.
 ## Spec gate
 
 Use Spec Kit only for work with ≥3 tasks / >2 days / changed contracts or a
-debatable done condition — otherwise just make the change. Active feature:
-`specs/001-learned-context/`; the next qualifying feature takes `specs/002-*`.
+debatable done condition — otherwise just make the change.
+`specs/001-learned-context/` is complete; harness-adapters work in progress
+claims `002`, so the next qualifying feature takes `specs/003-*`.
 
 ## Docs map
 
 | When you need to… | Read |
 |---|---|
 | Understand the repo structure | [ARCHITECTURE.md](ARCHITECTURE.md) |
-| Find active feature work | [specs/001-learned-context/](specs/001-learned-context/) (learned-context memory loop) |
+| Find feature specs | [specs/](specs/) — `001-learned-context` (done: learned-context memory loop) |
 | Understand the learned-context hooks | [hooks/learned/README.md](hooks/learned/README.md) (review via `/instinct-review`, graduation via `/evolve`) |
 | Understand product intent / scope | [docs/product/DESIGN.md](docs/product/DESIGN.md) |
 | Check the roadmap or open decision gates | [docs/product/roadmap.md](docs/product/roadmap.md) |

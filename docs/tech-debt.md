@@ -35,3 +35,10 @@ Entry schema — copy for each new item:
 - **Why deferred:** packs are distributed by copying directories; a shared import would couple them (ADR 0005 — no plugin distribution for shared code).
 - **Trigger to fix:** `vibe sync` gaining a build step that can inject a single pattern source into both packs.
 - **Created:** 2026-07-23
+
+## TD-004: Always-on rules outgrew ADR 0007's "one small common file"
+- **Where:** `rules/` (loaded through the `.claude/rules` symlink)
+- **Symptom:** `rules/common/` is now four files (coding-style, security, agent-behavior, communication), about 3.7K tokens, and `rules/README.md` (maintainer docs, about 0.5K tokens) loads with them as project instructions — about 4.2K tokens in every session, roughly 500 of which repeat Claude Code's own system prompt.
+- **Why deferred:** which lines earn their cost is unmeasured; trimming without a no-rules eval arm risks cutting what works ([harness review 2026-12-07](reference/harness-review-2026-12-07.md) §5, items 1.1 and 2.6).
+- **Trigger to fix:** the skill-delta evals (review item 1.1) report what the rules buy per model, or a session hits the context budget.
+- **Created:** 2026-12-07

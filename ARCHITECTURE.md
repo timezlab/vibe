@@ -9,14 +9,14 @@ linked from [docs/index.md](docs/index.md#decisions-adrs--append-only).
 
 | Area | Status | Notes |
 |------|--------|-------|
-| `skills/` | ✅ | Canonical skills (docs-architect, git-workflow, prompt-guru). The communication skills (explaining, reporting, giving-feedback, tutoring) pair with `rules/common/communication.md` ([ADR 0010](docs/decisions/0010-adopt-a-communication-harness.md)). `.agents/skills/` and `.claude/skills/` are symlinks into it. |
+| `skills/` | ✅ | Canonical skills, one folder each ([README](README.md#whats-in-this-repository-today) lists them). The communication skills (explaining, reporting, giving-feedback, tutoring) pair with `rules/common/communication.md` ([ADR 0010](docs/decisions/0010-adopt-a-communication-harness.md)). `.agents/skills/` and `.claude/skills/` are symlinks into it. |
 | `.specify/` | ✅ | Spec Kit engine: constitution, templates, scripts, workflows. |
 | `docs/` | ✅ | Durable documentation: product, ADRs, debt, index. |
 | `rules/` | ✅ | Canonical rule packs (common, typescript, python, shell) across topics coding-style / security / agent-behavior / communication: thin always-on "what"; the "how" for the first two lives in companion skills (`coding-style`, `security-audit`), and for communication in `explaining`, `reporting`, `giving-feedback`, `tutoring` ([ADR 0007](docs/decisions/0007-adopt-claude-native-rule-packs.md)). `.claude/rules/` is a symlink into it. |
 | `agents/` | ✅ | Canonical agent definitions (research modality lanes, security reviewer, root-cause analyst, code reviewer). `.claude/agents/` is a symlink into it; Cursor cross-reads it ([ADR 0006](docs/decisions/0006-predefine-research-agents-by-modality.md)). |
 | `commands/` | 🔜 (1) | Canonical slash commands. |
 | `hooks/` | ✅ | Security enforcement hooks — fail-closed PreToolUse guards + install-time dependency gate ([ADR 0008](docs/decisions/0008-adopt-a-layered-security-harness.md)) — and learned-context hooks — SessionStart loader + SessionEnd capture for the reviewed memory loop ([ADR 0003](docs/decisions/0003-use-reviewed-file-based-memory.md), spec `specs/001-learned-context/`). Wiring is per-project opt-in; per-harness event adapters still planned (1). |
-| `tests/` | ✅ | pytest suite for executable content (`tests/hooks/learned/`): process-level hook tests + unit tests, hermetic (extraction LLM stubbed). Run with `pytest tests/`. |
+| `tests/` | ✅ | pytest suite for executable content: learned-context hooks (`tests/hooks/learned/`, process-level + unit, extraction LLM stubbed), the security command guard's allow/deny table (`tests/hooks/security/`), and skill wiring (`tests/test_skill_links.py`). Hermetic; run with `pytest tests/`. |
 | `mcp-configs/` | 🔜 (1) | Canonical MCP server configs. |
 | `adapters/` | 🔜 (1) | Per-platform: write targets + transform + capability matrix. |
 | `scripts/` | 🔜 (1) | Installer and sync helpers (incl. rules copy into `~/.claude/rules/`). |
