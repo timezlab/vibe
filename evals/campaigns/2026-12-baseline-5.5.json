@@ -28,6 +28,15 @@
       "skill": "giving-feedback",
       "status": "failed",
       "variant": "calibrate"
+    },
+    {
+      "config": "echo",
+      "cost_usd": 0.499435,
+      "id": "calibrate/giving-feedback/review-backup-script-single-copy/20261207T0857Z",
+      "runs": 1,
+      "skill": "giving-feedback",
+      "status": "failed",
+      "variant": "calibrate"
     }
   ],
   "per_invocation_ceiling_usd": 25.0,
@@ -40,5 +49,5 @@
     },
     "passed": true
   },
-  "spent_usd": 2.474086
+  "spent_usd": 2.973521
 }

@@ -31,7 +31,7 @@ implementation starts.
 
 - Campaign id: `2026-12-baseline-5.5`. Ledger:
   `evals/campaigns/2026-12-baseline-5.5.json`.
-- Judge: `claude-sonnet-5`.
+- Judge: `claude-opus-5` (was `claude-sonnet-5` until T025; research R6).
 - Configurations:
   - C1: `claude-opus-5-5`, effort `medium`.
   - C2: `claude-sonnet-5-5`, effort `high`.
@@ -121,7 +121,7 @@ passes.**
 
 - [X] T005 Write `evals/vibe_evals/configs.py`. It holds:
   - `CONFIGS`: C1–C3 with `model` and `effort`, as listed above;
-  - `JUDGE_MODEL = "claude-sonnet-5"`;
+  - `JUDGE_MODEL = "claude-opus-5"` (revised at T025, research R6);
   - `VARIANTS = {"norules": {"with": "skill", "without": "bare"}, "rules": {"with": "rules+skill", "without": "rules"}}`;
   - `PER_INVOCATION_CEILING_USD = 25.0`;
   - `RULES_UNCONDITIONAL`: `rules/README.md`, then `rules/common/*.md`
@@ -199,7 +199,7 @@ passes.**
 - [X] T012 [P] Write `tests/evals/test_runner.py` and see it fail. It uses
   `stub_claude` and covers:
   - The argv contains: `plugin eval <variant dir>`, `--no-publish`,
-    `--trust-plugin`, `--keep-temp`, `--judge-model claude-sonnet-5`,
+    `--trust-plugin`, `--keep-temp`, `--judge-model claude-opus-5`,
     `--model <config model>`, `--runs N`, `--concurrency J`,
     `--max-cost-usd X`, and `--json`, `--output-dir` and `--report` inside
     a temporary directory.

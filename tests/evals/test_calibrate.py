@@ -130,7 +130,7 @@ def test_calibrate_passes_when_every_verdict_matches(repo: Path, stub_claude: St
     assert calibrate(repo) == 0
 
     argv = stub_claude.calls[0]["argv"]
-    assert (option(argv, "--model"), option(argv, "--judge-model")) == ("claude-haiku-5-5", "claude-sonnet-5")
+    assert (option(argv, "--model"), option(argv, "--judge-model")) == ("claude-haiku-5-5", "claude-opus-5")
     assert (option(argv, "--ablation"), option(argv, "--runs")) == ("none", "1")
     ledger = b.load_or_create(b.ledger_path(repo, CAMPAIGN), CAMPAIGN)
     assert ledger.spent_usd == pytest.approx(len(REPLIES) * 0.005)

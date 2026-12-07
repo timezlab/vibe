@@ -28,8 +28,9 @@ CONFIGS: dict[str, ModelConfig] = {
     )
 }
 
-# Sonnet tier, and neither agent model under test (research R6).
-JUDGE_MODEL = "claude-sonnet-5"
+# Stronger than Sonnet tier, and neither agent model under test. Sonnet 5
+# misjudged a Vietnamese reply in calibration (research R6, revised).
+JUDGE_MODEL = "claude-opus-5"
 # Cheap model for the isolation self-test and the calibration echo cases. A
 # full id, not an alias, so the isolation check can compare it to the init
 # event's resolved model.

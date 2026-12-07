@@ -163,9 +163,24 @@ behavior.
 tokens, not read from the run. Each campaign's self-test must show fewer C3
 thinking tokens than C2 on the same probe, or the campaign does not start.
 
-## R6. Judge: `claude-sonnet-5` for every batch
+## R6. Judge: `claude-opus-5` for every batch (revised 2026-12-07)
 
-**Decision.** Pass `--judge-model claude-sonnet-5` everywhere.
+**Decision.** Pass `--judge-model claude-opus-5` everywhere.
+
+**Revision (2026-12-07, at T025, before any baseline).** The first decision
+was `claude-sonnet-5`, on the inferred premise below that it judges
+Vietnamese well enough. Calibration disproved it for one grader: on the
+Vietnamese reply `01-labeled`, Sonnet 5 failed grader 01 in 9 of 9 runner
+votes, though the reply meets the criterion. `claude-opus-5` gave that reply
+PASS PASS PASS and the control reply `05-verdict-problems-only` FAIL FAIL
+FAIL (R14). The spec's Judge assumption asks for a stronger judge in this
+case. No baseline existed yet, so no comparison is invalidated (FR-011).
+Measured judge cost: about USD 0.012 a call for Opus 5 against USD 0.005 for
+Sonnet 5, both API-equivalent; the account runs on a Pro subscription, so
+the real limit is the plan's usage allowance (spec, Budget).
+
+The original rationale follows; the cost comparison and the Vietnamese
+premise no longer decide.
 
 **Rationale.**
 

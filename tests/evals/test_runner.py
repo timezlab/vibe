@@ -41,7 +41,7 @@ def test_invoke_builds_the_runner_argv_and_sets_effort(stub_claude: StubClaude, 
     assert argv[:3] == ["plugin", "eval", str(variant_dir)]
     for flag in ("--no-publish", "--trust-plugin", "--keep-temp"):
         assert flag in argv
-    assert option(argv, "--judge-model") == "claude-sonnet-5"
+    assert option(argv, "--judge-model") == "claude-opus-5"
     assert option(argv, "--model") == "claude-sonnet-5-5"
     assert option(argv, "--runs") == "3"
     assert option(argv, "--concurrency") == "4"
