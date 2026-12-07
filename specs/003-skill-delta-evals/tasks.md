@@ -369,8 +369,9 @@ per (case, arm) and flagged graders first (spec Story 1; SC-002).
 - [X] T024 [US1] Implement `calibrate` in `evals/cli.py`, with an echo-case
   generator `build_calibration` in `evals/vibe_evals/suites.py`, so that
   T023 passes.
-- [ ] T025 [US1] PAID (USD 0.43 a run, measured; the first two runs cost
-  USD 0 and USD 1.98, research R14). Run
+- [X] T025 [US1] PAID (USD 0.4–2.0 a run, API-equivalent, measured over
+  five runs; research R14). Passed on the fifth run, after grader 01 was
+  reworded and the judge moved to `claude-opus-5` (research R6). Run
   `python3 evals/cli.py --campaign 2026-12-baseline-5.5 calibrate giving-feedback/review-backup-script-single-copy`.
   If it fails, revise the T020 graders, never the `expect` values, and run
   it again. It must exit 0 before T026 (SC-009).
