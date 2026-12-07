@@ -40,14 +40,15 @@ Node/TypeScript, node-pty, xterm.js, Dockview.
 Use Spec Kit only for work with ≥3 tasks / >2 days / changed contracts or a
 debatable done condition — otherwise just make the change.
 `specs/001-learned-context/` is complete; harness-adapters work in progress
-claims `002`, so the next qualifying feature takes `specs/003-*`.
+claims `002` and skill-delta evals claim `003`, so the next qualifying
+feature takes `specs/004-*`.
 
 ## Docs map
 
 | When you need to… | Read |
 |---|---|
 | Understand the repo structure | [ARCHITECTURE.md](ARCHITECTURE.md) |
-| Find feature specs | [specs/](specs/) — `001-learned-context` (done: learned-context memory loop) |
+| Find feature specs | [specs/](specs/) — `001-learned-context` (done: learned-context memory loop), `003-skill-delta-evals` (in progress: measure what each skill adds) |
 | Understand the learned-context hooks | [hooks/learned/README.md](hooks/learned/README.md) (review via `/instinct-review`, graduation via `/evolve`) |
 | Understand product intent / scope | [docs/product/DESIGN.md](docs/product/DESIGN.md) |
 | Check the roadmap or open decision gates | [docs/product/roadmap.md](docs/product/roadmap.md) |
