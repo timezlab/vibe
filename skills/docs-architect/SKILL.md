@@ -3,7 +3,7 @@ name: docs-architect
 description: Sets up and runs a repo's spec + documentation system end-to-end — installs and configures GitHub Spec Kit (specify CLI), guides writing specs/plans/tasks for features, scaffolds the docs/ tree (ADRs in docs/decisions, guides, reference, product specs), writes and audits AGENTS.md/CLAUDE.md/ARCHITECTURE.md, and keeps docs fresh after refactors. Use whenever the user wants to set up spec-kit or spec-driven development, create a spec for a feature, set up docs or a documentation structure for a project, asks where to document something, records an architectural decision (ADR), captures tech debt, complains that docs are stale or drifted from code, or starts a feature with 3+ tasks — even if they only say "setup speckit", "tạo spec", "add docs", or "document this decision".
 ---
 
-# Docs Engineer
+# Docs Architect
 
 **The repository is the system of record.** If a decision, plan, or constraint lives only in chat or someone's head, it doesn't exist for the next agent or teammate. That applies to *settled* decisions: while one is still being discussed, it lives in a single draft and reaches the repo in one pass once the user settles it (see *Discussion mode*).
 
@@ -47,8 +47,8 @@ Every doc serves one **context tier**. Hot docs crowd out the task, so they must
 
 | Situation | Do | Read first |
 |-----------|----|------------|
-| Set up spec-kit and/or docs from scratch | **Bootstrap** — four sub-tasks in order: install Spec Kit → scaffold the minimum docs tree → write AGENTS.md → capture the first ADR | Per sub-task, as you reach it: `references/speckit.md` §Setup → `references/docs-structure.md` §Minimum scaffold → `references/agents-md.md` → `references/adr.md` |
-| Start a feature / create a spec | **Spec**: check the size gate first — below it (under ~3 tasks / 2 days), just make the change, no spec, and say so; if the user still wants one, state the gate and let them decide | `references/speckit.md` §When-to-use (the gate), then §Workflow + `references/spec-authoring.md` only if the gate passes |
+| Set up spec-kit and/or docs from scratch | **Bootstrap** — four sub-tasks in order: install Spec Kit → scaffold the minimum docs tree → write AGENTS.md → capture the first ADR | Per sub-task, as you reach it: `references/speckit.md` §2 Install & init → `references/docs-structure.md` §3 Minimum scaffold → `references/agents-md.md` → `references/adr.md` |
+| Start a feature / create a spec | **Spec**: check the size gate first — below it (under ~3 tasks / 2 days), just make the change, no spec, and say so; if the user still wants one, state the gate and let them decide | `references/speckit.md` §1 When to use it (the gate), then §4 The command workflow + `references/spec-authoring.md` only if the gate passes |
 | "Where do I document X?" | **Route**: use the table below, then the matching reference | table below |
 | Write or audit AGENTS.md / CLAUDE.md | **Hot-doc discipline** | `references/agents-md.md` |
 | A refactor happened / docs feel stale | **Freshness sweep** | `references/freshness.md` |
@@ -95,7 +95,7 @@ These are the convergent practice of Google (g3doc), GitLab, and Spotify (TechDo
 
 ## Reference index
 
-- **`references/speckit.md`** — install/init Spec Kit, what it scaffolds, the command workflow (`/speckit.specify` → … → `/speckit.converge`), when NOT to use it, Claude Code–specific practices
+- **`references/speckit.md`** — install/init Spec Kit, what it scaffolds, the command workflow (`/speckit-specify` → … → `/speckit-converge`), when NOT to use it, Claude Code–specific practices
 - **`references/spec-authoring.md`** — what a good spec/plan/tasks looks like: executable-spec checklist, committable-unit task rule, banned phrasings, requirement sentence patterns (EARS) and MUST/SHOULD/MAY keywords, tech-debt entry format, status lifecycle
 - **`references/docs-structure.md`** — the full docs tree with rationale, minimum scaffold, ARCHITECTURE.md conventions, naming
 - **`references/agents-md.md`** — AGENTS.md/CLAUDE.md discipline: 150-line target, routing-table pattern, hard platform limits, audit procedure

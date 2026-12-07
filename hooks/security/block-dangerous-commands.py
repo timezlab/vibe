@@ -24,14 +24,33 @@ import json
 import re
 import sys
 
+# Building blocks for the recursive force-delete rule. Flags may come bundled
+# (-rf) or separated (-r -f, -r --force), so the two lookaheads check that
+# some flag token is recursive and some is force; the target may be quoted and
+# may follow other operands (rm -rf build ~). A target counts only when the
+# whole token is critical: `rm -rf ./build` and `rm -rf *.log` stay routine.
+_RM_FLAG = r"\s+-{1,2}[\w-]+"
+_RM_RECURSIVE = rf"(?=(?:{_RM_FLAG})*?\s+(?:-[a-zA-Z]*[rR][a-zA-Z]*|--recursive)(?=\s|$))"
+_RM_FORCE = rf"(?=(?:{_RM_FLAG})*?\s+(?:-[a-zA-Z]*f[a-zA-Z]*|--force)(?=\s|$))"
+_RM_CRITICAL_TARGET = (
+    r"[\"']?(?:/\*?|~/?\*?|\$\{?HOME\}?/?\*?|\.\./?\*?|\./?\*?|\*)[\"']?"
+    r"(?=\s|$|[;&|)])"
+)
+_INTERPRETER = r"(?:(?:ba|z|da|fi)?sh|python[0-9.]*|perl|ruby|node|php)"
+
 # Each entry: (compiled regex, reason). Patterns aim at unambiguous danger;
 # routine commands (rm -rf node_modules, git push) must pass untouched.
 RULES = [
-    (r"\brm\s+(-[a-zA-Z]*[rR][a-zA-Z]*[fF][a-zA-Z]*|-[a-zA-Z]*[fF][a-zA-Z]*[rR][a-zA-Z]*|--recursive\s+--force|--force\s+--recursive)\s+"
-     r"(/(\s|$)|/\*|~/?(\s|$)|\$HOME\b|\.\.\/?(\s|$)|\*|\.(\s|$))",
-     "recursive force-delete targeting a critical path (/, ~, .., *, or cwd)"),
+    (rf"\brm{_RM_RECURSIVE}{_RM_FORCE}(?:{_RM_FLAG})+(?:\s+[^\s;&|]+)*?\s+{_RM_CRITICAL_TARGET}",
+     "recursive force-delete targeting a critical path (/, ~, $HOME, .., *, or cwd)"),
+    # An interpreter with no script argument (or `-`) executes stdin, so the
+    # download runs unseen; `| python3 -m json.tool` only reads data and passes.
+    (rf"\b(curl|wget)\b[^|;&]*\|\s*(sudo\s+)?{_INTERPRETER}(\s+-)?\s*(?=$|[;&|)])",
+     "piping the network into an interpreter — download, inspect, then run instead"),
     (r"\b(curl|wget)\b[^|;&]*\|\s*(sudo\s+)?(ba|z|da|fi)?sh\b",
      "piping the network into a shell — download, inspect, then run instead"),
+    (rf"\b{_INTERPRETER}\s+<\(\s*(curl|wget)\b",
+     "running a download through process substitution — download, inspect, then run instead"),
     (r"\bgit\s+push\b[^|;&]*(--force(?!-with-lease)|\s-f\b)[^|;&]*\b(main|master|production|release)\b",
      "force-push to a protected branch"),
     (r"\bgit\s+push\b[^|;&]*\b(origin|upstream)\s+(main|master|production|release)\b[^|;&]*(--force(?!-with-lease)|\s-f\b)",

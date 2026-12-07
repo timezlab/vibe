@@ -24,7 +24,7 @@ A spec must answer the questions implementation would otherwise answer by accide
 - [ ] **Open questions separated from settled decisions** — no hidden policy inside code examples; a value the request did not give is marked or listed as an assumption (§4)
 - [ ] **No "TBD", "etc.", "and more"**
 
-If a reviewer could interpret the spec in two materially different ways, it is not ready — that's what `/speckit.clarify` is for.
+If a reviewer could interpret the spec in two materially different ways, it is not ready — that's what `/speckit-clarify` is for.
 
 Sequence rule: spec → plan → tasks, never plan-first. The plan may decompose work; it may not silently redefine scope or architecture. If implementation reveals the shape is wrong: stop, update the spec, note the change in the plan, then continue.
 
@@ -98,7 +98,7 @@ A keyword marks how binding a requirement is; it does not make the requirement t
 
 A requirement often needs a value the request never stated: a threshold, a lifetime, a limit, what a second attempt does. Written straight into the line, a value you chose reads exactly like one the user gave, and nobody reviews it. Spec Kit's template has two places for such a detail; use them even when you draft only part of a spec:
 
-- **It changes scope, security, or what the user sees, and no default is clearly reasonable** → leave it open inside the line: "WHEN a login fails for the fifth time within [NEEDS CLARIFICATION: window not specified] from one IP, the API MUST return 429." Spec Kit caps these markers at three per spec and `/speckit.clarify` resolves them, so keep them for the decisions that matter.
+- **It changes scope, security, or what the user sees, and no default is clearly reasonable** → leave it open inside the line: "WHEN a login fails for the fifth time within [NEEDS CLARIFICATION: window not specified] from one IP, the API MUST return 429." Spec Kit caps these markers at three per spec and `/speckit-clarify` resolves them, so keep them for the decisions that matter.
 - **A reasonable default exists** → write the value into the requirement and list it under `## Assumptions` with the requirement's number: "FR-003: the lock lasts 15 minutes — the request gave no duration." When you draft only some sections, add that list below them.
 
 ## 5. Status lifecycle
@@ -136,4 +136,4 @@ Split by **deliverable**, not by time. Each deliverable gets its own `specs/NNN-
 - `specs/013-auth-2fa/` — TOTP
 ```
 
-This keeps each `tasks.md` committable-sized. Run `/speckit.analyze` across the set for consistency.
+This keeps each `tasks.md` committable-sized. Run `/speckit-analyze` across the set for consistency.

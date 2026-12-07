@@ -80,7 +80,7 @@ A reviewer who accepts the grounds but doubts the warrant can then say exactly t
 
 Any of: the decision creates an invariant other code must respect · reasonable engineers would disagree · you'd be annoyed if someone undid it silently · the debate took over an hour. Skip for: obvious choices, pure implementation details, things the library's own docs already state.
 
-Sources feeding ADRs: `/speckit.plan` decisions that outlive the feature (graduate them — `freshness.md` §Graduation), chat debates that reached a conclusion, "why don't we just…" questions answered for the second time.
+Sources feeding ADRs: `/speckit-plan` decisions that outlive the feature (graduate them — `freshness.md` §Graduation), chat debates that reached a conclusion, "why don't we just…" questions answered for the second time.
 
 ## Self-review before saving
 

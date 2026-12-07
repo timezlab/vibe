@@ -1,6 +1,6 @@
-# Maintaining docs-engineer
+# Maintaining docs-architect
 
-How to update this skill. This file is for maintainers (human or agent) — it is never loaded when the skill triggers, so length here is free. When asked to "update the docs-engineer skill" or "refresh the spec-kit guidance", follow this file.
+How to update this skill. This file is for maintainers (human or agent) — it is never loaded when the skill triggers, so length here is free. When asked to "update the docs-architect skill" or "refresh the spec-kit guidance", follow this file.
 
 ## Contents
 1. Source registry (what fed each file)
@@ -26,7 +26,7 @@ Content snapshot date: **2026-07-22**, Spec Kit **v0.13.4**. The spec-kit materi
 
 ## 2. When to update
 
-- Spec Kit ships a breaking change: renamed commands, changed init flags, moved directories (watch: `--integration` flag, `specs/` at root, `.claude/skills/` install target, the `/speckit.*` command list).
+- Spec Kit ships a breaking change: renamed commands, changed init flags, moved directories (watch: `--integration` flag, `specs/` at root, `.claude/skills/` install target, the `/speckit-*` command list).
 - A platform changes hot-file mechanics: AGENTS.md spec revision, Codex size limit, Claude Code `@import` behavior, Gemini `contextFileName`.
 - Real-world use shows the skill giving stale advice — treat the failure as an eval case (§5).
 - The docs tree recommendation conflicts with what a major adopted framework now recommends (Diátaxis, MADR).

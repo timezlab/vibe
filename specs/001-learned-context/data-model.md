@@ -128,7 +128,9 @@ by the review skill. Outcomes:
 
 A draft skill (`skills/<name>/SKILL.md`) or rule addition produced by the
 evolve skill from a cluster of approved instincts. Carries provenance in its
-frontmatter/header: `evolved_from: [<instinct-ids>]`. Delivered as working-
+frontmatter/header: `metadata: {evolved-from: "<instinct-ids>"}` in a skill
+(the Agent Skills spec admits extra keys only under `metadata`), a header
+comment in a rule file. Delivered as working-
 tree changes for normal git review — never committed or merged by the
 system. On merge, source instincts transition approved → retired with
 `evolved-into` pointing at the asset path.
