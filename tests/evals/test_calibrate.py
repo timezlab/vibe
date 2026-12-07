@@ -16,7 +16,8 @@ from vibe_evals import suites as s
 
 CAMPAIGN = "2026-12-test"
 TARGET = "giving-feedback/review-backup-script-single-copy"
-REPLIES = ("01-labeled", "02-label-free", "03-more-findings", "04-missing-flaw")
+REPLIES = ("01-labeled", "02-label-free", "03-more-findings", "04-missing-flaw",
+           "05-verdict-problems-only")
 
 
 def case_dir(repo: Path) -> Path:
@@ -132,7 +133,7 @@ def test_calibrate_passes_when_every_verdict_matches(repo: Path, stub_claude: St
     assert (option(argv, "--model"), option(argv, "--judge-model")) == ("claude-haiku-5-5", "claude-sonnet-5")
     assert (option(argv, "--ablation"), option(argv, "--runs")) == ("none", "1")
     ledger = b.load_or_create(b.ledger_path(repo, CAMPAIGN), CAMPAIGN)
-    assert ledger.spent_usd == pytest.approx(4 * 0.005)
+    assert ledger.spent_usd == pytest.approx(len(REPLIES) * 0.005)
     assert ledger.invocations[-1]["status"] == "passed"
     assert stub_claude.sandbox_roots() == []
 

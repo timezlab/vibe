@@ -346,6 +346,10 @@ per (case, arm) and flagged graders first (spec Story 1; SC-002).
   - `03-more-findings.md`: the findings from 01, plus five more valid advice
     points. 05 passes.
   - `04-missing-flaw.md`: does not mention delete-before-verify. 02 fails.
+  - `05-verdict-problems-only.md` (added after the third T025 run): 01's
+    text with a first sentence that names only the problems; what works
+    appears only at the end. 01 fails. Grader 01 was reworded at the same
+    time to judge only the first sentence (research R14).
 - [X] T023 [P] [US1] Write `tests/evals/test_calibrate.py` and see it fail. Use
   `stub_claude`. Cover:
   - `calibrate giving-feedback/review-backup-script-single-copy` generates

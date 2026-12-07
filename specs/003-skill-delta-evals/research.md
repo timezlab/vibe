@@ -541,3 +541,10 @@ one-word prompt. Asked for a reason, it gave PASS twice and FAIL once. The
 FAIL reason misread the reply: it said the parts that hold up appear only at
 the end, though the first sentence names them. Grader 01's criterion is
 borderline for this judge, and the reply meets it as written.
+
+Change made after this run: grader 01 now asks for a first sentence that
+names at least one thing that already works and at least one problem that
+must be fixed, and tells the judge to read only that sentence. A new control
+reply, `05-verdict-problems-only`, opens with the problems alone and names
+what works only at the end. It must fail grader 01, so the rewording cannot
+pass everything unnoticed.
