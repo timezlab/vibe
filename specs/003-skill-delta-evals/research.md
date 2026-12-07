@@ -573,7 +573,8 @@ partway through `explaining` (rules variant): every later run ended at once
 with "You've hit your 5-hour limit", cost nothing and was not graded. The
 wrapper wrote those runs as records and exited 0; the seven records that
 measured nothing were removed, and their ledger entries are marked
-`failed`.
+`failed`. Since then, a non-zero runner exit other than 2 writes no batch
+and stops the command with exit 7 (contracts/cli.md).
 
 What the measured runs cost, API-equivalent (each run's `costUsd`, which
 includes the judge):

@@ -216,6 +216,8 @@ part. Each aggregate gives, split by `en` and `vi`:
   passed `isolation_ok`. The runner did not report `partial`. A run that
   errored (a timeout, say) still counts as present: its graders are
   `errored`, so R10 may mark them `insufficient`, but the batch stays usable.
+  When the runner itself exits non-zero (other than 2), as it does when runs
+  end on an API or usage-limit error, no batch is written at all (exit 7).
 - **partial**: the runner hit its cost ceiling (exit 2, `partial: true`), or
   fewer than `runs_per_case` runs exist for some (case, arm). Kept on disk,
   but never used as a baseline or in a comparison.

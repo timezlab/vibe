@@ -94,6 +94,29 @@ def test_pilot_records_a_partial_batch_and_run_waits_for_a_budget(repo: Path,
     assert len(stub_claude.calls) == 1
 
 
+def test_runs_the_runner_reports_as_failed_are_not_recorded(repo: Path, stub_claude: StubClaude,
+                                                             capsys: pytest.CaptureFixture[str]) -> None:
+    # The T026 pilot: the Pro plan's usage limit ended every later run at once,
+    # ungraded, and the runner exited 1 even at --threshold 0 (research R14).
+    limit = "exit 1: You've hit your 5-hour limit · resets 12:40pm (UTC)"
+    data = aggregate(slice(0, 1))
+    for case in data["cases"]:
+        for arm_runs in case["arms"].values():
+            for failed in arm_runs:
+                failed.update(error=limit, graders=[], costUsd=0.02, judgeCostUsd=0.0)
+    stub_claude.respond({"aggregate": data, "exit": 1})
+
+    assert main(repo, "--config", "C2", "pilot", "reporting", "--variant", "both") == 7
+
+    assert batch_records(repo) == []
+    assert len(stub_claude.calls) == 1  # the next invocation would fail the same way
+    entry = ledger(repo).invocations[-1]
+    assert entry["status"] == "failed"
+    assert ledger(repo).spent_usd == pytest.approx(4 * 0.02)  # the spend is still recorded
+    err = capsys.readouterr().err
+    assert "5-hour limit" in err and "nothing was recorded" in err
+
+
 def test_run_completes_the_pilot_into_one_valid_batch(repo: Path, stub_claude: StubClaude) -> None:
     stub_claude.respond({"aggregate": aggregate(slice(0, 1))}, {"aggregate": aggregate(slice(1, 3))})
     assert pilot(repo) == 0

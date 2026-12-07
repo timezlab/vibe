@@ -72,6 +72,7 @@ class Parsed:
     # Absolute paths, used for cleanup only; never written to a record.
     trace_paths: tuple[str, ...]
     cost_usd: float
+    runner_exit_code: int = 0
 
 
 def preflight(cases: Iterable[CaseInfo]) -> None:

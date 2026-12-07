@@ -30,6 +30,8 @@ from vibe_evals.configs import (
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_BEHAVIOR_JOBS = 4
+# Exit code when the runner reports runs that could not complete (contracts/cli.md).
+RUNS_FAILED_EXIT = 7
 # The order the self-test runs in: isolation on the echo model in both
 # variants, then the effort probe at high and at low effort (research R8).
 SELFTEST_PLAN = (
@@ -180,7 +182,7 @@ def _run_suite(ctx: Context, suite_dir: Path, *, variant: str, config: ModelConf
                        kept_roots=result.kept_roots)
     if result.exit_code == 2 and not parsed.partial:
         parsed = dataclasses.replace(parsed, partial=True)
-    return parsed
+    return dataclasses.replace(parsed, runner_exit_code=result.exit_code)
 
 
 def _invoke_and_parse(ctx: Context, *, skill_dir: Path, variant: str, config: ModelConfig,
@@ -238,6 +240,8 @@ def _execute(ctx: Context, plan: BatchPlan) -> int:
         ctx, skill_dir=plan.skill_dir, variant=plan.variant, config=plan.config, runs=plan.runs,
         ceiling=ceiling, invocation=plan.invocation_id, cases=plan.cases, ablation="with-without",
         case_glob=ctx.case_glob)
+    if parsed.runner_exit_code not in (0, 2):
+        _refuse_failed_runs(ctx, plan, parsed)
 
     base_runs = list(plan.base.runs) if plan.base else []
     counts = Counter((run.case, run.arm) for run in base_runs)
@@ -281,6 +285,27 @@ def _execute(ctx: Context, plan: BatchPlan) -> int:
     if status == "invalid":
         return 3
     return 2 if parsed.partial else 0
+
+
+def _refuse_failed_runs(ctx: Context, plan: BatchPlan, parsed: runner.Parsed) -> None:
+    """Record the spend of an invocation whose runs the runner reports as failed, then stop.
+
+    At --threshold 0 the runner exits non-zero (other than 2, the ceiling)
+    only when runs could not complete, such as an API or usage-limit error
+    (research R14). Those runs measured nothing, so no batch is written, and
+    the remaining invocations are not started: they would fail the same way.
+    """
+    budget.save(ctx.ledger_path(), budget.record_invocation(
+        ctx.ledger(), invocation_id=plan.invocation_id, skill=plan.skill, config=plan.config.id,
+        variant=plan.variant, runs=plan.runs, cost_usd=parsed.cost_usd, status="failed"))
+    failed = [run for run in parsed.runs if run.error]
+    details = "; ".join(f"{run.case} {run.arm}: {run.error}" for run in failed[:3])
+    raise CliError(
+        f"{plan.skill} {plan.config.id} {plan.variant}: the runner exited "
+        f"{parsed.runner_exit_code} with {len(failed)} failed run(s)"
+        f"{f' ({details})' if details else ''}; nothing was recorded and the remaining "
+        "invocations were not started. Fix the cause, then rerun.",
+        exit_code=RUNS_FAILED_EXIT)
 
 
 def _execute_all(ctx: Context, plans: list[BatchPlan]) -> int:

@@ -79,6 +79,9 @@ Completes the batches that pilot started, up to N runs per case (default 3).
   `min(per_invocation_ceiling, remaining budget)`.
 - The runner returns exit code 2 when it hits that ceiling. The batch is then
   recorded `partial`, and the command exits 2.
+- Any other non-zero runner exit (at `--threshold 0`, only runs that could
+  not complete cause one) writes no batch, records the spend as `failed`,
+  stops the remaining invocations, and exits 7. `pilot` behaves the same.
 - Writes: `skills/<skill>/evals/results/<batch-id>.json` and the ledger.
 
 ### `load [<skill>...|--all] [--held-out-only]`
@@ -145,6 +148,7 @@ graders first (SC-002). Free.
 | 4 | budget refusal |
 | 5 | comparison refused because of a provenance mismatch |
 | 6 | preflight failed: runner missing, sandbox tools missing for a Bash-granted case, or unsupported CLI version |
+| 7 | the runner reported runs that could not complete (an API or usage-limit error, say); nothing recorded, the spend is in the ledger as `failed`, and later invocations of the command were not started |
 
 ## Out of scope
 
