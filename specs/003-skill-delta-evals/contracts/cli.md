@@ -98,12 +98,23 @@ in `evals/calibration/<skill>/<case>/replies/*.md`. Each reply's frontmatter
 names the verdict every grader should give it (`expect: {<grader>: pass|fail}`).
 
 The command generates one echo case per reply: Haiku prints the reply
-verbatim. Each echo case is graded by the case's **own** `graders/`, used in
-place and not copied, so the two cannot drift apart. The campaign judge does
-the grading.
+verbatim. Each echo case is graded by the case's **own** grader files, copied
+fresh from the case into a temporary suite on every run and never committed,
+so the two cannot drift apart. (The runner refuses a symlinked `graders/`.)
+An echo case holds only the graders its reply's `expect` names, because each
+judged llm grader is a paid judge call. The campaign judge does the grading.
 
-- Exits 1 and lists every grader that disagrees with its `expect`.
-- Costs a few cents. Writes the ledger only.
+Each echo case also gets a generated regex grader, `00-echo-verbatim`. It
+passes only when the reply starts and ends exactly as the prepared reply
+does. If Haiku adds a preface or a closing line, the other verdicts judge
+text the reply never had, so they are not evidence about the graders.
+
+- Exits 1 and lists every grader that disagrees with its `expect`, each with
+  the start of the judge's explanation, and every echo that was not verbatim.
+- Prints the cost split between the echo runs and the judge.
+- Cost: about USD 0.06 per judged llm grader (inferred from a USD 1.98 run
+  with 32 judge calls; research R14). The giving-feedback case judges 13.
+  Writes the ledger only.
 
 ### `compare <before-batch> <after-batch>`
 

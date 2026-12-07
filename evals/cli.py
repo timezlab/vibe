@@ -23,7 +23,8 @@ from pathlib import Path
 
 from vibe_evals import analysis, budget, records, runner, selftest, suites
 from vibe_evals.configs import (
-    CONFIGS, ECHO_CONFIG, JUDGE_MODEL, LIMITATIONS, MIN_BASELINE_RUNS, SELFTEST_CEILING_USD,
+    CALIBRATION_CEILING_USD, CONFIGS, ECHO_CONFIG, JUDGE_MODEL, LIMITATIONS, MIN_BASELINE_RUNS,
+    SELFTEST_CEILING_USD,
     SELFTEST_RULES_CANARY, SELFTEST_SKILL_DIR, VARIANTS, ModelConfig,
 )
 
@@ -37,7 +38,7 @@ SELFTEST_PLAN = (
     ("effort", "norules", CONFIGS["C2"], "none"),
     ("effort", "norules", CONFIGS["C3"], "none"),
 )
-NOT_YET = {"load": "T037-T045", "calibrate": "T034-T036", "compare": "T030-T033"}
+NOT_YET = {"load": "T037-T045", "compare": "T030-T033"}
 
 
 class CliError(Exception):
@@ -160,27 +161,37 @@ def _argv_for_display(plan: BatchPlan, ctx: Context) -> str:
     return effort + shlex.join(argv).replace("--max-cost-usd 0.00", "--max-cost-usd <ceiling>")
 
 
+def _run_suite(ctx: Context, suite_dir: Path, *, variant: str, config: ModelConfig, runs: int,
+               ceiling: float, invocation: str, cases, ablation: str,
+               case_glob: str | None) -> runner.Parsed:
+    """Invoke the runner on a prepared suite, parse it, and remove its kept roots."""
+    result = runner.invoke(
+        suite_dir, config, runs=runs, ceiling=ceiling, jobs=ctx.jobs, case_glob=case_glob,
+        allow_tools=runner.allow_tools_for(cases),
+        scaffold=any(case.needs_scaffold for case in cases), ablation=ablation)
+    try:
+        if result.aggregate is None:
+            raise CliError(f"the runner exited {result.exit_code} without results; see its "
+                           "output above")
+        parsed = runner.parse(result.aggregate, variant, invocation=invocation,
+                              expected_model=config.model, plugin_name=suite_dir.name)
+    finally:
+        runner.cleanup(runner.trace_paths(result.aggregate), runner.allowed_sandbox_parent(),
+                       kept_roots=result.kept_roots)
+    if result.exit_code == 2 and not parsed.partial:
+        parsed = dataclasses.replace(parsed, partial=True)
+    return parsed
+
+
 def _invoke_and_parse(ctx: Context, *, skill_dir: Path, variant: str, config: ModelConfig,
                       runs: int, ceiling: float, invocation: str, cases, ablation: str,
                       case_glob: str | None, rules_canary: str | None = None) -> runner.Parsed:
     with tempfile.TemporaryDirectory(prefix="vibe-variant-") as tmp:
         variant_dir = suites.build_variant(skill_dir, variant, Path(tmp), repo_root=ctx.repo,
                                            rules_canary=rules_canary)
-        result = runner.invoke(
-            variant_dir, config, runs=runs, ceiling=ceiling, jobs=ctx.jobs, case_glob=case_glob,
-            allow_tools=runner.allow_tools_for(cases),
-            scaffold=any(case.needs_scaffold for case in cases), ablation=ablation)
-        try:
-            if result.aggregate is None:
-                raise CliError(f"the runner exited {result.exit_code} without results; see its "
-                               "output above")
-            parsed = runner.parse(result.aggregate, variant, invocation=invocation,
-                                  expected_model=config.model, plugin_name=variant_dir.name)
-        finally:
-            runner.cleanup(runner.trace_paths(result.aggregate), runner.allowed_sandbox_parent())
-    if result.exit_code == 2 and not parsed.partial:
-        parsed = dataclasses.replace(parsed, partial=True)
-    return parsed
+        return _run_suite(ctx, variant_dir, variant=variant, config=config, runs=runs,
+                          ceiling=ceiling, invocation=invocation, cases=cases, ablation=ablation,
+                          case_glob=case_glob)
 
 
 def _status(plan: BatchPlan, parsed: runner.Parsed,
@@ -425,6 +436,66 @@ def cmd_selftest(ctx: Context, args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_calibrate(ctx: Context, args: argparse.Namespace) -> int:
+    with tempfile.TemporaryDirectory(prefix="vibe-calibration-") as tmp:
+        suite = suites.build_calibration(ctx.repo, args.target, Path(tmp))
+        cases = tuple(suites.validate_case(case) for case in suites.case_dirs(suite.path))
+        runner.preflight(cases)
+        # Allowed before a confirmed budget, like a pilot: it costs a few cents
+        # and gates the first baseline (T025).
+        budget.authorize(ctx.ledger(), estimate_usd=0.0, is_pilot=True,
+                         cli_version=runner.cli_version())
+        if ctx.dry_run:
+            argv = runner.build_argv(Path("<tmp>") / suite.path.name, ECHO_CONFIG, runs=1,
+                                     ceiling=CALIBRATION_CEILING_USD, jobs=ctx.jobs,
+                                     output_dir=Path("<tmp>"), ablation="none")
+            print(f"{args.target}: {len(suite.expect)} replies; {shlex.join(argv)}")
+            return 0
+        invocation = f"calibrate/{args.target}/{_now():%Y%m%dT%H%MZ}"
+        parsed = _run_suite(
+            ctx, suite.path, variant="norules", config=ECHO_CONFIG, runs=1,
+            ceiling=min(CALIBRATION_CEILING_USD, budget.ceiling_for_next(ctx.ledger())),
+            invocation=invocation, cases=cases, ablation="none", case_glob=None)
+
+    graded = {run.case: {g.name: g for g in run.graders} for run in parsed.runs}
+    disagreements = [f"{run.case}: the run failed: {run.error}" for run in parsed.runs if run.error]
+    for reply, expect in suite.expect.items():
+        echo = graded.get(reply, {}).get(suites.ECHO_GRADER)
+        if echo is None or echo.verdict != "pass":
+            disagreements.append(f"{reply}: the echo was not verbatim "
+                                 f"({echo.verdict if echo else 'not graded'}), so its verdicts "
+                                 "are not evidence about the graders")
+        for grader, expected in expect.items():
+            verdict = graded.get(reply, {}).get(grader)
+            got = verdict.verdict if verdict and verdict.verdict in ("pass", "fail") else "not graded"
+            if got != expected:
+                line = f"{reply}: {grader} expected {expected}, got {got}"
+                if verdict and verdict.explanation:
+                    line += f"\n    judge: {verdict.explanation[:300]}"
+                disagreements.append(line)
+    leaks = [run for run in parsed.runs if not run.isolation_ok]
+    status = "failed" if disagreements or leaks else "passed"
+    skill = args.target.partition("/")[0]
+    budget.save(ctx.ledger_path(), budget.record_invocation(
+        ctx.ledger(), invocation_id=invocation, skill=skill, config=ECHO_CONFIG.id,
+        variant="calibrate", runs=1, cost_usd=parsed.cost_usd, status=status))
+    agent = sum(run.cost_usd for run in parsed.runs)
+    judge = sum(run.judge_cost_usd for run in parsed.runs)
+    print(f"calibrate {args.target}: cost USD {parsed.cost_usd:.2f} "
+          f"(agent USD {agent:.2f}, judge USD {judge:.2f})")
+    for line in disagreements:
+        _error(f"calibrate: {line}")
+    if leaks:
+        _error(f"calibrate: isolation failed in {len(leaks)} run(s); the verdicts cannot be trusted")
+        return 3
+    if disagreements:
+        return 1
+    checks = sum(len(expect) for expect in suite.expect.values())
+    print(f"calibration passed for {args.target}: {checks} verdicts across "
+          f"{len(suite.expect)} replies match, every echo verbatim")
+    return 0
+
+
 def _flags(entry: dict) -> list[str]:
     flags = []
     if any(arm["unstable"] for arm in entry["arms"].values()):
@@ -487,7 +558,7 @@ def cmd_report(ctx: Context, args: argparse.Namespace) -> int:
 
 HANDLERS = {
     "selftest": cmd_selftest, "pilot": cmd_pilot, "budget": cmd_budget, "run": cmd_run,
-    "report": cmd_report,
+    "report": cmd_report, "calibrate": cmd_calibrate,
 }
 
 
@@ -517,6 +588,8 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--runs", type=int, default=MIN_BASELINE_RUNS)
     report = sub.add_parser("report", help="print the latest valid batches, flagged graders first")
     report.add_argument("skills", nargs="*")
+    calibrate = sub.add_parser("calibrate", help="check a case's graders against prepared replies")
+    calibrate.add_argument("target", metavar="<skill>/<case>")
     for name, tasks in NOT_YET.items():
         sub.add_parser(name, help=f"not implemented yet ({tasks})")
     return parser

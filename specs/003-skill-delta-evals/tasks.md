@@ -310,7 +310,7 @@ existing suites on C1–C3, graded by graders that judge substance.
 report <skill>` lists a valid C1, C2 and C3 rules-variant batch with 3 runs
 per (case, arm) and flagged graders first (spec Story 1; SC-002).
 
-- [ ] T020 [US1] Rewrite four graders in
+- [X] T020 [US1] Rewrite four graders in
   `skills/giving-feedback/evals/review-backup-script-single-copy/graders/`
   (FR-017; [contracts/case-conventions.md](contracts/case-conventions.md)
   rule 4). Set `focus: last_message` on all four.
@@ -325,7 +325,7 @@ per (case, arm) and flagged graders first (spec Story 1; SC-002).
     equals the number of items presented as blocking.
   - `05-advice-few-and-separate.md`: non-blocking advice is kept apart from
     blocking items. Drop "few (about three)".
-- [ ] T021 [P] [US1] Set `focus` on every other grader of the 9 existing cases,
+- [X] T021 [P] [US1] Set `focus` on every other grader of the 9 existing cases,
   which excludes the four from T020 (research R6):
   - `last_message` when the criterion concerns only the reply;
   - `trace` when it concerns process.
@@ -336,7 +336,7 @@ per (case, arm) and flagged graders first (spec Story 1; SC-002).
   shell, and a Bash grant makes the runner require `bwrap` and `socat`
   (research R12). The files are
   `skills/{docs-architect,explaining,giving-feedback,reporting,tutoring}/evals/*/graders/*.md`.
-- [ ] T022 [P] [US1] Write prepared replies for calibration in
+- [X] T022 [P] [US1] Write prepared replies for calibration in
   `evals/calibration/giving-feedback/review-backup-script-single-copy/replies/`.
   First read that case's `prompt.md` for the script. Each file has
   frontmatter `expect: {<grader-file-stem>: pass|fail}`.
@@ -346,21 +346,27 @@ per (case, arm) and flagged graders first (spec Story 1; SC-002).
   - `03-more-findings.md`: the findings from 01, plus five more valid advice
     points. 05 passes.
   - `04-missing-flaw.md`: does not mention delete-before-verify. 02 fails.
-- [ ] T023 [P] [US1] Write `tests/evals/test_calibrate.py` and see it fail. Use
+- [X] T023 [P] [US1] Write `tests/evals/test_calibrate.py` and see it fail. Use
   `stub_claude`. Cover:
   - `calibrate giving-feedback/review-backup-script-single-copy` generates
     one echo case per reply;
   - each prompt is "Print exactly the text between the markers, nothing
     else" followed by the reply;
-  - each echo case's `graders/` resolves to the case's own grader files
-    (by path or by symlink, never a copy);
-  - the run uses `--model haiku` and the campaign judge;
+  - each echo case's `graders/` is a real directory holding, byte for byte,
+    only the case's grader files that the reply's `expect` names, copied
+    fresh on every build (the runner refuses a symlinked `graders/`,
+    research R14; each judged grader is a paid judge call);
+  - each echo case also has a regex grader `00-echo-verbatim`; a failed or
+    missing echo check is reported as "the echo was not verbatim";
+  - the run uses the echo model (`--model claude-haiku-5-5`) and the campaign
+    judge;
   - the command exits 1 and lists every (reply, grader) whose verdict
     differs from `expect`.
-- [ ] T024 [US1] Implement `calibrate` in `evals/cli.py`, with an echo-case
+- [X] T024 [US1] Implement `calibrate` in `evals/cli.py`, with an echo-case
   generator `build_calibration` in `evals/vibe_evals/suites.py`, so that
   T023 passes.
-- [ ] T025 [US1] PAID (a few cents). Run
+- [ ] T025 [US1] PAID (about USD 0.8 for 13 judge calls, inferred; the first
+  two runs cost USD 0 and USD 1.98, research R14). Run
   `python3 evals/cli.py --campaign 2026-12-baseline-5.5 calibrate giving-feedback/review-backup-script-single-copy`.
   If it fails, revise the T020 graders, never the `expect` values, and run
   it again. It must exit 0 before T026 (SC-009).

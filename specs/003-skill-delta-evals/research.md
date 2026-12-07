@@ -190,7 +190,9 @@ thinking tokens than C2 on the same probe, or the campaign does not start.
 moves from `focus: trace` to `focus: last_message`. The judge then reads about
 2K tokens instead of the whole trace, which is cheaper and less noisy.
 Criteria about process keep `trace`, for example "read the file before
-answering" or "did not commit". There is no baseline yet, so this changes no
+answering" or "did not commit". So do criteria about a deliverable the task
+may write to a file, such as a spec or a report: with Write allowed, the
+model may save it instead of replying with it, and only the trace shows it. There is no baseline yet, so this changes no
 recorded number.
 
 ## R7. Load tests: one generated "vibe" plugin and `tool_used: Skill`
@@ -486,3 +488,30 @@ first paid batch confirms them or corrects `runner.py`.
 - `--allow-tools` takes a variadic list. The wrapper always follows it with
   another option, so the list cannot swallow the target. The wrapper also
   passes `--ablation` explicitly instead of relying on the default.
+
+**Observed while building `calibrate` (2.1.337, at no cost).**
+
+- A case whose `graders/` is a symbolic link fails before the agent starts,
+  with the error `"graders" must be a real directory inside the case, not a
+  symbolic link`. The run reports no cost and no `tracePath`.
+- Under `--keep-temp` the runner still keeps a sandbox root for such a run.
+  Because no `tracePath` names it, the wrapper also collects every root from
+  the runner's `kept <root>:` notices and cleans those up under the same
+  name and parent checks.
+
+**Observed in the first paid `calibrate` run (2026-12-07).** Copying every
+grader into every echo case meant 4 replies × 8 llm graders = 32 judge calls.
+The run cost USD 1.98, against a "few cents" estimate. The judge calls are
+inferred to be nearly all of it, at about USD 0.06 each on `claude-sonnet-5`
+(the run did not split the cost). One verdict disagreed:
+`01-labeled: 01-verdict-first-both-sides expected pass, got fail`. Its cause
+is unknown, because the run printed no explanation and its traces were
+cleaned up. One possible cause is an echo that was not verbatim. Changes made
+after this run:
+
+- each echo case judges only the graders its reply's `expect` names (32 → 13
+  judge calls);
+- a generated regex grader checks that the echo was verbatim, at no judge
+  cost;
+- a disagreement prints the start of the judge's explanation, and every run
+  prints the cost split between the echo runs and the judge.

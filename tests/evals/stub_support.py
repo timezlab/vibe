@@ -35,8 +35,31 @@ def _substitute(value, mapping: dict[str, str]):
     return value
 
 
-def materialize(aggregate: dict, sandbox_parent: Path, plugin_dir: Path) -> dict:
-    """Create one sealed sandbox root per run and point tracePath at it."""
+def _new_root(sandbox_parent: Path, announce: bool) -> Path:
+    root = sandbox_parent / f"claude-eval-{uuid.uuid4().hex[:8]}"
+    (root / "out").mkdir(parents=True)
+    if announce:  # the real runner's wording under --keep-temp (research R14)
+        print(f"\u26a0 kept {root}: home/ and tmp/ in it were written by the plugin under test "
+              f"and are sealed in {root}/sealed (mode 000)", file=sys.stderr)
+    return root
+
+
+def _seal(root: Path) -> None:
+    sealed = root / "sealed" / "home"
+    sealed.mkdir(parents=True)
+    (sealed / "leftover.txt").write_text("written by the plugin under test\n")
+    os.chmod(sealed, 0o000)
+    os.chmod(root / "sealed", 0o000)
+    os.chmod(root, 0o555)
+
+
+def materialize(aggregate: dict, sandbox_parent: Path, plugin_dir: Path, *, announce: bool = False,
+                orphans: int = 0) -> dict:
+    """Create one sealed sandbox root per run and point tracePath at it.
+
+    `orphans` adds roots no run points at, like a run that failed before it
+    wrote a trace: the runner keeps the root but reports no tracePath.
+    """
     result = copy.deepcopy(aggregate)
     base = {"{PLUGIN_PATH}": str(plugin_dir), "{PLUGIN}": plugin_dir.name}
     result = _substitute(result, base)
@@ -47,8 +70,7 @@ def materialize(aggregate: dict, sandbox_parent: Path, plugin_dir: Path) -> dict
                 trace_name = run.get("tracePath") or ""
                 if not trace_name:
                     continue
-                root = sandbox_parent / f"claude-eval-{uuid.uuid4().hex[:8]}"
-                (root / "out").mkdir(parents=True)
+                root = _new_root(sandbox_parent, announce)
                 mapping = {**base, "{ROOT}": str(root)}
                 events = [
                     json.dumps(_substitute(json.loads(line), mapping))
@@ -56,14 +78,11 @@ def materialize(aggregate: dict, sandbox_parent: Path, plugin_dir: Path) -> dict
                     if line.strip()
                 ]
                 (root / "out" / "trace.jsonl").write_text("\n".join(events) + "\n")
-                sealed = root / "sealed" / "home"
-                sealed.mkdir(parents=True)
-                (sealed / "leftover.txt").write_text("written by the plugin under test\n")
-                os.chmod(sealed, 0o000)
-                os.chmod(root / "sealed", 0o000)
-                os.chmod(root, 0o555)
+                _seal(root)
                 run["tracePath"] = str(root / "out" / "trace.jsonl")
                 run["graders"] = _substitute(run["graders"], mapping)
+    for _ in range(orphans):
+        _seal(_new_root(sandbox_parent, announce))
     return result
 
 
@@ -97,7 +116,8 @@ def main(argv: list[str]) -> int:
     if isinstance(aggregate, str):
         aggregate = json.loads((FIXTURE_DIR / aggregate).read_text())
     plugin_dir = Path(argv[2])
-    materialized = materialize(aggregate, Path(config["sandbox_parent"]), plugin_dir)
+    materialized = materialize(aggregate, Path(config["sandbox_parent"]), plugin_dir,
+                               announce="--keep-temp" in argv, orphans=int(response.get("orphans", 0)))
     json_path = _option(argv, "--json")
     if json_path:
         Path(json_path).write_text(json.dumps(materialized))

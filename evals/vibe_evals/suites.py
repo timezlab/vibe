@@ -47,11 +47,12 @@ class RevisionError(RuntimeError):
 # --- frontmatter -------------------------------------------------------------
 #
 # A small parser for the YAML subset vibe's cases use: scalars, quoted
-# strings, flow and block lists, and literal/folded block scalars. Anything
+# strings, flow and block lists, block mappings, and literal/folded block
+# scalars. Anything
 # else raises CaseError instead of being guessed at; extend the parser when a
 # case needs more, rather than adding PyYAML (plan.md: stdlib only).
 
-_KEY_LINE = re.compile(r"^([A-Za-z_][A-Za-z0-9_-]*)[ \t]*:(?:[ \t]+(.*))?$")
+_KEY_LINE = re.compile(r"^([A-Za-z0-9_][A-Za-z0-9_.-]*)[ \t]*:(?:[ \t]+(.*))?$")
 _INT = re.compile(r"^[-+]?\d+$")
 _FLOAT = re.compile(r"^[-+]?(?:\d+\.\d*|\.\d+|\d+(?:\.\d*)?[eE][-+]?\d+)$")
 _BLOCK_HEADER = re.compile(r"^([|>])([-+]?)$")
@@ -205,7 +206,12 @@ def parse_yaml_document(text: str) -> dict:
         elif all(item == "-" or item.startswith("- ") for item in items):
             data[key] = [_scalar(item[1:]) for item in items]
         else:
-            raise CaseError(f"{key}: nested mappings are not supported")
+            # A nested block mapping: dedent it and parse it the same way.
+            indent = min(len(line) - len(line.lstrip(" ")) for line in nested if line.strip())
+            try:
+                data[key] = parse_yaml_document("\n".join(line[indent:] for line in nested))
+            except CaseError as error:
+                raise CaseError(f"{key}: {error}") from error
     return data
 
 
@@ -460,3 +466,101 @@ def revisions(repo_root: Path, skill_dir: Path) -> RevisionInfo:
         cases=cases,
         dirty_paths=tuple(sorted(dirty)),
     )
+
+
+# --- calibration -------------------------------------------------------------
+#
+# A calibration suite checks that a case's graders judge substance (SC-009):
+# the echo model prints a prepared reply verbatim, and the case's own graders
+# judge it. The runner refuses a symlinked graders/ (research R14), so the
+# grader files are copied fresh from the case on every build into a temporary
+# suite that is never committed; the two cannot drift. Each echo case holds
+# only the graders its reply's `expect` names: every judged llm grader is a
+# paid judge call.
+
+CALIBRATION_DIR = "evals/calibration"
+CALIBRATION_PLUGIN = "calibration-echo"
+ECHO_INSTRUCTION = "Print exactly the text between the markers, nothing else."
+VERDICT_VALUES = ("pass", "fail")
+# A free regex grader added to every echo case: if the echo model adds a
+# preface or a closing line, the case's verdicts judge text it did not get.
+ECHO_GRADER = "00-echo-verbatim"
+ECHO_ANCHOR_CHARS = 40
+_JS_REGEX_SPECIALS = re.compile(r"[\\^$.*+?()\[\]{}|/]")
+
+
+def _js_escape(text: str) -> str:
+    return _JS_REGEX_SPECIALS.sub(lambda match: "\\" + match.group(0), text)
+
+
+def echo_pattern(body: str) -> str:
+    """A pattern for a reply that starts and ends exactly as `body` does."""
+    body = body.strip()
+    if len(body) <= 2 * ECHO_ANCHOR_CHARS:
+        return rf"^\s*{_js_escape(body)}\s*$"
+    lines = body.splitlines()
+    start, end = lines[0][:ECHO_ANCHOR_CHARS], lines[-1][-ECHO_ANCHOR_CHARS:]
+    return rf"^\s*{_js_escape(start)}[\s\S]*{_js_escape(end)}\s*$"
+
+
+@dataclass(frozen=True)
+class CalibrationSuite:
+    path: Path
+    # reply stem -> grader stem -> the verdict a sound grader gives it
+    expect: dict[str, dict[str, str]]
+
+
+def _reply_expectations(reply: Path, grader_stems: set[str]) -> dict[str, str]:
+    frontmatter, _ = parse_frontmatter(reply.read_text(encoding="utf-8"))
+    expect = frontmatter.get("expect")
+    if not isinstance(expect, dict) or not expect:
+        raise CaseError(f"{reply.name}: frontmatter needs an `expect` mapping of grader to "
+                        "pass or fail")
+    for grader, verdict in expect.items():
+        if grader not in grader_stems:
+            raise CaseError(f"{reply.name}: expect names {grader}, which is not a grader of "
+                            "the case")
+        if verdict not in VERDICT_VALUES:
+            raise CaseError(f"{reply.name}: expect for {grader} must be pass or fail")
+    return {str(grader): str(verdict) for grader, verdict in expect.items()}
+
+
+def build_calibration(repo_root: Path, target: str, dest_parent: Path) -> CalibrationSuite:
+    """Generate the echo suite for `<skill>/<case>` under `dest_parent`."""
+    skill, _, case = target.partition("/")
+    case_dir = repo_root / "skills" / skill / "evals" / case
+    if not skill or not case or not (case_dir / "graders").is_dir():
+        raise CaseError(f"{target}: expected <skill>/<case> naming a case with graders/")
+    replies = sorted((repo_root / CALIBRATION_DIR / skill / case / "replies").glob("*.md"))
+    if not replies:
+        raise CaseError(f"{target}: no prepared replies in {CALIBRATION_DIR}/{target}/replies/")
+    graders_dir = (case_dir / "graders").resolve()
+    grader_stems = {path.stem for path in graders_dir.glob("*.md")}
+
+    root = dest_parent / CALIBRATION_PLUGIN
+    (root / "evals").mkdir(parents=True)
+    (root / "SKILL.md").write_text(
+        f"---\nname: {CALIBRATION_PLUGIN}\ndescription: Harness for grader calibration in "
+        "vibe's eval wrapper. Never useful for real work.\n---\n\n# Calibration echo\n\n"
+        "Generated by evals/cli.py calibrate; it has no instructions.\n", encoding="utf-8")
+    expect = {}
+    for reply in replies:
+        expect[reply.stem] = _reply_expectations(reply, grader_stems)
+        _, body = parse_frontmatter(reply.read_text(encoding="utf-8"))
+        echo = root / "evals" / reply.stem
+        echo.mkdir()
+        (echo / "case.yaml").write_text(
+            f'schema_version: "1.1"\nname: {reply.stem}\nexpected_outcome: |\n'
+            "  The prepared reply, printed verbatim.\n", encoding="utf-8")
+        (echo / "prompt.md").write_text(
+            "---\nmax_turns: 2\ntimeout_seconds: 120\nallowed_tools: []\n---\n\n"
+            f"{ECHO_INSTRUCTION}\n\n<<<BEGIN>>>\n{body.strip()}\n<<<END>>>\n", encoding="utf-8")
+        (echo / "graders").mkdir()
+        for grader in expect[reply.stem]:
+            shutil.copy2(graders_dir / f"{grader}.md", echo / "graders" / f"{grader}.md")
+        quoted = echo_pattern(body).replace("'", "''")
+        (echo / "graders" / f"{ECHO_GRADER}.md").write_text(
+            f"---\ntype: regex\ntarget: last_message\npattern: '{quoted}'\nweight: 1\n---\n\n"
+            "Passes when the reply starts and ends exactly as the prepared reply does, so the "
+            "echo added nothing. Generated by evals/cli.py calibrate.\n", encoding="utf-8")
+    return CalibrationSuite(path=root, expect=expect)

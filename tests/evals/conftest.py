@@ -94,18 +94,18 @@ def stub_claude(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> StubClaude:
 
 @pytest.fixture
 def tmp_repo(tmp_path: Path) -> Path:
-    """A one-commit git repo holding skills/reporting, the rules, and the self-test."""
+    """A one-commit git repo: two skills with suites, the rules, the self-test, calibration."""
     repo = tmp_path / "repo"
     repo.mkdir()
-    shutil.copytree(REPO_ROOT / "skills" / "reporting", repo / "skills" / "reporting",
-                    ignore=shutil.ignore_patterns("results"))
+    for skill in ("reporting", "giving-feedback"):
+        shutil.copytree(REPO_ROOT / "skills" / skill, repo / "skills" / skill,
+                        ignore=shutil.ignore_patterns("results"))
     (repo / "rules" / "common").mkdir(parents=True)
     shutil.copy2(REPO_ROOT / "rules" / "README.md", repo / "rules" / "README.md")
     for rule in (REPO_ROOT / "rules" / "common").glob("*.md"):
         shutil.copy2(rule, repo / "rules" / "common" / rule.name)
-    selftest = REPO_ROOT / "evals" / "selftest"
-    if (selftest / "probe-skill").exists():
-        shutil.copytree(selftest, repo / "evals" / "selftest")
+    for folder in ("selftest", "calibration"):
+        shutil.copytree(REPO_ROOT / "evals" / folder, repo / "evals" / folder)
     (repo / "evals" / "campaigns").mkdir(parents=True, exist_ok=True)
     git("init", "-q", cwd=repo)
     git("add", "-A", cwd=repo)

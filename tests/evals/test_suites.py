@@ -111,7 +111,8 @@ def test_the_existing_reporting_cases_validate(tmp_repo: Path) -> None:
 
     assert [info.name for info in infos] == [
         "after-action-review-upgrade-overrun", "task-report-unspecified-choices"]
-    assert all(info.needs_sandbox and not info.needs_scaffold for info in infos)
+    # No existing case needs a shell, so none needs the runner's sandbox (T021).
+    assert not any(info.needs_sandbox or info.needs_scaffold for info in infos)
 
 
 def test_a_required_tool_missing_from_allowed_tools_is_refused(tmp_path: Path) -> None:
@@ -224,7 +225,7 @@ def test_case_yaml_without_delimiters_parses() -> None:
 @pytest.mark.parametrize(
     "construct",
     [
-        "nested:\n  key: value\n",
+        "items:\n  - key: value\n",
         "flow: {a: 1}\n",
         "anchor: &a value\n",
         "alias: *a\n",

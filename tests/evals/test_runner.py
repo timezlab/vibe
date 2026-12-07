@@ -235,6 +235,30 @@ def test_cleanup_removes_exactly_the_batch_roots(stub_claude: StubClaude, varian
     assert stub_claude.sandbox_roots() == [decoy]
 
 
+def test_cleanup_also_removes_announced_roots_that_no_run_points_at(stub_claude: StubClaude,
+                                                                    variant_dir: Path) -> None:
+    stub_claude.respond({"aggregate": "aggregate-ablation.json", "orphans": 2})
+
+    result = runner.invoke(variant_dir, CONFIGS["C2"], runs=3, ceiling=25.0, jobs=4)
+
+    assert len(stub_claude.sandbox_roots()) == 13  # 11 traced runs + 2 that never started
+    assert len(result.kept_roots) == 13
+    removed = runner.cleanup(runner.trace_paths(result.aggregate), runner.allowed_sandbox_parent(),
+                             kept_roots=result.kept_roots)
+    assert removed == 13
+    assert stub_claude.sandbox_roots() == []
+
+
+def test_an_announced_root_outside_the_temp_dir_is_refused(stub_claude: StubClaude,
+                                                           tmp_path: Path) -> None:
+    elsewhere = tmp_path / "claude-eval-abc"
+    elsewhere.mkdir()
+
+    with pytest.raises(runner.CleanupError):
+        runner.cleanup((), runner.allowed_sandbox_parent(), kept_roots=(str(elsewhere),))
+    assert elsewhere.exists()
+
+
 @pytest.mark.parametrize("bad", ["wrong-name", "outside"])
 def test_cleanup_refuses_any_other_path_before_deleting(stub_claude: StubClaude, variant_dir: Path,
                                                         tmp_path: Path, bad: str) -> None:

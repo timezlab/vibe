@@ -47,6 +47,8 @@ ARMS = ("bare", "skill", "rules", "rules+skill")
 PER_INVOCATION_CEILING_USD = 25.0
 # Each self-test invocation is a single cheap run (research R8).
 SELFTEST_CEILING_USD = 1.0
+# A calibration invocation echoes a few prepared replies once each.
+CALIBRATION_CEILING_USD = 1.0
 MIN_BASELINE_RUNS = 3
 
 # What a real session in this repo loads unconditionally (research R3).

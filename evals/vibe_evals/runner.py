@@ -32,6 +32,8 @@ SANDBOX_INSTALL_HINT = "sudo apt install bubblewrap socat"
 SUBAGENT_TOOL_NAMES = ("Agent", "Task")
 SANDBOX_PLACEHOLDER = "<sandbox>"
 PLUGIN_PLACEHOLDER = "<plugin>"
+# The runner's own notice for each root it keeps under --keep-temp.
+_KEPT_NOTICE = re.compile(r"\bkept (/\S+?):")
 # A path ending in a sandbox root name, wherever the temp dir lives.
 _SANDBOX_PATH = re.compile(
     r"(?:/[^\s/'\"`]+)*/(?:" + "|".join(SANDBOX_ROOT_PATTERNS) + r")\b")
@@ -54,6 +56,10 @@ class RunnerResult:
     exit_code: int
     aggregate: dict | None
     argv: tuple[str, ...]
+    # Every sandbox root the runner said it kept. A run that fails before it
+    # writes a trace keeps a root but reports no tracePath, so cleanup needs
+    # these too.
+    kept_roots: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -139,7 +145,8 @@ def build_argv(variant_dir: Path, config: ModelConfig, *, runs: int, ceiling: fl
 def invoke(variant_dir: Path, config: ModelConfig, *, runs: int, ceiling: float, jobs: int,
            case_glob: str | None = None, allow_tools: tuple[str, ...] = (),
            scaffold: bool = False, ablation: str = "with-without") -> RunnerResult:
-    """Run the suite once. Output passes through so the operator sees progress."""
+    """Run the suite once. Output passes through so the operator sees progress,
+    and the roots it reports keeping are collected for cleanup."""
     # The aggregate and the HTML report hold absolute paths, so they live in a
     # temporary directory and are never committed (research R9).
     with tempfile.TemporaryDirectory(prefix="vibe-evals-") as tmp:
@@ -151,10 +158,17 @@ def invoke(variant_dir: Path, config: ModelConfig, *, runs: int, ceiling: float,
         env.pop(EFFORT_ENV, None)  # never inherit the operator's own setting
         if config.effort:
             env[EFFORT_ENV] = config.effort
-        completed = subprocess.run(argv, env=env, check=False)
+        kept = []
+        with subprocess.Popen(argv, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                              text=True, encoding="utf-8", errors="replace") as process:
+            for line in process.stdout:
+                sys.stdout.write(line)
+                sys.stdout.flush()
+                kept.extend(_KEPT_NOTICE.findall(line))
         json_path = output_dir / "aggregate.json"
         aggregate = json.loads(json_path.read_text()) if json_path.exists() else None
-    return RunnerResult(exit_code=completed.returncode, aggregate=aggregate, argv=tuple(argv))
+    return RunnerResult(exit_code=process.returncode, aggregate=aggregate, argv=tuple(argv),
+                        kept_roots=tuple(dict.fromkeys(kept)))
 
 
 # --- traces ------------------------------------------------------------------
@@ -340,9 +354,12 @@ def allowed_sandbox_parent() -> Path:
 
 def _sandbox_root(trace_path: str, allowed_parent: Path) -> Path:
     trace = Path(trace_path)
-    root = trace.parent.parent
     if trace.name != "trace.jsonl" or trace.parent.name != "out":
         raise CleanupError(f"{trace.name}: not a runner trace path; nothing was deleted")
+    return _checked_root(trace.parent.parent, allowed_parent)
+
+
+def _checked_root(root: Path, allowed_parent: Path) -> Path:
     if not any(re.fullmatch(pattern, root.name) for pattern in SANDBOX_ROOT_PATTERNS):
         raise CleanupError(f"{root.name} is not a sandbox root name; nothing was deleted")
     if root.is_symlink() or Path(os.path.realpath(root.parent)) != allowed_parent:
@@ -362,16 +379,19 @@ def _make_writable(root: Path) -> None:
                 os.chmod(path, 0o700)
 
 
-def cleanup(trace_paths: Iterable[str], allowed_parent: Path) -> int:
-    """Delete the sandbox roots named by these traces; return how many were removed.
+def cleanup(trace_paths: Iterable[str], allowed_parent: Path, *,
+            kept_roots: Iterable[str] = ()) -> int:
+    """Delete the sandbox roots this invocation produced; return how many were removed.
 
+    The roots come from the traces and from the runner's own "kept" notices.
     Every path is checked before anything is deleted, so one bad path leaves
     every root in place.
     """
     allowed_parent = Path(os.path.realpath(allowed_parent))
     roots: list[Path] = []
-    for trace_path in trace_paths:
-        root = _sandbox_root(trace_path, allowed_parent)
+    candidates = [_sandbox_root(trace_path, allowed_parent) for trace_path in trace_paths]
+    candidates += [_checked_root(Path(root), allowed_parent) for root in kept_roots]
+    for root in candidates:
         if root not in roots:
             roots.append(root)
     removed = 0
