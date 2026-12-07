@@ -1,7 +1,26 @@
 {
   "confirmed_budget_usd": null,
   "id": "2026-12-baseline-5.5",
-  "invocations": [],
+  "invocations": [
+    {
+      "config": "echo",
+      "cost_usd": 0.0,
+      "id": "calibrate/giving-feedback/review-backup-script-single-copy/20261207T0832Z",
+      "runs": 1,
+      "skill": "giving-feedback",
+      "status": "failed",
+      "variant": "calibrate"
+    },
+    {
+      "config": "echo",
+      "cost_usd": 1.983318,
+      "id": "calibrate/giving-feedback/review-backup-script-single-copy/20261207T0835Z",
+      "runs": 1,
+      "skill": "giving-feedback",
+      "status": "failed",
+      "variant": "calibrate"
+    }
+  ],
   "per_invocation_ceiling_usd": 25.0,
   "selftest": {
     "cli_version": "2.1.337",
@@ -12,5 +31,5 @@
     },
     "passed": true
   },
-  "spent_usd": 0.056134
+  "spent_usd": 2.039452
 }
