@@ -457,7 +457,10 @@ so that a change in them shows up.
     `delta`.
 - Each run:
   - `score`, `passed`, `turns`, `durationSeconds`, `startedAt`;
-  - `costUsd` (agent) and `judgeCostUsd`;
+  - `costUsd`, the agent and the judge together, and `judgeCostUsd`, the
+    judge's share of it. Verified in the 2.1.337 bundle: a graded run
+    returns `cost_usd: <agent> + <judge>, judge_cost_usd: <judge>`. Adding
+    the two counts the judge twice; the wrapper did so until the T026 pilot.
   - `skippedPaidGraders`;
   - `tracePath`, an absolute path to `<sandbox root>/out/trace.jsonl`;
   - `error`, a string or null. When the run failed to start, `graders` is
@@ -563,3 +566,29 @@ must be fixed, and tells the judge to read only that sentence. A new control
 reply, `05-verdict-problems-only`, opens with the problems alone and names
 what works only at the end. It must fail grader 01, so the rewording cannot
 pass everything unnoticed.
+
+**Observed in the T026 pilot (C2, 2026-12-07).** The account runs on a
+Claude Pro subscription. The pilot hit the plan's five-hour usage limit
+partway through `explaining` (rules variant): every later run ended at once
+with "You've hit your 5-hour limit", cost nothing and was not graded. The
+wrapper wrote those runs as records and exited 0; the seven records that
+measured nothing were removed, and their ledger entries are marked
+`failed`.
+
+What the measured runs cost, API-equivalent (each run's `costUsd`, which
+includes the judge):
+
+| Skill, variant | Runs | Total | Judge | Agent |
+|---|---|---|---|---|
+| docs-architect, norules | 2 | 7.26 | 7.05 | 0.21 |
+| docs-architect, rules | 2 | 7.07 | 6.79 | 0.28 |
+| explaining, norules | 4 | 2.46 | 2.23 | 0.23 |
+
+- The judge is 94% of the cost. `claude-opus-5` costs about USD 0.03 a call
+  on a `last_message` grader and about USD 0.20 on a `focus: trace` grader.
+- All six docs-architect graders read the trace, so each docs-architect run
+  costs about USD 3.5 in judge calls against USD 0.1 for the agent.
+- Until the pilot, the wrapper counted the judge twice (it added
+  `judgeCostUsd` to a `costUsd` that already holds it). The ledger was
+  corrected; one calibration run's cost (USD 0.99) is an estimate, because
+  its split was not printed.

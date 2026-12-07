@@ -381,6 +381,10 @@ per (case, arm) and flagged graders first (spec Story 1; SC-002).
   - Read each estimate.
   - Read any "cannot pass with the granted tools" warning the runner prints,
     and fix that case's `allowed_tools` before going on.
+  - Status 2026-12-07: partial. docs-architect (both variants) and
+    explaining (norules) were measured; the Pro plan's five-hour limit
+    stopped the rest (research R14). Re-pilot explaining (rules),
+    giving-feedback, reporting and tutoring after the limit resets.
 - [ ] T027 [US1] **GATE (maintainer)**. Read the T026 estimates, extrapolate
   to C3 and C1 (C1 costs about 2× C2 at list prices), then run
   `python3 evals/cli.py --campaign 2026-12-baseline-5.5 budget --confirm <usd>`.
