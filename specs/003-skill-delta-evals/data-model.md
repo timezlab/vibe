@@ -105,8 +105,8 @@ The full contract is in [contracts/request-set.md](contracts/request-set.md).
 | `score` | float 0..1 | aggregate |
 | `turns` | int | aggregate |
 | `duration_s` | float | aggregate |
-| `cost_usd` | float | aggregate (agent) |
-| `judge_cost_usd` | float | aggregate |
+| `cost_usd` | float | aggregate: agent and judge together (research R14) |
+| `judge_cost_usd` | float | aggregate: the judge's share of `cost_usd` |
 | `tokens` | {`input`, `output`, `thinking`, `cache_read`, `cache_write`} | trace `result.usage` |
 | `subagents` | int | trace `result.subagent_stats` (or a count of Agent tool uses) |
 | `error` | str? | aggregate; when set, all graders are `errored` |
@@ -204,7 +204,7 @@ part. Each aggregate gives, split by `en` and `vi`:
 | `id` | e.g. `2026-12-baseline-5.5` |
 | `confirmed_budget_usd` | set by the maintainer after the pilot; required before any non-pilot invocation |
 | `per_invocation_ceiling_usd` | default 25 |
-| `spent_usd` | the sum of `cost_usd + judge_cost_usd` over every invocation, pilots included |
+| `spent_usd` | the sum of each invocation's `cost_usd` (which already includes the judge), pilots included |
 | `selftest` | {`cli_version`, `passed`, `date`, `effort_thinking`: {C2, C3}} |
 | `invocations[]` | {`id`, `skill` or `load`, `config`, `variant`, `runs`, `cost_usd`, `status`} |
 

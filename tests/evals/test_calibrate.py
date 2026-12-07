@@ -91,8 +91,8 @@ def calibration_aggregate(verdicts: dict[str, dict[str, int]]) -> dict:
         "name": reply, "dir": f"evals/{reply}", "runsPerCase": 1,
         "graders": [{"name": name, "type": "llm", "weight": 1, "config": {}} for name in graders],
         "arms": {"with": [{
-            "score": 1.0, "passed": True, "turns": 1, "durationSeconds": 2.0, "costUsd": 0.002,
-            "judgeCostUsd": 0.003, "tracePath": "trace-haiku-with.jsonl", "error": None,
+            "score": 1.0, "passed": True, "turns": 1, "durationSeconds": 2.0, "costUsd": 0.05,
+            "judgeCostUsd": 0.03, "tracePath": "trace-haiku-with.jsonl", "error": None,
             "graders": [{"name": name, "passed": passed, "weight": 1, "explanation": "x",
                          "withOnly": False, "scored": True} for name, passed in graders.items()],
         }]},
@@ -124,16 +124,20 @@ def calibrate(repo: Path) -> int:
     return cli.main(["--repo-root", str(repo), "--campaign", CAMPAIGN, "calibrate", TARGET])
 
 
-def test_calibrate_passes_when_every_verdict_matches(repo: Path, stub_claude: StubClaude) -> None:
+def test_calibrate_passes_when_every_verdict_matches(repo: Path, stub_claude: StubClaude,
+                                                     capsys: pytest.CaptureFixture[str]) -> None:
     stub_claude.respond({"aggregate": calibration_aggregate(expected_verdicts(repo))})
 
     assert calibrate(repo) == 0
+
+    # costUsd includes judgeCostUsd: five runs at 0.05, of which 0.03 is the judge.
+    assert "cost USD 0.25 (agent USD 0.10, judge USD 0.15)" in capsys.readouterr().out
 
     argv = stub_claude.calls[0]["argv"]
     assert (option(argv, "--model"), option(argv, "--judge-model")) == ("claude-haiku-5-5", "claude-opus-5")
     assert (option(argv, "--ablation"), option(argv, "--runs")) == ("none", "1")
     ledger = b.load_or_create(b.ledger_path(repo, CAMPAIGN), CAMPAIGN)
-    assert ledger.spent_usd == pytest.approx(len(REPLIES) * 0.005)
+    assert ledger.spent_usd == pytest.approx(len(REPLIES) * 0.05)
     assert ledger.invocations[-1]["status"] == "passed"
     assert stub_claude.sandbox_roots() == []
 

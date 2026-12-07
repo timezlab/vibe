@@ -479,8 +479,8 @@ def cmd_calibrate(ctx: Context, args: argparse.Namespace) -> int:
     budget.save(ctx.ledger_path(), budget.record_invocation(
         ctx.ledger(), invocation_id=invocation, skill=skill, config=ECHO_CONFIG.id,
         variant="calibrate", runs=1, cost_usd=parsed.cost_usd, status=status))
-    agent = sum(run.cost_usd for run in parsed.runs)
     judge = sum(run.judge_cost_usd for run in parsed.runs)
+    agent = parsed.cost_usd - judge  # a run's cost_usd includes its judge (research R14)
     print(f"calibrate {args.target}: cost USD {parsed.cost_usd:.2f} "
           f"(agent USD {agent:.2f}, judge USD {judge:.2f})")
     for line in disagreements:

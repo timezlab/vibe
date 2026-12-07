@@ -86,7 +86,8 @@ def test_pilot_records_a_partial_batch_and_run_waits_for_a_budget(repo: Path,
     assert record.batch_id == "20261207T0500Z-C2-rules"
     assert (record.config.model_id, record.config.effort, record.variant) == ("claude-sonnet-5-5", "high", "rules")
     assert len(record.runs) == 4 and record.runs_per_case == 3
-    assert ledger(repo).spent_usd == pytest.approx(4 * 0.11)
+    # Each fixture run's costUsd (0.1) already includes its judge (research R14).
+    assert ledger(repo).spent_usd == pytest.approx(4 * 0.1)
     assert option(stub_claude.calls[0]["argv"], "--runs") == "1"
 
     assert run(repo) == 4
@@ -113,8 +114,8 @@ def test_run_completes_the_pilot_into_one_valid_batch(repo: Path, stub_claude: S
     assert full.analysis and full.analysis["graders"]
     argv = stub_claude.calls[1]["argv"]
     assert option(argv, "--runs") == "2"
-    assert option(argv, "--max-cost-usd") == "9.56"  # min(25, 10 - 0.44 spent)
-    assert ledger(repo).spent_usd == pytest.approx(4 * 0.11 + 7 * 0.11)
+    assert option(argv, "--max-cost-usd") == "9.60"  # min(25, 10 - 0.40 spent)
+    assert ledger(repo).spent_usd == pytest.approx(4 * 0.1 + 7 * 0.1)
 
     status = git("status", "--porcelain", "--untracked-files=all", cwd=repo).splitlines()
     assert sorted(line[3:] for line in status) == sorted([
@@ -190,7 +191,7 @@ def test_dry_run_prints_the_plan_and_writes_nothing(repo: Path, stub_claude: Stu
 
     out = capsys.readouterr().out
     assert "claude plugin eval" in out and "--runs 2" in out
-    assert "estimate" in out and "0.88" in out  # 4 pilot runs x USD 0.11 x 2 more runs
+    assert "estimate" in out and "0.80" in out  # 4 pilot runs x USD 0.10 x 2 more runs
     assert len(stub_claude.calls) == 1
     assert b.ledger_path(repo, CAMPAIGN).read_text() == ledger_text
     assert git("status", "--porcelain", "--untracked-files=all", cwd=repo) == status

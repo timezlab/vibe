@@ -116,7 +116,10 @@ def test_parse_maps_arms_and_reads_each_trace(stub_claude: StubClaude, variant_d
                                "skills": ["code-review", "dataviz", "debug"]}
     assert parsed.cli_version == "2.1.337"
     assert not parsed.partial
-    assert parsed.cost_usd == pytest.approx(11 * 0.11)  # the errored run cost nothing
+    # A run's costUsd already includes its judgeCostUsd (the 2.1.337 runner
+    # returns cost_usd: agent + judge; research R14), so the total adds
+    # costUsd alone. The errored run cost nothing.
+    assert parsed.cost_usd == pytest.approx(11 * 0.1)
 
 
 def test_norules_variant_maps_to_skill_and_bare(stub_claude: StubClaude, variant_dir: Path) -> None:

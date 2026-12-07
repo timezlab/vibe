@@ -66,8 +66,8 @@ class RunRecord:
     score: float
     turns: int
     duration_s: float
-    cost_usd: float
-    judge_cost_usd: float
+    cost_usd: float  # agent and judge together, as the runner reports it
+    judge_cost_usd: float  # the judge's share of cost_usd
     tokens: Tokens | None
     subagents: int
     error: str | None

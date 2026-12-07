@@ -281,7 +281,9 @@ def parse(aggregate: dict, variant: str, *, invocation: str, expected_model: str
                 raise ValueError(f"unexpected runner arm {runner_arm!r}; expected with/without")
             is_with_arm = runner_arm == "with"
             for index, run in enumerate(arm_runs, start=1):
-                cost += float(run.get("costUsd") or 0) + float(run.get("judgeCostUsd") or 0)
+                # costUsd already includes judgeCostUsd: the runner returns
+                # agent + judge as cost_usd (research R14).
+                cost += float(run.get("costUsd") or 0)
                 trace_path = run.get("tracePath") or ""
                 roots = [Path(trace_path).parent.parent] if trace_path else []
                 tokens, subagents, notes = None, 0, []

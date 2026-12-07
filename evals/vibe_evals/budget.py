@@ -83,12 +83,13 @@ def record_selftest(ledger: CampaignLedger, *, cli_version: str, passed: bool, d
 def estimate(runs: Iterable[RunRecord], *, target_runs: int) -> float:
     """Cost of bringing every (case, arm) up to `target_runs`.
 
-    Each missing run is priced at the mean cost (agent plus judge) of the runs
-    that (case, arm) already has; the pilot gives that first run (R11).
+    Each missing run is priced at the mean cost of the runs that (case, arm)
+    already has; the pilot gives that first run (R11). A run's cost_usd
+    already includes its judge's share (research R14).
     """
     costs: dict[tuple[str, str], list[float]] = defaultdict(list)
     for run in runs:
-        costs[(run.case, run.arm)].append(run.cost_usd + run.judge_cost_usd)
+        costs[(run.case, run.arm)].append(run.cost_usd)
     total = 0.0
     for values in costs.values():
         remaining = max(0, target_runs - len(values))

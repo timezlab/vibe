@@ -50,7 +50,8 @@ def test_a_non_pilot_invocation_needs_a_confirmed_budget() -> None:
 
 
 def test_estimate_is_the_pilot_cost_times_the_remaining_runs() -> None:
-    pilot = [run("a", "rules+skill", 0.1, 0.01), run("a", "rules", 0.2), run("b", "rules", 0.05, 0.05)]
+    # cost_usd already includes the judge's share (research R14).
+    pilot = [run("a", "rules+skill", 0.11, 0.01), run("a", "rules", 0.2), run("b", "rules", 0.1, 0.05)]
 
     assert b.estimate(pilot, target_runs=3) == pytest.approx((0.11 + 0.2 + 0.1) * 2)
     assert b.estimate(pilot, target_runs=1) == 0.0
