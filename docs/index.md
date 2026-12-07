@@ -32,6 +32,7 @@ Navigation only — content lives in the linked documents.
 ## Reference
 
 - [reference/platform-directories.md](reference/platform-directories.md) — where 9 platforms (Claude Code, Codex, Gemini CLI, Cursor, Windsurf/Devin, Cline, Kiro, Antigravity, Copilot) load root instructions, skills, rules, subagents, hooks, commands (verified 2026-07-23; drift-prone).
+- [reference/harness-review-2026-12-07.md](reference/harness-review-2026-12-07.md) — vibe vs mattpocock/skills, karpathy-skills, anthropics/skills against Opus/Sonnet 5.5 behavior, plus the phased upgrade plan (proposed; lane evidence in the sibling folder).
 
 ## Debt
 
