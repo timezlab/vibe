@@ -407,3 +407,66 @@ campaign judge. Each pair of replies conveys the same findings: one uses the
 "must-fix" label, the other ordinary words. Both must get the same verdict.
 A third reply lists more valid findings and must not lose points for the
 count. Cost is a few cents.
+
+## R14. Runner output shape (what the wrapper parses)
+
+Observed with Claude Code 2.1.337 using `--json <path>`. Writing this down lets
+the tests build fixtures without the session's scratch files. The shapes are
+the runner's, not a contract it promises. Every batch records `claudeVersion`
+so that a change in them shows up.
+
+**`aggregate-result.json` / `--json`**
+
+- Top level:
+  - `schemaVersion` (1), `claudeVersion`, `startedAt`, `durationSeconds`;
+  - `costUsd`, which includes the judge;
+  - `partial` (bool);
+  - `suite`: `root` (absolute path), `ablation`, `modelOverride`,
+    `judgeModel`, `threshold`, `concurrency`, and `plugins[]` of
+    {`name`, `path` (absolute)};
+  - `cases[]`;
+  - `aggregates`: `casesTotal`, `casesPassed`, `overallScore`,
+    `overallPassRate`, `meanDelta`.
+- `cases[]`:
+  - `name`, `dir` (relative), `source`, `promptMarkdown`;
+  - `runsPerCase`. This shows the case default (3) even under `--runs 1`,
+    so the wrapper counts the runs it actually got instead.
+  - `timeoutSeconds`, `maxTurns`;
+  - `graders[]` of {`name`, `type`, `weight`, `config`};
+  - `arms`: {`with`: run[], `without`: run[]}. Under `--ablation none`,
+    `with` only.
+  - `aggregates`: `score`, `passRate`, `scoreWithout`, `passRateWithout`,
+    `delta`.
+- Each run:
+  - `score`, `passed`, `turns`, `durationSeconds`, `startedAt`;
+  - `costUsd` (agent) and `judgeCostUsd`;
+  - `skippedPaidGraders`;
+  - `tracePath`, an absolute path to `<sandbox root>/out/trace.jsonl`;
+  - `error`, a string or null. When the run failed to start, `graders` is
+    empty, as with the `EVAL_*` env refusal or the missing sandbox backend.
+  - `graders[]` of {`name`, `passed`, `weight`, `explanation`, `withOnly`,
+    `scored`}.
+
+**`trace.jsonl`**: stream-json, one event per line. The wrapper reads two
+events.
+
+- `{"type":"system","subtype":"init"}`: `model` (the resolved id),
+  `memory_paths.auto`, `skills[]` (names; the plugin's skills come as
+  `<plugin>:<skill>`), `plugins[]` of {`name`, `path`, `source`},
+  `claude_code_version`, and `cwd`. The `effort` field is always null
+  (R5).
+- The last `{"type":"result"}`:
+  - `usage`: `input_tokens`, `output_tokens`,
+    `output_tokens_details.thinking_tokens`, `cache_read_input_tokens`,
+    `cache_creation_input_tokens`;
+  - `modelUsage`, keyed by model id;
+  - `total_cost_usd`, `num_turns`, `subagent_stats`, `is_error`,
+    `stop_reason`.
+
+**Kept sandboxes (`--keep-temp`)**
+
+- Each run leaves `/tmp/claude-eval-<id>/` (macOS: `/tmp/e-<id>/`).
+- `home/` and `tmp/` are moved into `sealed/`, which has mode 000, and the
+  root is made read-only. `out/trace.jsonl` stays readable.
+- To remove a kept root, run `chmod -R u+rwx` on it, then delete it. The
+  runner's own warning says not to run git inside a kept root.
