@@ -110,10 +110,11 @@ does. If Haiku adds a preface or a closing line, the other verdicts judge
 text the reply never had, so they are not evidence about the graders.
 
 - Exits 1 and lists every grader that disagrees with its `expect`, each with
-  the start of the judge's explanation, and every echo that was not verbatim.
+  the judge's votes (the runner keeps no reason; research R14), and every
+  echo that was not verbatim.
 - Prints the cost split between the echo runs and the judge.
-- Cost: about USD 0.06 per judged llm grader (inferred from a USD 1.98 run
-  with 32 judge calls; research R14). The giving-feedback case judges 13.
+- Cost: measured USD 0.43 for the giving-feedback case (13 judged graders):
+  USD 0.22 for the four echo runs and USD 0.21 for the judge (research R14).
   Writes the ledger only.
 
 ### `compare <before-batch> <after-batch>`

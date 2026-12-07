@@ -501,9 +501,8 @@ first paid batch confirms them or corrects `runner.py`.
 
 **Observed in the first paid `calibrate` run (2026-12-07).** Copying every
 grader into every echo case meant 4 replies × 8 llm graders = 32 judge calls.
-The run cost USD 1.98, against a "few cents" estimate. The judge calls are
-inferred to be nearly all of it, at about USD 0.06 each on `claude-sonnet-5`
-(the run did not split the cost). One verdict disagreed:
+The run cost USD 1.98, against a "few cents" estimate; it did not split the
+cost between the echo runs and the judge. One verdict disagreed:
 `01-labeled: 01-verdict-first-both-sides expected pass, got fail`. Its cause
 is unknown, because the run printed no explanation and its traces were
 cleaned up. One possible cause is an echo that was not verbatim. Changes made
@@ -515,3 +514,30 @@ after this run:
   cost;
 - a disagreement prints the start of the judge's explanation, and every run
   prints the cost split between the echo runs and the judge.
+
+**Observed in the third paid `calibrate` run (2026-12-07).** Cost USD 0.43:
+USD 0.22 for four Haiku echo runs and USD 0.21 for the judge. Every echo was
+verbatim. The same verdict disagreed again, with judge votes `FAIL FAIL FAIL`.
+The judge cost rules out the earlier guess that USD 0.06 per judge call
+explained the USD 1.98 run: 32 graders at this rate cost about USD 0.5 in
+judge calls. The cause of the USD 1.98 is unknown.
+
+How the runner judges an llm grader (read from the 2.1.337 bundle):
+
+- System prompt: "You are a strict, terse evaluation judge for coding-agent
+  traces." User prompt: "You are grading the output of a coding agent against
+  a criterion." Then the criterion, the focused text, and "Respond with
+  exactly one word: PASS or FAIL."
+- Three judge calls per grader; the majority decides. A vote counts as PASS
+  only when the answer contains `PASS` and no `FAIL`.
+- The judge's answer text is discarded. The aggregate's `explanation` holds
+  only the votes (`judge votes: FAIL FAIL FAIL`), so a disagreement cannot
+  show the judge's reason.
+- So 39 judge calls cost USD 0.21, about USD 0.005 each.
+
+A diagnostic outside the runner (USD 0.04): the same prompt sent to
+`claude-sonnet-5` with the same system prompt gave PASS once on the
+one-word prompt. Asked for a reason, it gave PASS twice and FAIL once. The
+FAIL reason misread the reply: it said the parts that hold up appear only at
+the end, though the first sentence names them. Grader 01's criterion is
+borderline for this judge, and the reply meets it as written.
