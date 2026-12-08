@@ -1,5 +1,5 @@
 {
-  "confirmed_budget_usd": 150.0,
+  "confirmed_budget_usd": 160.0,
   "id": "2026-12-baseline-5.5",
   "invocations": [
     {
@@ -369,6 +369,182 @@
       "runs": 1,
       "status": "failed",
       "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 2.037079,
+      "id": "load/20261208T1108Z-C2-load",
+      "load": [
+        "brainstorming"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.747176,
+      "id": "load/20261208T1108Z-C2-load",
+      "load": [
+        "coding-style"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.86293,
+      "id": "load/20261208T1109Z-C2-load",
+      "load": [
+        "debugging"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 2.121543,
+      "id": "load/20261208T1110Z-C2-load",
+      "load": [
+        "docs-architect"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.97382,
+      "id": "load/20261208T1111Z-C2-load",
+      "load": [
+        "evolve"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.773924,
+      "id": "load/20261208T1113Z-C2-load",
+      "load": [
+        "explaining"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 2.032175,
+      "id": "load/20261208T1114Z-C2-load",
+      "load": [
+        "git-workflow"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.803639,
+      "id": "load/20261208T1114Z-C2-load",
+      "load": [
+        "giving-feedback"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.695487,
+      "id": "load/20261208T1115Z-C2-load",
+      "load": [
+        "instinct-review"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.817298,
+      "id": "load/20261208T1116Z-C2-load",
+      "load": [
+        "parallel-agents"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 2.972836,
+      "id": "load/20261208T1117Z-C2-load",
+      "load": [
+        "prompt-guru"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.756698,
+      "id": "load/20261208T1118Z-C2-load",
+      "load": [
+        "reporting"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.987319,
+      "id": "load/20261208T1119Z-C2-load",
+      "load": [
+        "research"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.866107,
+      "id": "load/20261208T1120Z-C2-load",
+      "load": [
+        "security-audit"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.828385,
+      "id": "load/20261208T1121Z-C2-load",
+      "load": [
+        "tdd"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.606748,
+      "id": "load/20261208T1121Z-C2-load",
+      "load": [
+        "tutoring"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
     }
   ],
   "per_invocation_ceiling_usd": 25.0,
@@ -381,5 +557,5 @@
     },
     "passed": true
   },
-  "spent_usd": 122.813548
+  "spent_usd": 153.696714
 }
