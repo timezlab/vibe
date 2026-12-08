@@ -18,7 +18,7 @@ Spec Kit generates the scaffolding; this reference governs what makes the conten
 A spec must answer the questions implementation would otherwise answer by accident. Before accepting a `spec.md` (generated or hand-written), check:
 
 - [ ] **Concrete scope** — not "improve UX" or "support auth"; named behaviors, endpoints, screens
-- [ ] **Observable acceptance criteria** — verifiable by reading code or running a command; each requirement names its trigger and its response (§4)
+- [ ] **Observable acceptance criteria** — verifiable by reading code or running a command; each requirement names its trigger and one response with one keyword: read every FR line for a second MUST, MUST NOT, SHOULD, or MAY, and split each line that has one (§4)
 - [ ] **Non-goals are non-empty** — even small features name 1–2 things deliberately not done; empty non-goals = unchecked scope creep
 - [ ] **Named users/callers/systems affected**
 - [ ] **Open questions separated from settled decisions** — no hidden policy inside code examples; a value the request did not give is marked or listed as an assumption (§4)
