@@ -375,16 +375,16 @@ per (case, arm) and flagged graders first (spec Story 1; SC-002).
   `python3 evals/cli.py --campaign 2026-12-baseline-5.5 calibrate giving-feedback/review-backup-script-single-copy`.
   If it fails, revise the T020 graders, never the `expect` values, and run
   it again. It must exit 0 before T026 (SC-009).
-- [ ] T026 [US1] PAID. Run
+- [X] T026 [US1] PAID. Run
   `python3 evals/cli.py --campaign 2026-12-baseline-5.5 --config C2 pilot docs-architect explaining giving-feedback reporting tutoring --variant both`.
   Pilot both variants now so that US3 needs no second pilot.
   - Read each estimate.
   - Read any "cannot pass with the granted tools" warning the runner prints,
     and fix that case's `allowed_tools` before going on.
-  - Status 2026-12-07: partial. docs-architect (both variants) and
-    explaining (norules) were measured; the Pro plan's five-hour limit
-    stopped the rest (research R14). Re-pilot explaining (rules),
-    giving-feedback, reporting and tutoring after the limit resets.
+  - Done 2026-12-08, after two usage-limit stops (research R14). The
+    docs-architect and reporting cases moved from `focus: trace` to the
+    file they ask for, and were piloted again. No "cannot pass with the
+    granted tools" warning was printed.
 - [ ] T027 [US1] **GATE (maintainer)**. Read the T026 estimates, extrapolate
   for the C2 baselines (FR-014 narrowed C1 and C3 to the skills Phase 2–3
   changes), then run
