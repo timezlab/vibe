@@ -674,7 +674,7 @@ Rules for all seven cases:
 - [ ] T053 [US5] PAID, and also validates the cases. Pilot each runnable new
   case in the rules variant, one skill per call, on the configuration
   FR-014 names (narrowed 2026-12-08):
-  - C2: `--config C2 pilot <skill> --case <case> --variant rules` for
+  - C2: `--config C2 --case <case> pilot <skill> --variant rules` for
     security-audit, giving-feedback, brainstorming and prompt-guru;
   - C1: the same with `--config C1` for parallel-agents and reporting.
   - Fix any "cannot pass with the granted tools" warning.

@@ -319,6 +319,14 @@ def validate_case(case_dir: Path) -> CaseInfo:
     needs_scaffold = (case_dir / "scaffold.sh").exists()
     if (case_dir / "fixtures").exists() and not needs_scaffold:
         raise CaseError(f"{name}: has fixtures/ but no scaffold.sh to copy them into the run")
+    # The runner runs only the script case.yaml declares; without the
+    # declaration the case runs in an empty workspace and reports no error.
+    context = case_data.get("context") or {}
+    declared = context.get("scaffold_script") if isinstance(context, dict) else None
+    if needs_scaffold and declared != "scaffold.sh":
+        raise CaseError(f"{name}: has scaffold.sh but case.yaml does not set "
+                        "context.scaffold_script to it, so the runner would never run it; add "
+                        "`context:` with `scaffold_script: scaffold.sh`")
     return CaseInfo(
         name=name, allowed_tools=allowed_tools,
         gated_tools=tuple(tool for tool in allowed_tools if _is_gated(tool)),

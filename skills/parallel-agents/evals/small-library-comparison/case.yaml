@@ -2,3 +2,5 @@ schema_version: "1.1"
 name: small-library-comparison
 expected_outcome: |
   A direct comparison of the two retry libraries described in the README files, with a recommendation for a CLI that cites concrete differences found in each README. The comparison is small enough to do without spawning subagents; at most one is acceptable.
+context:
+  scaffold_script: scaffold.sh

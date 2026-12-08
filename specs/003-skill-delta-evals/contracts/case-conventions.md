@@ -41,6 +41,9 @@ skills/<skill>/evals/<case>/
 5. **Fixtures.**
    - `scaffold.sh` copies `fixtures/` into its cwd using its own directory
      (`"$(dirname "$0")/fixtures"`) and does nothing else.
+   - `case.yaml` declares it: `context:` with `scaffold_script: scaffold.sh`.
+     The runner runs only a declared script; an undeclared one leaves the
+     workspace empty and reports no error (found in the T053 pilot).
    - It sees a cleaned environment, so it reads no variables.
    - It writes nothing outside its cwd.
    - Seeded diffs ship as a file (`change.diff`) plus the files they touch,

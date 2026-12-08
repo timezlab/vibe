@@ -170,6 +170,13 @@ def test_scaffold_and_fixtures(tmp_path: Path) -> None:
         s.validate_case(case)
 
     (case / "scaffold.sh").write_text('#!/bin/sh\ncp -R "$(dirname "$0")/fixtures/." .\n')
+    # The runner runs only a declared script; an undeclared one leaves the
+    # workspace empty without an error (T053 pilot, 2026-12-08).
+    with pytest.raises(s.CaseError, match="context.scaffold_script"):
+        s.validate_case(case)
+
+    with (case / "case.yaml").open("a") as case_yaml:
+        case_yaml.write("context:\n  scaffold_script: scaffold.sh\n")
     assert s.validate_case(case).needs_scaffold
 
 
