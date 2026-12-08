@@ -141,6 +141,18 @@ refused with the matching `<skill>/<batch-id>` names (exit 1).
 Prints the latest valid batch per configuration and variant, with flagged
 graders first (SC-002). Free.
 
+- When a configuration has a valid batch of both variants, it reads them as
+  one four-arm result: each grader line shows `bare`, `skill`, `rules` and
+  `rules+skill` with all three deltas. It also prints the rules' token cost
+  per case: the mean `input + cache_write + cache_read` in the rules arm
+  minus the same mean in the bare arm.
+- The two batches are read together only when they match on skill, model,
+  effort, judge, CLI version and case revisions. The skill and rules
+  revisions may differ, because `rules_over_bare`, the one delta that spans
+  both batches, compares arms that see no skill. Otherwise each batch prints
+  on its own, with a line naming the fields that differ.
+- A delta or token cost that needs the missing variant prints as `—`.
+
 ## Exit codes
 
 | Code | Meaning |

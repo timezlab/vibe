@@ -464,7 +464,7 @@ the always-on rules cost in tokens.
 `skill_over_rules` and `skill_over_bare` per grader on one configuration
 (spec Story 3).
 
-- [ ] T034 [P] [US3] Extend `tests/evals/test_cli.py` with a `report` test:
+- [X] T034 [P] [US3] Extend `tests/evals/test_cli.py` with a `report` test:
   - when both variants exist, `report` prints all three deltas per grader;
   - it prints the rules' token cost, the mean of
     `input + cache_write + cache_read` in the rules arm minus the same mean
@@ -472,7 +472,7 @@ the always-on rules cost in tokens.
   - with a single variant, the missing deltas print as `—`.
 
   See the test fail.
-- [ ] T035 [US3] Extend `report` in `evals/cli.py` so that T034 passes.
+- [X] T035 [US3] Extend `report` in `evals/cli.py` so that T034 passes.
 - [ ] T036 [US3] PAID. Run
   `--config C2 run docs-architect explaining giving-feedback reporting tutoring --variant norules`,
   then `--config C3`, then `--config C1`, using the pilots from T026 and

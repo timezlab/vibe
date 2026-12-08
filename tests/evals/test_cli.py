@@ -306,6 +306,33 @@ def test_report_with_both_variants_prints_three_deltas_and_the_rules_token_cost(
     assert f"rules token cost per run: {CASE_A} +5200, {CASE_B} +5200" in out
 
 
+@pytest.mark.parametrize(("field", "value", "joined"), [
+    ("judge_model", "claude-sonnet-5", False),
+    # rules_over_bare, the one delta across the two batches, compares arms that see no skill.
+    ("revisions", {"skill": "e" * 16}, True),
+])
+def test_report_joins_the_variants_only_when_their_judging_matches(
+        repo: Path, stub_claude: StubClaude, capsys: pytest.CaptureFixture[str],
+        field: str, value: object, joined: bool) -> None:
+    stub_claude.respond({"aggregate": bare_trace(aggregate(slice(0, 1)))}, {"aggregate": aggregate(slice(0, 1))},
+                        {"aggregate": bare_trace(aggregate(slice(1, 3)))}, {"aggregate": aggregate(slice(1, 3))})
+    assert main(repo, "--config", "C2", "pilot", "reporting", "--variant", "both") == 0
+    assert main(repo, "budget", "--confirm", "10") == 0
+    assert main(repo, "--config", "C2", "run", "reporting", "--variant", "both") == 0
+    [norules_path] = [path for path in (repo / "skills" / "reporting" / "evals" / "results").glob("*-C2-norules.json")
+                      if r.read_record(path).status == "valid"]
+    data = json.loads(norules_path.read_text())
+    data[field] = {**data[field], **value} if isinstance(value, dict) else value
+    norules_path.write_text(json.dumps(data))
+    capsys.readouterr()
+
+    assert cli.main(["--repo-root", str(repo), "report", "reporting"]) == 0
+
+    out = capsys.readouterr().out
+    assert ("variant=norules+rules" in out) is joined
+    assert ("differ in judge_model" in out) is (not joined)
+
+
 def test_report_with_one_variant_marks_the_missing_deltas(repo: Path, stub_claude: StubClaude,
                                                           capsys: pytest.CaptureFixture[str]) -> None:
     stub_claude.respond({"aggregate": aggregate(slice(0, 1))}, {"aggregate": aggregate(slice(1, 3))})

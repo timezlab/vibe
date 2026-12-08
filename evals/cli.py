@@ -547,9 +547,9 @@ def _grader_line(entry: dict, flags: list[str]) -> str:
     arms = "  ".join(f"{arm} {stat['passes']}/{stat['n']}" for arm, stat in entry["arms"].items())
     deltas = []
     for name, delta in entry["deltas"].items():
-        if delta is None:
-            continue
-        if delta["changed"] is None:
+        if delta is None:  # the other variant has no valid batch on this configuration
+            deltas.append(f"{name}: —")
+        elif delta["changed"] is None:
             deltas.append(f"{name}: insufficient")
         else:
             deltas.append(f"{name}: {'changed ' + delta['direction'] if delta['changed'] else 'no change'}")
@@ -557,38 +557,69 @@ def _grader_line(entry: dict, flags: list[str]) -> str:
     return f"    {entry['case']}/{entry['grader']}  {flag_text}{arms}  {'; '.join(deltas)}"
 
 
+def _token_cost_line(runs: list[records.RunRecord]) -> str:
+    cost = analysis.rules_token_cost(runs)
+    if all(value is None for value in cost.values()):
+        return "  rules token cost per run: —"
+    parts = [f"{case} {'—' if value is None else format(value, '+.0f')}" for case, value in cost.items()]
+    return f"  rules token cost per run: {', '.join(parts)}"
+
+
+def _report_group(skill: str, group: list[records.BatchRecord], note: str | None) -> None:
+    """One configuration's report: one batch, or a norules and a rules batch read as four arms."""
+    first = group[0]
+    runs = [run for rec in group for run in rec.runs]
+    print(f"{skill}  {first.config.id} {first.config.model_id or first.config.model} "
+          f"effort={first.config.effort}  variant={'+'.join(rec.variant for rec in group)}  "
+          f"{' + '.join(rec.batch_id for rec in group)}  "
+          f"valid, {min(rec.runs_per_case for rec in group)} runs per case")
+    if note:
+        print(f"  {note}")
+    print(_token_cost_line(runs))
+    result = analysis.analyze(runs)
+    entries = [(entry, _flags(entry)) for entry in result["graders"]]
+    flagged = [pair for pair in entries if pair[1]]
+    unflagged = [pair for pair in entries if not pair[1]]
+    if flagged:
+        print("  flagged:")
+        for entry, flags in flagged:
+            print(_grader_line(entry, flags))
+    if unflagged:
+        print("  not flagged:")
+        for entry, flags in unflagged:
+            print(_grader_line(entry, flags))
+    unstable_cases = [case["case"] for case in result["cases"]
+                      if any(arm["unstable"] for arm in case["arms"].values())]
+    if unstable_cases:
+        print(f"  unstable cases: {', '.join(unstable_cases)}")
+
+
 def cmd_report(ctx: Context, args: argparse.Namespace) -> int:
     skills = args.skills or sorted(
         path.name for path in (ctx.repo / "skills").iterdir()
         if (path / "evals" / "results").is_dir())
     for skill in skills:
-        valid = [rec for rec in _behavior_records(ctx.repo / "skills" / skill) if rec.status == "valid"]
-        latest: dict[tuple[str, str], records.BatchRecord] = {}
-        for rec in valid:
-            latest[(rec.config.id, rec.variant)] = rec  # records are sorted by batch id
+        latest: dict[str, dict[str, records.BatchRecord]] = {}
+        for rec in _behavior_records(ctx.repo / "skills" / skill):
+            if rec.status == "valid":
+                latest.setdefault(rec.config.id, {})[rec.variant] = rec  # records are sorted by batch id
         if not latest:
             print(f"{skill}: no valid batch yet")
             continue
-        for (config_id, variant), rec in sorted(latest.items()):
-            result = analysis.analyze(rec.runs)
-            print(f"{skill}  {config_id} {rec.config.model_id or rec.config.model} "
-                  f"effort={rec.config.effort}  variant={variant}  {rec.batch_id}  "
-                  f"{rec.status}, {rec.runs_per_case} runs per case")
-            entries = [(entry, _flags(entry)) for entry in result["graders"]]
-            flagged = [pair for pair in entries if pair[1]]
-            unflagged = [pair for pair in entries if not pair[1]]
-            if flagged:
-                print("  flagged:")
-                for entry, flags in flagged:
-                    print(_grader_line(entry, flags))
-            if unflagged:
-                print("  not flagged:")
-                for entry, flags in unflagged:
-                    print(_grader_line(entry, flags))
-            unstable_cases = [case["case"] for case in result["cases"]
-                              if any(arm["unstable"] for arm in case["arms"].values())]
-            if unstable_cases:
-                print(f"  unstable cases: {', '.join(unstable_cases)}")
+        for config_id in sorted(latest):
+            by_variant = latest[config_id]
+            batches = [by_variant[variant] for variant in VARIANTS if variant in by_variant]
+            if len(batches) < 2:
+                _report_group(skill, batches, None)
+                continue
+            mismatch = analysis.variant_mismatch(by_variant["norules"], by_variant["rules"])
+            if not mismatch:
+                _report_group(skill, batches, None)
+                continue
+            # Deltas across a different judge or case set would not be about the rules.
+            note = f"not read with the other variant's batch: they differ in {', '.join(mismatch)}"
+            for batch in batches:
+                _report_group(skill, [batch], note)
     return 0
 
 

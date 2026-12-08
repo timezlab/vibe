@@ -162,6 +162,47 @@ def analyze(runs: Iterable[RunRecord]) -> dict:
     return {"graders": graders, "cases": cases}
 
 
+def rules_token_cost(runs: Iterable[RunRecord]) -> dict[str, float | None]:
+    """Per case: the mean context a run read in the rules arm minus the bare arm.
+
+    Context is input + cache_write + cache_read tokens. Errored runs are left
+    out, since they stopped early. None when either arm has no usable run.
+    """
+    runs = list(runs)
+    context: dict[tuple[str, str], list[int]] = defaultdict(list)
+    for run in runs:
+        if run.arm in ("bare", "rules") and run.error is None and run.tokens is not None:
+            tokens = run.tokens
+            context[(run.case, run.arm)].append(tokens.input + tokens.cache_write + tokens.cache_read)
+    cost: dict[str, float | None] = {}
+    for case in sorted({run.case for run in runs}):
+        rules, bare = context.get((case, "rules")), context.get((case, "bare"))
+        cost[case] = (round(sum(rules) / len(rules) - sum(bare) / len(bare), ROUND_DIGITS)
+                      if rules and bare else None)
+    return cost
+
+
+def variant_mismatch(norules: BatchRecord, rules: BatchRecord) -> list[str]:
+    """Fields that keep a norules and a rules batch from being read as one four-arm result.
+
+    The skill and rules revisions may differ: the only delta that spans the
+    two batches, rules_over_bare, compares arms that see no skill, and the
+    bare arm sees no rules.
+    """
+    pairs = (
+        ("skill", norules.skill, rules.skill),
+        ("config.model_id", norules.config.model_id, rules.config.model_id),
+        ("config.effort", norules.config.effort, rules.config.effort),
+        ("judge_model", norules.judge_model, rules.judge_model),
+        ("cli_version", norules.cli_version, rules.cli_version),
+    )
+    mismatch = [field for field, a, b in pairs if a != b]
+    a_cases, b_cases = norules.revisions.cases, rules.revisions.cases
+    mismatch.extend(f"revisions.cases.{case}" for case in sorted(set(a_cases) | set(b_cases))
+                    if a_cases.get(case) != b_cases.get(case))
+    return mismatch
+
+
 def _provenance_mismatch(before: BatchRecord, after: BatchRecord) -> list[str]:
     mismatch = []
     for label, record in (("before", before), ("after", after)):
