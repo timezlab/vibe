@@ -475,8 +475,9 @@ the always-on rules cost in tokens.
 - [X] T035 [US3] Extend `report` in `evals/cli.py` so that T034 passes.
 - [ ] T036 [US3] PAID. Run
   `--config C2 run docs-architect explaining giving-feedback reporting tutoring --variant norules`,
-  then `--config C3`, then `--config C1`, using the pilots from T026 and
-  T029.
+  using the pilots from T026. For the skills T029 covers, repeat with
+  `--config C3`, then `--config C1`, using T029's pilots (FR-014, narrowed
+  2026-12-07).
   - Commit each configuration's `*-norules.json` records and the ledger.
   - Check `report` for each skill.
 
