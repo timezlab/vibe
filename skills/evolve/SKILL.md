@@ -1,6 +1,6 @@
 ---
 name: evolve
-description: Graduate clusters of related approved learned-context instincts into canonical repository assets (skills or rules) with provenance, then — as a separate explicit step after the asset merges — retire the source instincts so a lesson never loads twice. Use when the user runs /evolve, asks to promote/graduate approved lessons into shared skills or rules, or to retire instincts whose evolved asset has merged. Requires at least two approved instincts sharing a domain (or an explicit user-named cluster). Not for reviewing pending candidates (that is /instinct-review) and never commits, pushes, or merges anything itself.
+description: 'Graduates a cluster of approved learned-context instincts into a skill or rule with provenance, then, as a separate step after that asset merges, retires the source instincts. Use only when the user runs /evolve, explicitly asks to promote approved lessons into skills or rules, or asks to retire instincts whose evolved asset has merged. Needs two or more approved instincts in one domain, or a cluster the user names. Pending candidates: /instinct-review. Never commits, pushes, or merges.'
 ---
 
 # Evolve
