@@ -693,7 +693,7 @@ Rules for all seven cases:
 
 ## Phase 8: Polish and cross-cutting
 
-- [ ] T055 Write the campaign summary
+- [X] T055 Write the campaign summary
   `docs/reference/skill-evals-2026-12.md`. It covers, per skill:
   - which graders the skill moves, per configuration and arm;
   - which graders the model passes unaided;
@@ -705,7 +705,7 @@ Rules for all seven cases:
   budget, and the limitations. Every number links to its record. Link it
   back to `docs/reference/harness-review-2026-12-07.md`, which is dated and
   must not be edited.
-- [ ] T056 [P] Write `evals/README.md`, the rerun procedure for FR-021 and
+- [X] T056 [P] Write `evals/README.md`, the rerun procedure for FR-021 and
   SC-007:
   - prerequisites, including `socat`;
   - creating a campaign;
@@ -719,7 +719,7 @@ Rules for all seven cases:
   - cleanup of kept sandboxes;
   - the subscription-usage note;
   - the limitations (research R3, R5, R7).
-- [ ] T057 [P] Update the living entry points:
+- [X] T057 [P] Update the living entry points:
   - `ARCHITECTURE.md`: add an `evals/` row, and add `tests/evals/` to the
     tests row;
   - `AGENTS.md`: add `python3 evals/cli.py report <skill>` and
@@ -727,14 +727,14 @@ Rules for all seven cases:
     row pointing to `evals/README.md` in the docs map;
   - `docs/index.md`: add Reference entries for
     `docs/reference/skill-evals-2026-12.md` and `evals/README.md`.
-- [ ] T058 [P] Add the recorded limitations to `docs/tech-debt.md` as debt
+- [X] T058 [P] Add the recorded limitations to `docs/tech-debt.md` as debt
   entries, each with its trigger for revisiting:
   - the rules are delivered by system prompt, not as project instructions;
   - effort is checked only by behavior;
   - skill names are namespaced in load tests;
   - language packs are left out of the rules arm;
   - Bash cases depend on `socat`.
-- [ ] T059 Write an ADR in `docs/decisions/`, using the next free number at
+- [X] T059 Write an ADR in `docs/decisions/`, using the next free number at
   merge time. Branch 002 also needs a number (see its ADR 0010 collision).
   The decision: a behavior change to a skill or rule merges only with a
   `compare` result, measured with `claude plugin eval` plus the

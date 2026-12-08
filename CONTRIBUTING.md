@@ -51,7 +51,8 @@ An edit that can change what an agent does with a skill — its `SKILL.md`,
 `references/`, or `description` — needs eval evidence in the pull request.
 A typo fix does not. The full procedure, including the paid steps and their
 budget, is in [evals/README.md](evals/README.md); command details are in the
-[CLI contract](specs/003-skill-delta-evals/contracts/cli.md).
+[CLI contract](specs/003-skill-delta-evals/contracts/cli.md). The decision
+behind this section is [ADR 0012](docs/decisions/0012-gate-skill-behavior-changes-on-eval-comparisons.md).
 
 1. **A baseline on main, from the unchanged skill.** Use the skill's latest
    batch under `skills/<skill>/evals/results/` when one exists.
@@ -63,12 +64,16 @@ budget, is in [evals/README.md](evals/README.md); command details are in the
    configuration, then compare the two batches:
 
    ```bash
-   python3 evals/cli.py --campaign <id> --config C2 run <skill>
+   python3 evals/cli.py --campaign <id> --config C2 pilot <skill> --variant rules
+   python3 evals/cli.py --campaign <id> --config C2 run <skill> --variant rules
    python3 evals/cli.py compare <skill>/<main-batch-id> <skill>/<branch-batch-id>
    ```
 
+   The edited skill starts a new batch, so `run` needs the `pilot` first.
    Paste the verdicts into the pull request, or attach the file that
-   `--json <path>` writes. Exit 5 means the two batches differ in more than
+   `--json <path>` writes. Read a verdict in the `rules+skill` arm next to
+   the `rules` arm, which never sees the skill: a change both arms show is
+   noise, not your edit. Exit 5 means the two batches differ in more than
    the skill (judge, CLI version, configuration, or rules), so the verdicts
    would not be about your edit: record the baseline on main again with
    the current setup, then compare.

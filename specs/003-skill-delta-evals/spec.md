@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-07
 
-**Status**: Draft
+**Status**: Complete (2026-12-08), except the tdd case of Story 5 (T049, T054), which waits for `socat`
 
 **Input**: User description: "Skill-delta evals: measure, for each vibe skill
 and for each target model (Claude Opus 5.5 at its default effort, Claude

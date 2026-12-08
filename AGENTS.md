@@ -29,7 +29,8 @@ Node/TypeScript, node-pty, xterm.js, Dockview.
 ## Commands
 
 - Validate a skill: `uvx --from 'skills-ref==0.1.1' agentskills validate skills/<name>`
-- Run tests: `pytest tests/` (hook packs; hermetic — no credentials needed)
+- Run tests: `pytest tests/` (hook packs and the eval wrapper; hermetic — no credentials needed); eval wrapper only: `pytest tests/evals`
+- Read a skill's eval results: `python3 evals/cli.py report <skill>` (paid runs and `compare`: [evals/README.md](evals/README.md))
 - Spec Kit: `specify check` · feature flow via `/speckit-specify` →
   `/speckit-plan` → `/speckit-tasks` → `/speckit-implement`
 - Commits: `skill: <name> (<desc>)` for new skills, `fix(<name>): …` /
@@ -48,11 +49,12 @@ feature takes `specs/004-*`.
 | When you need to… | Read |
 |---|---|
 | Understand the repo structure | [ARCHITECTURE.md](ARCHITECTURE.md) |
-| Find feature specs | [specs/](specs/) — `001-learned-context` (done: learned-context memory loop), `003-skill-delta-evals` (in progress: measure what each skill adds) |
+| Find feature specs | [specs/](specs/) — `001-learned-context` (done: learned-context memory loop), `003-skill-delta-evals` (done except the tdd case, which waits for `socat`: measure what each skill adds; results in [skill-evals-2026-12](docs/reference/skill-evals-2026-12.md)) |
 | Understand the learned-context hooks | [hooks/learned/README.md](hooks/learned/README.md) (review via `/instinct-review`, graduation via `/evolve`) |
 | Understand product intent / scope | [docs/product/DESIGN.md](docs/product/DESIGN.md) |
 | Check the roadmap or open decision gates | [docs/product/roadmap.md](docs/product/roadmap.md) |
 | Understand why a technical choice was made | [docs/index.md](docs/index.md#decisions-adrs--append-only) |
 | Check known debt/quirks | [docs/tech-debt.md](docs/tech-debt.md) |
+| Measure what a skill changes, or compare a skill change | [evals/README.md](evals/README.md) — results in [docs/reference/skill-evals-2026-12.md](docs/reference/skill-evals-2026-12.md) |
 | Contribute a skill | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Standing principles for features | [.specify/memory/constitution.md](.specify/memory/constitution.md) |

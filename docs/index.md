@@ -28,12 +28,15 @@ Navigation only — content lives in the linked documents.
 - [0009 — Debugging/RCA harness](decisions/0009-adopt-a-debugging-rca-harness.md) — debugging floor rules + `debugging` skill + fresh-context `root-cause-analyst` lane; deliberately no hooks layer.
 - [0010 — Communication harness](decisions/0010-adopt-a-communication-harness.md) — *proposed*: `communication` rule floor + `explaining` / `reporting` / `giving-feedback` / `tutoring` skills; language-neutral bodies with per-language references; standards cited, never ported.
 - [0011 — Code-review lane built on giving-feedback](decisions/0011-add-a-code-review-lane-built-on-giving-feedback.md) — read-only `code-reviewer` agent preloading `giving-feedback`, `coding-style`, `git-workflow`; two finding classes, review pinned to base and head SHAs.
+- [0012 — Gate skill and rule behavior changes on eval comparisons](decisions/0012-gate-skill-behavior-changes-on-eval-comparisons.md) — *proposed*: a behavior change merges with a `compare` result from `claude plugin eval` plus the rules-variant wrapper; verdicts are read, not enforced in CI.
 
 ## Reference
 
 - [reference/platform-directories.md](reference/platform-directories.md) — where 9 platforms (Claude Code, Codex, Gemini CLI, Cursor, Windsurf/Devin, Cline, Kiro, Antigravity, Copilot) load root instructions, skills, rules, subagents, hooks, commands (verified 2026-07-23; drift-prone).
 - [reference/harness-review-2026-12-07.md](reference/harness-review-2026-12-07.md) — vibe vs mattpocock/skills, karpathy-skills, anthropics/skills against Opus/Sonnet 5.5 behavior, plus the phased upgrade plan (proposed; lane evidence in the sibling folder).
+- [reference/skill-evals-2026-12.md](reference/skill-evals-2026-12.md) — measured baseline (campaign 2026-12): what each skill and the rule packs change on Opus/Sonnet 5.5, load rates in English and Vietnamese, and answers to the review's uncertain verdicts.
+- [../evals/README.md](../evals/README.md) — how to rerun the skill-delta evals, compare a skill change, and add a configuration for a new model.
 
 ## Debt
 
-- [tech-debt.md](tech-debt.md) — flat, grep-able debt log (empty).
+- [tech-debt.md](tech-debt.md) — flat, grep-able debt log (TD-001 to TD-010).
