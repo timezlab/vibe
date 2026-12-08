@@ -1,6 +1,6 @@
 ---
 name: coding-style
-description: Coding-style discipline for writing, reviewing, and refactoring code — applies the vibe rule packs (common/TypeScript/Python) — reading-first code, schema as the single source of shape, fail-closed error handling, kebab-case files with named exports, and tool-enforced formatting with no unenforced suppressions. Use whenever writing significant new code, reviewing or refactoring existing code, starting a new project or module (gates come first), deciding where code or an abstraction belongs, or when the user mentions coding style, conventions, standards, code smells, clean code, or lint/format/type-check setup — including "chuẩn hóa code", "code sạch", "coding convention", "setup linter", "refactor cho gọn". For test discipline use tdd; for commits and PRs use git-workflow.
+description: 'Applies this repository''s coding rules (the vibe rule packs for all code, TypeScript, and Python) instead of general habits. Use whenever code here is written, reviewed, or refactored, and for any convention question: how files, modules, and names should look; what a catch block should do; where code or an abstraction belongs; code that is hard to read; linter, formatter, and type-checker setup. Also on "coding style", "clean code", "chuẩn hóa code", "code sạch", "refactor cho gọn", "setup linter". Tests: tdd; security: security-audit; commits and PRs: git-workflow.'
 ---
 
 # Coding Style

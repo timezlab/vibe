@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Test-driven development discipline for coding agents — decide what earns a test (logic, bug fixes, costly error paths, public contracts; not UI rendering, copy, prompt wording, re-typed constants, or absence checks), write a test list, watch each test fail for the right reason, commit tests before implementing, write minimal code to green, refactor only on green, and never weaken a test to make it pass. Use when implementing or changing logic — a feature, bugfix, refactor, or behavior change — BEFORE writing that production code, including when the user says "implement X", "fix this bug", "add tests", "viết test", "làm theo TDD", "sửa bug"; when deciding which tests are worth writing or deleting ("too many tests", "test quá nhiều") or whether existing tests actually verify behavior; and when a test is failing and the temptation is to change the test. UI-only, copy, prompt-text, docs, and config changes get no new tests unless the user asks — say so and verify them directly.
+description: 'Test-first rules for changing code, including which tests not to write. Use before writing or changing logic (a feature, a bug fix, a refactor) and whenever a test drives a decision: a test fails after a change and editing its expected value looks easiest, a suite is slow or bloated, or it is unclear which tests to write, keep, or delete. Also on "TDD", "add tests", "write the test first", "viết test", "làm theo TDD", "sửa bug", "test quá nhiều". Linters and formatting: coding-style; commits: git-workflow.'
 ---
 
 # Test-Driven Development
