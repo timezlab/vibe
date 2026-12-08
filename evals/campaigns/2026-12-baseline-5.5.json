@@ -217,6 +217,15 @@
       "skill": "tutoring",
       "status": "partial",
       "variant": "rules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 0.239811,
+      "id": "reporting/20261207T1342Z-C2-norules",
+      "runs": 1,
+      "skill": "reporting",
+      "status": "failed",
+      "variant": "norules"
     }
   ],
   "per_invocation_ceiling_usd": 25.0,
@@ -229,5 +238,5 @@
     },
     "passed": true
   },
-  "spent_usd": 68.617675
+  "spent_usd": 68.857487
 }
