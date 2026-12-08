@@ -1,6 +1,6 @@
 ---
 name: instinct-review
-description: Guided human review of pending learned-context instincts — present each candidate with its evidence and an overlap report against existing guidance, collect one of four verdicts (approve / improve-then-approve / absorb / reject), and apply the matching file move in .vibe/learned/. Use when the user runs /instinct-review, asks to review pending lessons, instincts, or learned context, or after a session end reports "candidates pending review". Not for creating instincts (the capture hook owns that) or graduating approved clusters into skills/rules (that is /evolve).
+description: 'Guided human review of pending learned-context instincts: shows each candidate with its evidence and its overlap with existing guidance, records one of four verdicts (approve, improve then approve, absorb, reject), and moves the file in .vibe/learned/. Use only when the user runs /instinct-review, asks to review pending lessons or instincts, or a session end reports candidates pending review. Creating instincts: the capture hook; graduating approved ones: /evolve.'
 ---
 
 # Instinct review

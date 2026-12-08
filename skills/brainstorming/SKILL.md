@@ -1,6 +1,6 @@
 ---
 name: brainstorming
-description: Turns a vague idea into a validated design brief through structured dialogue before any code is written — grounds itself in repo context, interviews the user one question at a time, proposes genuinely different approaches with trade-offs (the simplest viable one always among them), pressure-tests the premise, and lands an approved brief that hands off to Spec Kit or implementation. Use whenever the user wants to brainstorm, explore, or develop an idea — starting (init) a new project, shaping a new feature, "I want to build…", "should we do X or Y", comparing approaches, or any creative request whose requirements are still fuzzy — even if they only say "brainstorm", "lên ý tưởng", "phát triển ý tưởng", or describe a wish without a concrete spec.
+description: 'Turns a vague idea into an approved design brief before any code is written: one question at a time, genuinely different approaches with the simplest among them, and a pressure-tested premise. Use whenever the user wants to brainstorm, explore, or develop an idea — starting (init) a new project, shaping a new feature, "I want to build…", "should we do X or Y", comparing approaches, or any creative request whose requirements are still fuzzy — even if they only say "brainstorm", "lên ý tưởng", "phát triển ý tưởng", or describe a wish without a concrete spec.'
 ---
 
 # Brainstorming

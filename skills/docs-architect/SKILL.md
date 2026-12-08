@@ -1,6 +1,6 @@
 ---
 name: docs-architect
-description: Sets up and runs a repo's spec + documentation system end-to-end — installs and configures GitHub Spec Kit (specify CLI), guides writing specs/plans/tasks for features, scaffolds the docs/ tree (ADRs in docs/decisions, guides, reference, product specs), writes and audits AGENTS.md/CLAUDE.md/ARCHITECTURE.md, and keeps docs fresh after refactors. Use whenever the user wants to set up spec-kit or spec-driven development, create a spec for a feature, set up docs or a documentation structure for a project, asks where to document something, records an architectural decision (ADR), captures tech debt, complains that docs are stale or drifted from code, or starts a feature with 3+ tasks — even if they only say "setup speckit", "tạo spec", "add docs", or "document this decision".
+description: 'Owns a repo''s specs and docs: GitHub Spec Kit setup and the spec, plan, and tasks flow; the docs/ tree (ADRs, guides, reference); and AGENTS.md, CLAUDE.md, and ARCHITECTURE.md. Use when the user wants spec-driven development or a spec for a feature, a docs structure, a place to record a decision (ADR) or tech debt, or a feature with 3+ tasks starts, and when docs no longer match the code — AGENTS.md or ARCHITECTURE.md stale after a refactor, a doc to audit against the code. Also on "setup speckit", "tạo spec", "add docs", "document this decision", "cập nhật docs".'
 ---
 
 # Docs Architect

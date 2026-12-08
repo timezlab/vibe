@@ -32,6 +32,10 @@ Rules:
 - Lowercase letters, numbers, hyphens for the name; ≤64 chars; matches the
   directory name.
 - Description ≤1,024 chars and covers both capability and activation context.
+  Lead with the situations that need the skill and why a model that knows the
+  topic should still load it; leave the method to the body. Every description
+  is in every session's skill listing, so CI caps their total (9,500 chars, in
+  `.github/workflows/validate-skills.yml`).
 - `SKILL.md` focused and under 500 lines; move detail into `references/`
   (one level deep) and link from `SKILL.md`.
 - Runtime scripts self-contained, deterministic, explicit about dependencies;

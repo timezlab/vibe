@@ -50,3 +50,26 @@ jobs:
             agentskills validate "$skill_dir"
             echo "::endgroup::"
           done < <(find skills -mindepth 2 -maxdepth 2 -type f -name SKILL.md -print0 | sort -z)
+
+      - name: Check the total length of skill descriptions
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # Every description sits in the skill listing of every session, and the
+          # listing drops descriptions once it outgrows its budget (harness review
+          # item 3.4). agentskills validate already caps each one at 1024.
+          max_total=9500
+          total=0
+          while IFS= read -r -d '' skill_file; do
+            skill_dir="$(dirname "$skill_file")"
+            length="$(agentskills read-properties "$skill_dir" | python -c 'import json, sys; print(len(json.load(sys.stdin)["description"]))')"
+            echo "$skill_dir: $length"
+            total=$((total + length))
+          done < <(find skills -mindepth 2 -maxdepth 2 -type f -name SKILL.md -print0 | sort -z)
+
+          echo "total: $total of $max_total"
+          if (( total > max_total )); then
+            echo "::error::Skill descriptions total $total characters, over the budget of $max_total. Shorten a description (lead with the situations, drop the method), or raise max_total in this workflow and say why in the pull request." >&2
+            exit 1
+          fi

@@ -1,6 +1,6 @@
 ---
 name: git-workflow
-description: "End-to-end Git and GitHub workflow for coding agents. Use whenever you commit, push, branch, create or review a PR or issue, cut a release or tag, resolve conflicts, set up worktrees for parallel work, debug history, or recover lost commits — including when the user just says 'save this,' 'ship it,' 'fix the commit,' 'open a PR,' 'cut a release,' or 'what broke this,' or when finishing a coding task whose changes are still uncommitted."
+description: 'Safe Git and GitHub operations for coding agents: nothing lost, every step checked. Use whenever work touches git — commit, push, branch, PR or issue, release or tag, worktrees — and whenever history needs repair: a merge or rebase conflict, commits lost to a reset or rebase, a commit to fix, finding what broke something. Also on "save this", "ship it", "open a PR", "tạo PR", "gỡ conflict", "cứu commit", "lỡ reset", and when a coding task ends with uncommitted changes.'
 ---
 
 # Git Workflow
