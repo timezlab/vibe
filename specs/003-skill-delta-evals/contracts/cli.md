@@ -36,6 +36,7 @@ Every subcommand that spends money:
 | `-j <n>` | 4 (behavior), 8 (load) | passed to the runner as `--concurrency` |
 | `--dry-run` | off | print the runner commands and the cost estimate; spend nothing |
 | `--case <glob>` | all | limit `pilot`/`run` to matching case names |
+| `--save-aggregates <dir>` | off | copy each runner aggregate, including `evidence` (the text each judge saw), to `<dir>` before cleanup, for spot-checking verdicts (T028). Refused inside the repository: the copy holds absolute paths and whole replies |
 
 ## Subcommands
 

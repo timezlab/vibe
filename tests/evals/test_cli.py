@@ -117,6 +117,30 @@ def test_runs_the_runner_reports_as_failed_are_not_recorded(repo: Path, stub_cla
     assert "5-hour limit" in err and "nothing was recorded" in err
 
 
+def test_save_aggregates_keeps_what_the_judge_saw_outside_the_repo(repo: Path, stub_claude: StubClaude,
+                                                                   tmp_path: Path) -> None:
+    # T028's spot-check reads the judged text (`evidence`); the run's own
+    # output is deleted with its sandbox, so the aggregate is copied first.
+    data = aggregate(slice(0, 1))
+    data["cases"][0]["arms"]["with"][0]["graders"][0]["evidence"] = "Báo cáo: đã xong."
+    stub_claude.respond({"aggregate": data})
+    saved = tmp_path / "aggregates"
+
+    assert main(repo, "--save-aggregates", str(saved), "--config", "C2", "pilot", "reporting",
+                "--variant", "rules") == 0
+
+    [kept] = saved.glob("*.json")
+    assert "reporting" in kept.name
+    assert "Báo cáo: đã xong." in kept.read_text(encoding="utf-8")
+
+
+def test_save_aggregates_refuses_a_directory_inside_the_repo(repo: Path, stub_claude: StubClaude) -> None:
+    # Saved aggregates hold absolute paths and whole replies; they must never be committed.
+    assert main(repo, "--save-aggregates", str(repo / "kept"), "--config", "C2", "pilot", "reporting",
+                "--variant", "rules") == 1
+    assert stub_claude.calls == []
+
+
 def test_run_completes_the_pilot_into_one_valid_batch(repo: Path, stub_claude: StubClaude) -> None:
     stub_claude.respond({"aggregate": aggregate(slice(0, 1))}, {"aggregate": aggregate(slice(1, 3))})
     assert pilot(repo) == 0

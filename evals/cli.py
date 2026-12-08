@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import fnmatch
+import json
 import shlex
 import sys
 import tempfile
@@ -71,6 +72,9 @@ class Context:
     jobs: int
     dry_run: bool
     case_glob: str | None
+    # Where to copy each raw aggregate (with the judged text) before cleanup;
+    # always outside the repo, since it holds absolute paths and whole replies.
+    save_aggregates: Path | None = None
 
     def ledger_path(self) -> Path:
         if not self.campaign:
@@ -175,6 +179,11 @@ def _run_suite(ctx: Context, suite_dir: Path, *, variant: str, config: ModelConf
         if result.aggregate is None:
             raise CliError(f"the runner exited {result.exit_code} without results; see its "
                            "output above")
+        if ctx.save_aggregates is not None:
+            ctx.save_aggregates.mkdir(parents=True, exist_ok=True)
+            kept = ctx.save_aggregates / f"{invocation.replace('/', '__')}.json"
+            kept.write_text(json.dumps(result.aggregate, ensure_ascii=False, indent=1),
+                            encoding="utf-8")
         parsed = runner.parse(result.aggregate, variant, invocation=invocation,
                               expected_model=config.model, plugin_name=suite_dir.name)
     finally:
@@ -598,6 +607,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--dry-run", action="store_true",
                         help="print the runner commands and the estimate; spend nothing")
     parser.add_argument("--case", help="limit pilot/run to case names matching this glob")
+    parser.add_argument("--save-aggregates", type=Path, metavar="DIR",
+                        help="copy each runner aggregate, including the text each judge saw, to DIR "
+                             "(outside the repo) for spot-checking verdicts")
     parser.add_argument("--repo-root", type=Path, default=REPO_ROOT, help=argparse.SUPPRESS)
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -626,9 +638,17 @@ def main(argv: list[str] | None = None) -> int:
         _error(f"{args.command} is not implemented yet (tasks {NOT_YET[args.command]})")
         return 1
     config_ids = list(dict.fromkeys(args.config or CONFIGS))
-    ctx = Context(repo=args.repo_root.resolve(), campaign=args.campaign,
+    repo = args.repo_root.resolve()
+    save_aggregates = args.save_aggregates.resolve() if args.save_aggregates else None
+    if save_aggregates is not None and save_aggregates.is_relative_to(repo):
+        _error(f"--save-aggregates {save_aggregates} is inside the repository; saved aggregates "
+               "hold absolute paths and whole replies and must never be committed. Pick a "
+               "directory outside it.")
+        return 1
+    ctx = Context(repo=repo, campaign=args.campaign,
                   configs=tuple(CONFIGS[config_id] for config_id in config_ids),
-                  jobs=args.jobs, dry_run=args.dry_run, case_glob=args.case)
+                  jobs=args.jobs, dry_run=args.dry_run, case_glob=args.case,
+                  save_aggregates=save_aggregates)
     try:
         return HANDLERS[args.command](ctx, args)
     except (CliError, runner.PreflightError, runner.CleanupError, budget.BudgetRefusal,
