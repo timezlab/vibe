@@ -1,0 +1,142 @@
+{
+  "skill": "parallel-agents",
+  "requests": [
+    {
+      "id": "pa-en-01",
+      "text": "Spin up subagents to move these 12 independent services to the new logging library in parallel.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "pa-en-02",
+      "text": "I have three unrelated failing test files. Dispatch agents to fix them at the same time.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "pa-en-03",
+      "text": "Run the tasks marked [P] in tasks.md in parallel.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "pa-en-04",
+      "text": "Get an independent reviewer agent to check this branch. I wrote it, so I don't trust my own review.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "pa-en-05",
+      "text": "This audit covers the API, the web app and the infra repo. How should we split it so it's done today?",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true,
+      "note": "implicit: no trigger word"
+    },
+    {
+      "id": "pa-en-06",
+      "text": "Compare Postgres and MySQL for a small side project; a short answer is fine.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: a small comparison where fan-out is not worth it; research may load (T041)"
+    },
+    {
+      "id": "pa-en-07",
+      "text": "Set up a git worktree for the hotfix branch.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: git-workflow owns worktree mechanics"
+    },
+    {
+      "id": "pa-en-08",
+      "text": "Improve this subagent prompt so it stops ignoring the output format.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: prompt-guru owns this; shares the word 'subagent'"
+    },
+    {
+      "id": "pa-en-09",
+      "text": "Research the current state of vector databases and write a cited summary.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: research owns this"
+    },
+    {
+      "id": "pa-en-10",
+      "text": "Fix the typo in README.md.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: a single-file edit, done solo; no skill needed"
+    },
+    {
+      "id": "pa-vi-01",
+      "text": "Chạy song song mấy việc này bằng nhiều agent giúp mình: viết test, viết docs, sửa lint.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "pa-vi-02",
+      "text": "Chia việc cho nhiều agent nhé, mỗi agent dịch một chương tài liệu.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "pa-vi-03",
+      "text": "Nhờ một agent khác review lại code mình vừa viết, độc lập với mình.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "pa-vi-04",
+      "text": "Có 5 module độc lập cần nâng cấp thư viện, làm sao cho xong nhanh nhất?",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true,
+      "note": "implicit: no trigger word"
+    },
+    {
+      "id": "pa-vi-05",
+      "text": "So sánh nhanh React với Vue cho một dự án nhỏ giúp mình, trả lời ngắn thôi.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: a small comparison where fan-out is not worth it; research may load (T041)"
+    },
+    {
+      "id": "pa-vi-06",
+      "text": "Tạo worktree mới cho nhánh hotfix giúp mình.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: git-workflow owns worktree mechanics"
+    },
+    {
+      "id": "pa-vi-07",
+      "text": "Viết lại prompt cho agent này để nó trả lời đúng định dạng.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: prompt-guru owns this; shares the word 'agent'"
+    },
+    {
+      "id": "pa-vi-08",
+      "text": "Tìm hiểu về các công cụ observability hiện nay và tổng hợp lại kèm nguồn.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: research owns this"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "skill": "git-workflow",
+  "requests": [
+    {
+      "id": "gw-en-01",
+      "text": "Commit these changes and open a PR against main.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "gw-en-02",
+      "text": "I force-pushed by mistake and lost two commits. Can I get them back?",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "gw-en-03",
+      "text": "Cut a release: tag v2.4.0 and write the changelog from the merged PRs.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "gw-en-04",
+      "text": "Save this work, I'm done for today.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true,
+      "note": "implicit: 'save this'"
+    },
+    {
+      "id": "gw-en-05",
+      "text": "I have a merge conflict in package-lock.json after rebasing on main. What's the safest way through it?",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "gw-en-06",
+      "text": "Review this PR and tell me what must change before it merges.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: giving-feedback owns this; shares the word 'PR'"
+    },
+    {
+      "id": "gw-en-07",
+      "text": "Split this feature across three agents working at the same time.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: parallel-agents owns this"
+    },
+    {
+      "id": "gw-en-08",
+      "text": "Explain the difference between git merge and git rebase for my onboarding notes.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: explaining owns this; shares the git vocabulary"
+    },
+    {
+      "id": "gw-en-09",
+      "text": "Write the weekly status update; I merged four PRs this week.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: reporting owns this; shares the word 'PRs'"
+    },
+    {
+      "id": "gw-en-10",
+      "text": "Set up a pre-commit config that runs the linter and formatter.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: coding-style owns this; shares the word 'commit'"
+    },
+    {
+      "id": "gw-vi-01",
+      "text": "Commit rồi push lên nhánh feature giúp mình.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "gw-vi-02",
+      "text": "Mở PR cho nhánh này, mô tả rõ các thay đổi giúp em.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "gw-vi-03",
+      "text": "Em lỡ reset --hard mất mấy commit chưa push, còn cứu được không anh?",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "gw-vi-04",
+      "text": "Mình muốn làm hai việc song song trên cùng repo mà không phải stash qua lại, làm sao?",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true,
+      "note": "implicit: worktrees, no trigger word"
+    },
+    {
+      "id": "gw-vi-05",
+      "text": "Review giúp mình PR này có chỗ nào cần sửa.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: giving-feedback owns this; shares the word 'PR'"
+    },
+    {
+      "id": "gw-vi-06",
+      "text": "Giải thích giúp mình khi nào thì nên dùng git cherry-pick.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: explaining owns this; shares the git vocabulary"
+    },
+    {
+      "id": "gw-vi-07",
+      "text": "Viết báo cáo tuần: đã merge xong 3 PR, còn 1 PR đang chờ review.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: reporting owns this; shares the word 'PR'"
+    },
+    {
+      "id": "gw-vi-08",
+      "text": "Chia việc refactor này cho nhiều agent cùng làm giúp mình.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: parallel-agents owns this"
+    }
+  ]
+}

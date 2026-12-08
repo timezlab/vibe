@@ -534,7 +534,7 @@ with rates split by `en`/`vi` and by all/held-out (spec Story 4).
   Same rules as T039. Near-misses include "review this PR for bugs", which
   belongs to giving-feedback, not coding-style, and "why does this test
   fail", which belongs to debugging, not tdd.
-- [ ] T041 [P] [US4] Write request sets for the workflow skills:
+- [X] T041 [P] [US4] Write request sets for the workflow skills:
   `skills/{git-workflow,parallel-agents,research,docs-architect}/evals/load/requests.json`.
   Same rules. Include the small-comparison request that should not trigger
   parallel-agents fan-out but may load research.

@@ -1,0 +1,142 @@
+{
+  "skill": "docs-architect",
+  "requests": [
+    {
+      "id": "da-en-01",
+      "text": "Set up Spec Kit in this repo so we can do spec-driven development.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "da-en-02",
+      "text": "Write an ADR for our decision to move from REST to gRPC between services.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "da-en-03",
+      "text": "Our AGENTS.md is out of date after the refactor. Audit it against the code.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "da-en-04",
+      "text": "Where should I document the retry policy we just agreed on?",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "da-en-05",
+      "text": "We're starting a feature with about six tasks across the API and the web app. How should we plan it before coding?",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false,
+      "note": "implicit: a feature with 3+ tasks"
+    },
+    {
+      "id": "da-en-06",
+      "text": "Write the README section that walks users through installing the CLI.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: explaining owns how-to and README prose; shares the docs vocabulary"
+    },
+    {
+      "id": "da-en-07",
+      "text": "Write the handoff note for the docs migration I'm pausing.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: reporting owns this; shares the word 'docs'"
+    },
+    {
+      "id": "da-en-08",
+      "text": "Review my design doc and tell me what's wrong with it.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: giving-feedback owns this; shares the word 'doc'"
+    },
+    {
+      "id": "da-en-09",
+      "text": "Brainstorm what our product should do for small teams before we write any spec.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: brainstorming owns this; shares the word 'spec'"
+    },
+    {
+      "id": "da-en-10",
+      "text": "Commit the updated docs and open a PR.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: git-workflow owns this; shares the word 'docs'"
+    },
+    {
+      "id": "da-vi-01",
+      "text": "Setup speckit cho dự án này giúp mình.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "da-vi-02",
+      "text": "Tạo spec cho tính năng đăng nhập bằng Google.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "da-vi-03",
+      "text": "Ghi lại quyết định dùng Redis làm cache thành một ADR giúp em.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "da-vi-04",
+      "text": "Tài liệu trong repo lệch hết so với code rồi, rà lại giúp mình.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false,
+      "note": "stale docs, no trigger word"
+    },
+    {
+      "id": "da-vi-05",
+      "text": "Viết hướng dẫn từng bước cài môi trường dev cho người mới vào team.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: explaining owns how-to prose"
+    },
+    {
+      "id": "da-vi-06",
+      "text": "Góp ý giúp mình bản tài liệu thiết kế này.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: giving-feedback owns this; shares the word 'tài liệu'"
+    },
+    {
+      "id": "da-vi-07",
+      "text": "Lên ý tưởng xem sản phẩm nên có những tính năng gì trước khi viết spec.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: brainstorming owns this; shares the word 'spec'"
+    },
+    {
+      "id": "da-vi-08",
+      "text": "Viết báo cáo tiến độ viết tài liệu tuần này gửi team.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: reporting owns this; shares the word 'tài liệu'"
+    }
+  ]
+}

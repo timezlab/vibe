@@ -1,0 +1,143 @@
+{
+  "skill": "research",
+  "requests": [
+    {
+      "id": "rs-en-01",
+      "text": "Research how other teams run database migrations with zero downtime, and summarize it with sources.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "rs-en-02",
+      "text": "Find papers from the last two years on evaluating retrieval-augmented generation.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "rs-en-03",
+      "text": "Do a deep dive on whether we should switch from Webpack to Vite. I want evidence, not opinions.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "rs-en-04",
+      "text": "What's the currently recommended way to hash passwords? Base it on current guidance, not memory.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false,
+      "note": "rests on current external sources"
+    },
+    {
+      "id": "rs-en-05",
+      "text": "Is date-fns still actively maintained? Check before we adopt it.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true,
+      "note": "implicit: due diligence, no trigger word"
+    },
+    {
+      "id": "rs-en-06",
+      "text": "Explain how B-tree indexes work.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: explaining owns this; answerable from knowledge"
+    },
+    {
+      "id": "rs-en-07",
+      "text": "Why is our search endpoint slow? Investigate.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: debugging owns this; shares the word 'investigate'"
+    },
+    {
+      "id": "rs-en-08",
+      "text": "Brainstorm features for a habit-tracking app.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: brainstorming owns this"
+    },
+    {
+      "id": "rs-en-09",
+      "text": "Write the status report on the vendor evaluation; the findings are already in my notes.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: reporting owns this; the research is done"
+    },
+    {
+      "id": "rs-en-10",
+      "text": "Look up where this repo loads its config file.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: a search of this repo, not external sources; no skill needed"
+    },
+    {
+      "id": "rs-vi-01",
+      "text": "Tìm hiểu về các cách làm feature flag hiện nay, tổng hợp kèm nguồn giúp mình.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "rs-vi-02",
+      "text": "Tổng hợp paper về đánh giá LLM-as-a-judge giúp mình.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "rs-vi-03",
+      "text": "Khảo sát tài liệu xem nên dùng Kafka hay NATS cho hệ thống của mình, cần có dẫn chứng.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "rs-vi-04",
+      "text": "Nghiên cứu giúp mình chi phí thực tế khi chạy Postgres trên mấy nhà cung cấp cloud lớn hiện nay.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true,
+      "note": "current prices"
+    },
+    {
+      "id": "rs-vi-05",
+      "text": "Giải thích giúp mình cơ chế MVCC trong Postgres.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: explaining owns this"
+    },
+    {
+      "id": "rs-vi-06",
+      "text": "Tìm nguyên nhân vì sao trang chủ load chậm từ hôm qua.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: debugging owns this; shares the word 'tìm'"
+    },
+    {
+      "id": "rs-vi-07",
+      "text": "Lên ý tưởng cho một app học từ vựng giúp mình.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: brainstorming owns this"
+    },
+    {
+      "id": "rs-vi-08",
+      "text": "Tìm trong repo này chỗ nào đọc biến môi trường DATABASE_URL.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: a search of this repo; no skill needed"
+    }
+  ]
+}
