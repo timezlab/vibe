@@ -67,6 +67,11 @@ task, an incident, a surprise that went well. Keep "why" to causes you
 can show, and mark the rest as hypotheses. Write causes about the system
 and the process ("the migration had no dry-run step"), never about a
 person. The last answer is a change someone can make, with an owner.
+Those changes are the review's requests, yet they stay in the last
+answer: a change read before the cause it answers is only a task. Under
+the outcome, the request line of rule 2 says which changes still need an
+owner, and by when, and points to them instead of listing them above the
+first answer.
 
 ## Before sending
 
