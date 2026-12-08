@@ -357,6 +357,15 @@ Of the provenance fields, only the skill tree hash may differ.
 cross. Cases that need finer resolution get more runs; the rule stays the
 same.
 
+**Measured 2026-12-08 (T032, the SC-006 check).** Deleting the
+after-action review paragraph of reporting and comparing against the T028
+batch gave one "regressed" verdict, and it was in the rules arm (task 02,
+3/3 -> 1/3). That arm never sees the skill, so the verdict is noise: two
+flips in three runs do happen. Read a verdict in the skill arm together
+with the rules arm of the same comparison, which serves as a control; a
+change both arms show is not the skill's. The deleted paragraph did not
+restore AAR 01 (0/3 -> 0/3).
+
 ## R11. Budget: the pilot counts as run 1
 
 **Decision.**

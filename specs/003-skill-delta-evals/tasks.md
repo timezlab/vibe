@@ -434,7 +434,7 @@ judge-mismatched pair refused with exit 5.
     written `<skill>/<batch-id>`.
 - [X] T031 [US2] Implement `compare` in `evals/cli.py` over
   `analysis.compare` (from T009) so that T030 passes.
-- [ ] T032 [US2] PAID (one C2 batch of reporting). Run the SC-006 check on a
+- [X] T032 [US2] PAID (one C2 batch of reporting). Run the SC-006 check on a
   scratch branch that is never merged:
   1. Delete one paragraph of `skills/reporting/SKILL.md`.
   2. Run `--config C2 run reporting --variant rules`.
