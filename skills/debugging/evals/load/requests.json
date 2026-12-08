@@ -1,0 +1,143 @@
+{
+  "skill": "debugging",
+  "requests": [
+    {
+      "id": "db-en-01",
+      "text": "Our API has returned 500 on every request since this morning's deploy. Help me find the cause.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "db-en-02",
+      "text": "This test is flaky: it passes locally and fails in CI about one time in five.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "db-en-03",
+      "text": "Page load went from 1 second to 6 after we upgraded the ORM. Why?",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false,
+      "note": "implicit: a performance regression, no trigger word"
+    },
+    {
+      "id": "db-en-04",
+      "text": "It works on my machine but crashes with a segfault on the staging server.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "db-en-05",
+      "text": "I already raised the timeout and it still fails with 'ECONNREFUSED 127.0.0.1:5432'.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false,
+      "note": "a fix has already failed once"
+    },
+    {
+      "id": "db-en-06",
+      "text": "Write tests for the cart total before I refactor it.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: tdd owns this"
+    },
+    {
+      "id": "db-en-07",
+      "text": "Explain what a race condition is, with an example.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: explaining owns this; shares the bug vocabulary"
+    },
+    {
+      "id": "db-en-08",
+      "text": "Which commit changed the retry timeout, and when?",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: git-workflow owns history archaeology"
+    },
+    {
+      "id": "db-en-09",
+      "text": "Write the postmortem for yesterday's outage. The root cause is already known: an expired certificate.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: reporting owns this; the cause is already found"
+    },
+    {
+      "id": "db-en-10",
+      "text": "Audit this login handler for security bugs.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: security-audit owns this; shares the word 'bugs'"
+    },
+    {
+      "id": "db-vi-01",
+      "text": "Lỗi này do đâu vậy: 'KeyError: user_id' mỗi lần gọi API đăng nhập.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "db-vi-02",
+      "text": "Build trên CI cứ fail mà chạy local thì ổn, tìm nguyên nhân giúp mình.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "db-vi-03",
+      "text": "Sao app lại ngốn 2GB RAM sau vài tiếng chạy? Hôm qua vẫn bình thường mà.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true,
+      "note": "implicit: no trigger word"
+    },
+    {
+      "id": "db-vi-04",
+      "text": "Mình sửa hai lần rồi mà lỗi timeout vẫn còn, xem lại giúp mình từ đầu.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "db-vi-05",
+      "text": "Viết test trước cho tính năng hoàn tiền giúp mình, làm theo TDD.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: tdd owns this"
+    },
+    {
+      "id": "db-vi-06",
+      "text": "Giải thích giúp mình deadlock là gì.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: explaining owns this"
+    },
+    {
+      "id": "db-vi-07",
+      "text": "Tìm giúp mình commit nào đã xoá file cấu hình này.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: git-workflow owns history archaeology"
+    },
+    {
+      "id": "db-vi-08",
+      "text": "Kiểm tra giúp mình package này có phải hàng giả mạo không.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: security-audit owns this"
+    }
+  ]
+}

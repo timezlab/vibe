@@ -1,0 +1,143 @@
+{
+  "skill": "security-audit",
+  "requests": [
+    {
+      "id": "sa-en-01",
+      "text": "Before we merge, check this upload endpoint for security issues.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "sa-en-02",
+      "text": "Is the npm package 'reqeusts' safe to install? A tutorial told me to add it.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true,
+      "note": "a likely typosquat"
+    },
+    {
+      "id": "sa-en-03",
+      "text": "Audit our .claude hooks and MCP server config for anything risky.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "sa-en-04",
+      "text": "A supply-chain attack on a popular package is in the news today. Are we affected?",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "sa-en-05",
+      "text": "Our login handler builds its SQL query with string formatting. How bad is that, and where else do we do it?",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true,
+      "note": "implicit: no trigger word"
+    },
+    {
+      "id": "sa-en-06",
+      "text": "Review this PR for readability and naming.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: giving-feedback or coding-style; not a security review"
+    },
+    {
+      "id": "sa-en-07",
+      "text": "Explain how HTTPS certificates work.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: explaining owns this; shares the security topic"
+    },
+    {
+      "id": "sa-en-08",
+      "text": "Our auth service crashes on startup with a null pointer. Find out why.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: debugging owns this; shares the word 'auth'"
+    },
+    {
+      "id": "sa-en-09",
+      "text": "Write tests for the password reset flow.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: tdd owns this; shares the word 'password'"
+    },
+    {
+      "id": "sa-en-10",
+      "text": "Add a pre-commit hook that runs the formatter.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: coding-style or git-workflow; shares the word 'hook'"
+    },
+    {
+      "id": "sa-vi-01",
+      "text": "Kiểm tra bảo mật API thanh toán này giúp mình trước khi lên production.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "sa-vi-02",
+      "text": "Check package độc giúp mình: mấy thư viện mới cài tuần này có cái nào đáng ngờ không?",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "sa-vi-03",
+      "text": "Đoạn code đọc file theo tên người dùng gửi lên có lỗ hổng gì không?",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "sa-vi-04",
+      "text": "Mình lỡ commit file .env lên GitHub rồi, giờ phải làm gì?",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true,
+      "note": "implicit: a leaked secret, no trigger word"
+    },
+    {
+      "id": "sa-vi-05",
+      "text": "Refactor cho gọn module xác thực này giúp mình.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: coding-style owns this; shares the auth context"
+    },
+    {
+      "id": "sa-vi-06",
+      "text": "Sao người dùng cứ bị đăng xuất sau 5 phút vậy?",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: debugging owns this; shares the auth context"
+    },
+    {
+      "id": "sa-vi-07",
+      "text": "Giải thích giúp mình JWT hoạt động thế nào.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: explaining owns this; shares the security topic"
+    },
+    {
+      "id": "sa-vi-08",
+      "text": "Viết báo cáo tình hình bảo mật quý này gửi ban giám đốc, số liệu mình có sẵn rồi.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: reporting owns this; shares the word 'bảo mật'"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "skill": "coding-style",
+  "requests": [
+    {
+      "id": "cs-en-01",
+      "text": "Set up a linter, a formatter and a type-checker for this new TypeScript project before we write any code.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "cs-en-02",
+      "text": "This 400-line function in billing.py is a mess. Refactor it so the next person can read it.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "cs-en-03",
+      "text": "What naming conventions should our Python modules and files follow?",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "cs-en-04",
+      "text": "I'm starting a module for invoice exports. Where should the CSV formatting code live, and does it need its own interface?",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true,
+      "note": "implicit: no trigger word"
+    },
+    {
+      "id": "cs-en-05",
+      "text": "Every catch block in this service just logs and returns null. Is that acceptable, and what should they do instead?",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false,
+      "note": "implicit: no trigger word"
+    },
+    {
+      "id": "cs-en-06",
+      "text": "Review this PR for bugs before I merge it.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: giving-feedback owns this; shares the word 'review'"
+    },
+    {
+      "id": "cs-en-07",
+      "text": "Write unit tests for the date parser before I change it.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: tdd owns this"
+    },
+    {
+      "id": "cs-en-08",
+      "text": "Our build fails in CI with 'module not found' but works locally. Why?",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: debugging owns this"
+    },
+    {
+      "id": "cs-en-09",
+      "text": "Commit these changes with a good message and open a PR.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: git-workflow owns this"
+    },
+    {
+      "id": "cs-en-10",
+      "text": "Scan the code for hardcoded secrets and injection risks.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: security-audit owns this"
+    },
+    {
+      "id": "cs-vi-01",
+      "text": "Chuẩn hoá code trong repo này giúp mình, mỗi người một kiểu nhìn rối quá.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "cs-vi-02",
+      "text": "Setup linter với formatter cho dự án Python mới này giúp em.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "cs-vi-03",
+      "text": "Refactor cho gọn cái service này đi, đọc mệt quá.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "cs-vi-04",
+      "text": "Dự án React này nên đặt tên file kiểu kebab-case hay camelCase?",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true,
+      "note": "implicit: no trigger word"
+    },
+    {
+      "id": "cs-vi-05",
+      "text": "Viết test cho hàm tính thuế trước khi mình sửa nó.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: tdd owns this"
+    },
+    {
+      "id": "cs-vi-06",
+      "text": "Kiểm tra bảo mật đoạn code upload file này giúp mình.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: security-audit owns this"
+    },
+    {
+      "id": "cs-vi-07",
+      "text": "Lỗi này do đâu: 'TypeError: cannot read properties of undefined' ở trang thanh toán.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: debugging owns this"
+    },
+    {
+      "id": "cs-vi-08",
+      "text": "Review giúp mình PR này, chủ yếu xem logic có chỗ nào sai không.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: giving-feedback owns this; shares the word 'review'"
+    }
+  ]
+}

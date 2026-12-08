@@ -529,7 +529,7 @@ with rates split by `en`/`vi` and by all/held-out (spec Story 4).
   - The Vietnamese requests are written natively, not translated. Use the
     trigger phrases in each skill's description as a starting point, then
     go beyond them to implicit asks.
-- [ ] T040 [P] [US4] Write request sets for the engineering-discipline skills:
+- [X] T040 [P] [US4] Write request sets for the engineering-discipline skills:
   `skills/{coding-style,tdd,debugging,security-audit}/evals/load/requests.json`.
   Same rules as T039. Near-misses include "review this PR for bugs", which
   belongs to giving-feedback, not coding-style, and "why does this test

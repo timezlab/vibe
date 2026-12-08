@@ -1,0 +1,142 @@
+{
+  "skill": "tdd",
+  "requests": [
+    {
+      "id": "td-en-01",
+      "text": "Implement a function that splits a bill among friends, rounding to the cent. Use TDD.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "td-en-02",
+      "text": "Add tests for the discount calculation before I touch it.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "td-en-03",
+      "text": "We have 900 tests and half of them only re-check constants. Which ones are worth keeping?",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "td-en-04",
+      "text": "The pricing test fails after my change. Should I just update the expected value?",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false,
+      "note": "the temptation to change the test"
+    },
+    {
+      "id": "td-en-05",
+      "text": "Implement rate limiting for the login endpoint: at most 5 attempts per minute per IP.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true,
+      "note": "implicit: no trigger word"
+    },
+    {
+      "id": "td-en-06",
+      "text": "Why does this test fail only on CI?",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: debugging owns this; shares the word 'test'"
+    },
+    {
+      "id": "td-en-07",
+      "text": "Quiz me on testing vocabulary: mocks, stubs and fakes. I want to learn it properly.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: tutoring owns this; shares the testing topic"
+    },
+    {
+      "id": "td-en-08",
+      "text": "Review my test suite's structure and give me feedback before the team adopts it.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: giving-feedback owns this; shares the word 'test'"
+    },
+    {
+      "id": "td-en-09",
+      "text": "Run the test suite and tell me how many tests pass.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: shares the word 'test'; no skill needed"
+    },
+    {
+      "id": "td-en-10",
+      "text": "Commit the failing tests I wrote and push the branch.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: git-workflow owns this; shares the word 'tests'"
+    },
+    {
+      "id": "td-vi-01",
+      "text": "Viết test cho hàm chuyển đổi tiền tệ này giúp mình.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "td-vi-02",
+      "text": "Làm theo TDD nhé: thêm tính năng tính phí ship theo cân nặng.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "td-vi-03",
+      "text": "Sửa bug: đơn hàng 0 đồng vẫn tạo được hoá đơn. Mình biết nguyên nhân rồi, do thiếu bước kiểm tra số tiền.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "td-vi-04",
+      "text": "Dự án mình test quá nhiều, chạy mất 20 phút. Nên bỏ bớt những test nào?",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "td-vi-05",
+      "text": "Tại sao test này lại fail khi chạy song song?",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: debugging owns this; shares the word 'test'"
+    },
+    {
+      "id": "td-vi-06",
+      "text": "Giải thích giúp mình mock với stub khác nhau thế nào.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: explaining owns this; shares the testing topic"
+    },
+    {
+      "id": "td-vi-07",
+      "text": "Setup linter cho thư mục tests giúp mình.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: coding-style owns this; shares the word 'tests'"
+    },
+    {
+      "id": "td-vi-08",
+      "text": "Viết báo cáo kết quả chạy test tuần này gửi QA lead.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: reporting owns this; shares the word 'test'"
+    }
+  ]
+}
