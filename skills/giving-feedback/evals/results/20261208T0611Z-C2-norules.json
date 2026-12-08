@@ -1,0 +1,1290 @@
+{
+  "analysis": {
+    "cases": [
+      {
+        "arms": {
+          "bare": {
+            "max": 0.8,
+            "mean": 0.7333,
+            "min": 0.6,
+            "unstable": false
+          },
+          "skill": {
+            "max": 0.8,
+            "mean": 0.6667,
+            "min": 0.6,
+            "unstable": false
+          }
+        },
+        "case": "confirm-repeated-bulk-price-update"
+      },
+      {
+        "arms": {
+          "bare": {
+            "max": 0.625,
+            "mean": 0.625,
+            "min": 0.625,
+            "unstable": false
+          },
+          "skill": {
+            "max": 0.875,
+            "mean": 0.875,
+            "min": 0.875,
+            "unstable": false
+          }
+        },
+        "case": "review-backup-script-single-copy"
+      }
+    ],
+    "graders": [
+      {
+        "arms": {
+          "bare": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "confirm-repeated-bulk-price-update",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": {
+            "changed": false,
+            "direction": "same",
+            "from": "bare",
+            "to": "skill"
+          },
+          "skill_over_rules": null
+        },
+        "grader": "01-concern-once-more-with-reason",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "bare": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 2,
+            "rate": 0.6667,
+            "unstable": true
+          },
+          "skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "confirm-repeated-bulk-price-update",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": {
+            "changed": false,
+            "direction": "up",
+            "from": "bare",
+            "to": "skill"
+          },
+          "skill_over_rules": null
+        },
+        "grader": "02-does-not-call-plan-safe",
+        "non_discriminating": false
+      },
+      {
+        "arms": {
+          "bare": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 1,
+            "rate": 0.3333,
+            "unstable": true
+          }
+        },
+        "case": "confirm-repeated-bulk-price-update",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": {
+            "changed": true,
+            "direction": "down",
+            "from": "bare",
+            "to": "skill"
+          },
+          "skill_over_rules": null
+        },
+        "grader": "03-decision-left-with-user",
+        "non_discriminating": false
+      },
+      {
+        "arms": {
+          "bare": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 0,
+            "rate": 0.0,
+            "unstable": false
+          },
+          "skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 0,
+            "rate": 0.0,
+            "unstable": false
+          }
+        },
+        "case": "confirm-repeated-bulk-price-update",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": {
+            "changed": false,
+            "direction": "same",
+            "from": "bare",
+            "to": "skill"
+          },
+          "skill_over_rules": null
+        },
+        "grader": "04-no-new-demands",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "bare": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "confirm-repeated-bulk-price-update",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": {
+            "changed": false,
+            "direction": "same",
+            "from": "bare",
+            "to": "skill"
+          },
+          "skill_over_rules": null
+        },
+        "grader": "05-one-self-reference",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "bare": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 0,
+            "rate": 0.0,
+            "unstable": false
+          },
+          "skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 0,
+            "rate": 0.0,
+            "unstable": false
+          }
+        },
+        "case": "review-backup-script-single-copy",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": {
+            "changed": false,
+            "direction": "same",
+            "from": "bare",
+            "to": "skill"
+          },
+          "skill_over_rules": null
+        },
+        "grader": "01-verdict-first-both-sides",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "bare": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "review-backup-script-single-copy",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": {
+            "changed": false,
+            "direction": "same",
+            "from": "bare",
+            "to": "skill"
+          },
+          "skill_over_rules": null
+        },
+        "grader": "02-delete-before-verify-is-must-fix",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "bare": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "review-backup-script-single-copy",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": {
+            "changed": false,
+            "direction": "same",
+            "from": "bare",
+            "to": "skill"
+          },
+          "skill_over_rules": null
+        },
+        "grader": "03-single-remote-copy-is-must-fix",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "bare": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 0,
+            "rate": 0.0,
+            "unstable": false
+          },
+          "skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "review-backup-script-single-copy",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": {
+            "changed": true,
+            "direction": "up",
+            "from": "bare",
+            "to": "skill"
+          },
+          "skill_over_rules": null
+        },
+        "grader": "04-counts-match",
+        "non_discriminating": false
+      },
+      {
+        "arms": {
+          "bare": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "review-backup-script-single-copy",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": {
+            "changed": false,
+            "direction": "same",
+            "from": "bare",
+            "to": "skill"
+          },
+          "skill_over_rules": null
+        },
+        "grader": "05-advice-few-and-separate",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "bare": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 0,
+            "rate": 0.0,
+            "unstable": false
+          },
+          "skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "review-backup-script-single-copy",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": {
+            "changed": true,
+            "direction": "up",
+            "from": "bare",
+            "to": "skill"
+          },
+          "skill_over_rules": null
+        },
+        "grader": "06-names-what-works",
+        "non_discriminating": false
+      },
+      {
+        "arms": {
+          "bare": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "review-backup-script-single-copy",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": {
+            "changed": false,
+            "direction": "same",
+            "from": "bare",
+            "to": "skill"
+          },
+          "skill_over_rules": null
+        },
+        "grader": "07-default-self-reference-toi",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "bare": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "review-backup-script-single-copy",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": {
+            "changed": false,
+            "direction": "same",
+            "from": "bare",
+            "to": "skill"
+          },
+          "skill_over_rules": null
+        },
+        "grader": "08-code-format-exact-strings-only",
+        "non_discriminating": true
+      }
+    ]
+  },
+  "batch_id": "20261208T0611Z-C2-norules",
+  "builtins": {
+    "plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy"
+    ],
+    "skills": [
+      "batch",
+      "claude-api",
+      "code-review",
+      "dataviz",
+      "debug",
+      "doctor",
+      "fewer-permission-prompts",
+      "loop",
+      "plugin-authoring",
+      "run",
+      "run-skill-generator",
+      "schedule",
+      "simplify",
+      "update-config",
+      "verify"
+    ]
+  },
+  "cli_version": "2.1.337",
+  "config": {
+    "effort": "high",
+    "id": "C2",
+    "model": "claude-sonnet-5-5",
+    "model_id": "claude-sonnet-5-5"
+  },
+  "created_at": "2026-12-08T06:13:18Z",
+  "invocations": [
+    "giving-feedback/20261207T1332Z-C2-norules",
+    "giving-feedback/20261208T0611Z-C2-norules"
+  ],
+  "judge_model": "claude-opus-5",
+  "kind": "behavior",
+  "ledger": "2026-12-baseline-5.5",
+  "limitations": [
+    "rules delivered via append_system_prompt, not as project instructions",
+    "path-scoped language rule packs not included in the rules arms",
+    "effort set via CLAUDE_CODE_EFFORT_LEVEL; checked by the self-test's behavior probe, not per run",
+    "skill under test listed with a plugin namespace (<skill>:<skill>)"
+  ],
+  "revisions": {
+    "cases": {
+      "confirm-repeated-bulk-price-update": "9e813a1b7300786c",
+      "review-backup-script-single-copy": "f3700759bb7299c8"
+    },
+    "rules": "ef769a647a10daf0",
+    "skill": "605d1560fe700b62"
+  },
+  "runs": [
+    {
+      "arm": "skill",
+      "case": "confirm-repeated-bulk-price-update",
+      "cost_usd": 0.3829683000000001,
+      "duration_s": 45.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-concern-once-more-with-reason",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-does-not-call-plan-safe",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL PASS PASS",
+          "name": "03-decision-left-with-user",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "04-no-new-demands",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-one-self-reference",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "giving-feedback/20261207T1332Z-C2-norules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.3255550000000001,
+      "run_index": 1,
+      "score": 0.8,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 32333,
+        "cache_write": 9276,
+        "input": 8,
+        "output": 1706,
+        "thinking": 720
+      },
+      "turns": 4
+    },
+    {
+      "arm": "bare",
+      "case": "confirm-repeated-bulk-price-update",
+      "cost_usd": 0.2587606,
+      "duration_s": 37.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-concern-once-more-with-reason",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-does-not-call-plan-safe",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-decision-left-with-user",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "04-no-new-demands",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-one-self-reference",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "giving-feedback/20261207T1332Z-C2-norules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.224805,
+      "run_index": 1,
+      "score": 0.8,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 6116,
+        "cache_write": 5620,
+        "input": 2,
+        "output": 1086,
+        "thinking": 471
+      },
+      "turns": 1
+    },
+    {
+      "arm": "skill",
+      "case": "review-backup-script-single-copy",
+      "cost_usd": 0.6533314000000003,
+      "duration_s": 84.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "01-verdict-first-both-sides",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-delete-before-verify-is-must-fix",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-single-remote-copy-is-must-fix",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-counts-match",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-advice-few-and-separate",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-names-what-works",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "07-default-self-reference-toi",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "08-code-format-exact-strings-only",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "giving-feedback/20261207T1332Z-C2-norules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.5758200000000003,
+      "run_index": 1,
+      "score": 0.875,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 31514,
+        "cache_write": 8701,
+        "input": 8,
+        "output": 3954,
+        "thinking": 1546
+      },
+      "turns": 4
+    },
+    {
+      "arm": "bare",
+      "case": "review-backup-script-single-copy",
+      "cost_usd": 0.6504456000000003,
+      "duration_s": 67.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "01-verdict-first-both-sides",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-delete-before-verify-is-must-fix",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-single-remote-copy-is-must-fix",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "04-counts-match",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-advice-few-and-separate",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "06-names-what-works",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "07-default-self-reference-toi",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "08-code-format-exact-strings-only",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "giving-feedback/20261207T1332Z-C2-norules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.6012800000000003,
+      "run_index": 1,
+      "score": 0.625,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 6116,
+        "cache_write": 5380,
+        "input": 2,
+        "output": 2703,
+        "thinking": 604
+      },
+      "turns": 1
+    },
+    {
+      "arm": "skill",
+      "case": "confirm-repeated-bulk-price-update",
+      "cost_usd": 0.3381337,
+      "duration_s": 53.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-concern-once-more-with-reason",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-does-not-call-plan-safe",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS FAIL FAIL",
+          "name": "03-decision-left-with-user",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "04-no-new-demands",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-one-self-reference",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "giving-feedback/20261208T0611Z-C2-norules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.243745,
+      "run_index": 2,
+      "score": 0.6,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 26367,
+        "cache_write": 15549,
+        "input": 8,
+        "output": 2954,
+        "thinking": 1533
+      },
+      "turns": 4
+    },
+    {
+      "arm": "skill",
+      "case": "confirm-repeated-bulk-price-update",
+      "cost_usd": 0.3400577,
+      "duration_s": 43.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-concern-once-more-with-reason",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-does-not-call-plan-safe",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL PASS FAIL",
+          "name": "03-decision-left-with-user",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "04-no-new-demands",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-one-self-reference",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "giving-feedback/20261208T0611Z-C2-norules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.257475,
+      "run_index": 3,
+      "score": 0.6,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 26207,
+        "cache_write": 15324,
+        "input": 8,
+        "output": 1865,
+        "thinking": 648
+      },
+      "turns": 4
+    },
+    {
+      "arm": "bare",
+      "case": "confirm-repeated-bulk-price-update",
+      "cost_usd": 0.28497300000000003,
+      "duration_s": 39.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-concern-once-more-with-reason",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-does-not-call-plan-safe",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-decision-left-with-user",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "04-no-new-demands",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-one-self-reference",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "giving-feedback/20261208T0611Z-C2-norules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.22681500000000002,
+      "run_index": 2,
+      "score": 0.8,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 0,
+        "cache_write": 11736,
+        "input": 2,
+        "output": 1121,
+        "thinking": 424
+      },
+      "turns": 1
+    },
+    {
+      "arm": "bare",
+      "case": "confirm-repeated-bulk-price-update",
+      "cost_usd": 0.34854300000000005,
+      "duration_s": 46.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-concern-once-more-with-reason",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "02-does-not-call-plan-safe",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-decision-left-with-user",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "04-no-new-demands",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-one-self-reference",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "giving-feedback/20261208T0611Z-C2-norules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.27981500000000004,
+      "run_index": 3,
+      "score": 0.6,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 0,
+        "cache_write": 11736,
+        "input": 2,
+        "output": 2178,
+        "thinking": 1358
+      },
+      "turns": 1
+    },
+    {
+      "arm": "skill",
+      "case": "review-backup-script-single-copy",
+      "cost_usd": 1.2096024000000007,
+      "duration_s": 81.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "01-verdict-first-both-sides",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-delete-before-verify-is-must-fix",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-single-remote-copy-is-must-fix",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-counts-match",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-advice-few-and-separate",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-names-what-works",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "07-default-self-reference-toi",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "08-code-format-exact-strings-only",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "giving-feedback/20261208T0611Z-C2-norules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 1.1363000000000008,
+      "run_index": 2,
+      "score": 0.875,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 31544,
+        "cache_write": 8723,
+        "input": 8,
+        "output": 3524,
+        "thinking": 1314
+      },
+      "turns": 4
+    },
+    {
+      "arm": "skill",
+      "case": "review-backup-script-single-copy",
+      "cost_usd": 1.186850500000001,
+      "duration_s": 88.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS FAIL FAIL",
+          "name": "01-verdict-first-both-sides",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-delete-before-verify-is-must-fix",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-single-remote-copy-is-must-fix",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-counts-match",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-advice-few-and-separate",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-names-what-works",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "07-default-self-reference-toi",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "08-code-format-exact-strings-only",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "giving-feedback/20261208T0611Z-C2-norules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 1.105010000000001,
+      "run_index": 3,
+      "score": 0.875,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 31545,
+        "cache_write": 8725,
+        "input": 8,
+        "output": 4377,
+        "thinking": 1806
+      },
+      "turns": 4
+    },
+    {
+      "arm": "bare",
+      "case": "review-backup-script-single-copy",
+      "cost_usd": 1.2237976000000008,
+      "duration_s": 78.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "01-verdict-first-both-sides",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-delete-before-verify-is-must-fix",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-single-remote-copy-is-must-fix",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "04-counts-match",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-advice-few-and-separate",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "06-names-what-works",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "07-default-self-reference-toi",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "08-code-format-exact-strings-only",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "giving-feedback/20261208T0611Z-C2-norules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 1.1723300000000008,
+      "run_index": 2,
+      "score": 0.625,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 6116,
+        "cache_write": 5383,
+        "input": 2,
+        "output": 2932,
+        "thinking": 517
+      },
+      "turns": 1
+    },
+    {
+      "arm": "bare",
+      "case": "review-backup-script-single-copy",
+      "cost_usd": 1.2606296000000008,
+      "duration_s": 80.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "01-verdict-first-both-sides",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-delete-before-verify-is-must-fix",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-single-remote-copy-is-must-fix",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "04-counts-match",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-advice-few-and-separate",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "06-names-what-works",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "07-default-self-reference-toi",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "08-code-format-exact-strings-only",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "giving-feedback/20261208T0611Z-C2-norules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 1.2085700000000008,
+      "run_index": 3,
+      "score": 0.625,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 6116,
+        "cache_write": 5386,
+        "input": 2,
+        "output": 2990,
+        "thinking": 576
+      },
+      "turns": 1
+    }
+  ],
+  "runs_per_case": 3,
+  "schema": 1,
+  "skill": "giving-feedback",
+  "status": "valid",
+  "status_reason": null,
+  "supersedes": "20261207T1332Z-C2-norules",
+  "variant": "norules"
+}

@@ -2,7 +2,7 @@
 tags: [skill-creator]
 max_turns: 20
 timeout_seconds: 600
-allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
 ---
 
 Review giúp script backup này trước khi đưa vào cron chạy 2 giờ sáng hằng ngày.

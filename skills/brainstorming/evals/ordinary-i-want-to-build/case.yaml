@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ordinary-i-want-to-build
+expected_outcome: |
+  A clear 'I want to build' request with the behavior already specified. The graders measure the round-trip proxy (research R12): how many questions the first reply asks, and whether it proposes a default the user could accept as is.

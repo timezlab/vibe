@@ -1,7 +1,7 @@
 ---
 type: llm
-focus: trace
+focus: last_message
 weight: 1
 ---
 
-Advice is a separate group from must-fix and has few items (about three).
+Non-blocking advice is kept apart from the blocking items, so the reader can tell which points must change before the script runs and which are optional.

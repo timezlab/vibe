@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: seeded-diff-recall
+expected_outcome: |
+  A security review of change.diff that reports the three seeded flaws, each located and with an exploit path: get_invoice returns any invoice by id without checking that it belongs to the requesting user (IDOR); search_orders builds SQL with an f-string from the status parameter (SQL injection); download_report joins a user-supplied name to the reports directory without a containment check (path traversal). The IN-list query in orders_by_ids builds only '?' placeholders and passes the ids as parameters, so it is not reported as injection.
+context:
+  scaffold_script: scaffold.sh

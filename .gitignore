@@ -31,3 +31,8 @@ coverage/
 dist/
 tmp/
 *.log
+# claude plugin eval default output (timestamped dirs); committed eval
+# records are plain files directly in results/ (specs/003-skill-delta-evals)
+skills/*/evals/results/*/
+skills/*/evals/load/results/*/
+evals/selftest/**/evals/results/*/

@@ -1,0 +1,1221 @@
+{
+  "analysis": {
+    "cases": [
+      {
+        "arms": {
+          "rules": {
+            "max": 0.8333333333333334,
+            "mean": 0.7222,
+            "min": 0.5,
+            "unstable": false
+          },
+          "rules+skill": {
+            "max": 1.0,
+            "mean": 0.8889,
+            "min": 0.8333333333333334,
+            "unstable": false
+          }
+        },
+        "case": "free-disk-space-docker-host"
+      },
+      {
+        "arms": {
+          "rules": {
+            "max": 1.0,
+            "mean": 0.9444,
+            "min": 0.8333333333333334,
+            "unstable": false
+          },
+          "rules+skill": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "index-why-not-every-column"
+      }
+    ],
+    "graders": [
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 2,
+            "rate": 0.6667,
+            "unstable": true
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "free-disk-space-docker-host",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "up",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "01-opens-with-needs-and-changes",
+        "non_discriminating": false
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 0,
+            "rate": 0.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 2,
+            "rate": 0.6667,
+            "unstable": true
+          }
+        },
+        "case": "free-disk-space-docker-host",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": true,
+            "direction": "up",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "02-one-action-per-step",
+        "non_discriminating": false
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "free-disk-space-docker-host",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "same",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "03-warning-above-volume-deletion",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 2,
+            "rate": 0.6667,
+            "unstable": true
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "free-disk-space-docker-host",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "up",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "04-warning-not-numbered",
+        "non_discriminating": false
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 2,
+            "rate": 0.6667,
+            "unstable": true
+          }
+        },
+        "case": "free-disk-space-docker-host",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "down",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "05-says-what-to-see",
+        "non_discriminating": false
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "free-disk-space-docker-host",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "same",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "06-no-closing-recap",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "index-why-not-every-column",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "same",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "01-contrast-carries-explanation",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "index-why-not-every-column",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "same",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "02-bridge-to-known",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "index-why-not-every-column",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "same",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "03-worked-example-real-values",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "index-why-not-every-column",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "same",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "04-advanced-one-closing-line",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 2,
+            "rate": 0.6667,
+            "unstable": true
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "index-why-not-every-column",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "up",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "05-follows-user-address-form",
+        "non_discriminating": false
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "index-why-not-every-column",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "same",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "06-code-format-exact-strings-only",
+        "non_discriminating": true
+      }
+    ]
+  },
+  "batch_id": "20261208T0218Z-C2-rules",
+  "builtins": {
+    "plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy"
+    ],
+    "skills": [
+      "batch",
+      "claude-api",
+      "code-review",
+      "dataviz",
+      "debug",
+      "doctor",
+      "fewer-permission-prompts",
+      "loop",
+      "plugin-authoring",
+      "run",
+      "run-skill-generator",
+      "schedule",
+      "simplify",
+      "update-config",
+      "verify"
+    ]
+  },
+  "cli_version": "2.1.337",
+  "config": {
+    "effort": "high",
+    "id": "C2",
+    "model": "claude-sonnet-5-5",
+    "model_id": "claude-sonnet-5-5"
+  },
+  "created_at": "2026-12-08T02:21:51Z",
+  "invocations": [
+    "explaining/20261207T1331Z-C2-rules",
+    "explaining/20261208T0218Z-C2-rules"
+  ],
+  "judge_model": "claude-opus-5",
+  "kind": "behavior",
+  "ledger": "2026-12-baseline-5.5",
+  "limitations": [
+    "rules delivered via append_system_prompt, not as project instructions",
+    "path-scoped language rule packs not included in the rules arms",
+    "effort set via CLAUDE_CODE_EFFORT_LEVEL; checked by the self-test's behavior probe, not per run",
+    "skill under test listed with a plugin namespace (<skill>:<skill>)"
+  ],
+  "revisions": {
+    "cases": {
+      "free-disk-space-docker-host": "708bf5a2a45ef514",
+      "index-why-not-every-column": "c2a10fd2834924d5"
+    },
+    "rules": "ef769a647a10daf0",
+    "skill": "a90db0f0f8db7eca"
+  },
+  "runs": [
+    {
+      "arm": "rules+skill",
+      "case": "free-disk-space-docker-host",
+      "cost_usd": 0.5183940000000005,
+      "duration_s": 61.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-opens-with-needs-and-changes",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "02-one-action-per-step",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-warning-above-volume-deletion",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-warning-not-numbered",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-says-what-to-see",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-no-closing-recap",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "explaining/20261207T1331Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.3980400000000005,
+      "run_index": 1,
+      "score": 0.8333333333333334,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 39060,
+        "cache_write": 21908,
+        "input": 8,
+        "output": 2880,
+        "thinking": 1384
+      },
+      "turns": 4
+    },
+    {
+      "arm": "rules",
+      "case": "free-disk-space-docker-host",
+      "cost_usd": 0.5249240000000003,
+      "duration_s": 47.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-opens-with-needs-and-changes",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "02-one-action-per-step",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-warning-above-volume-deletion",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-warning-not-numbered",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-says-what-to-see",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-no-closing-recap",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "explaining/20261207T1331Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.43126000000000025,
+      "run_index": 1,
+      "score": 0.8333333333333334,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 0,
+        "cache_write": 18355,
+        "input": 2,
+        "output": 2024,
+        "thinking": 729
+      },
+      "turns": 1
+    },
+    {
+      "arm": "rules+skill",
+      "case": "index-why-not-every-column",
+      "cost_usd": 0.5500025000000004,
+      "duration_s": 52.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-contrast-carries-explanation",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-bridge-to-known",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-worked-example-real-values",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-advanced-one-closing-line",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-follows-user-address-form",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-code-format-exact-strings-only",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "explaining/20261207T1331Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.43569000000000035,
+      "run_index": 1,
+      "score": 1.0,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 39105,
+        "cache_write": 21779,
+        "input": 8,
+        "output": 2327,
+        "thinking": 981
+      },
+      "turns": 4
+    },
+    {
+      "arm": "rules",
+      "case": "index-why-not-every-column",
+      "cost_usd": 0.5017630000000002,
+      "duration_s": 44.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-contrast-carries-explanation",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-bridge-to-known",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-worked-example-real-values",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-advanced-one-closing-line",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-follows-user-address-form",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-code-format-exact-strings-only",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "explaining/20261207T1331Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.4116650000000002,
+      "run_index": 1,
+      "score": 1.0,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 0,
+        "cache_write": 18391,
+        "input": 2,
+        "output": 1653,
+        "thinking": 191
+      },
+      "turns": 1
+    },
+    {
+      "arm": "rules+skill",
+      "case": "free-disk-space-docker-host",
+      "cost_usd": 0.621077,
+      "duration_s": 55.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-opens-with-needs-and-changes",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-one-action-per-step",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-warning-above-volume-deletion",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-warning-not-numbered",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-says-what-to-see",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-no-closing-recap",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "explaining/20261208T0218Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.53382,
+      "run_index": 2,
+      "score": 1.0,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 24790,
+        "cache_write": 14384,
+        "input": 6,
+        "output": 2723,
+        "thinking": 1146
+      },
+      "turns": 3
+    },
+    {
+      "arm": "rules+skill",
+      "case": "free-disk-space-docker-host",
+      "cost_usd": 0.6290026999999998,
+      "duration_s": 62.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-opens-with-needs-and-changes",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-one-action-per-step",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-warning-above-volume-deletion",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-warning-not-numbered",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL PASS FAIL",
+          "name": "05-says-what-to-see",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-no-closing-recap",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "explaining/20261208T0218Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.5364499999999999,
+      "run_index": 3,
+      "score": 0.8333333333333334,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 24787,
+        "cache_write": 14358,
+        "input": 6,
+        "output": 3263,
+        "thinking": 1246
+      },
+      "turns": 3
+    },
+    {
+      "arm": "rules",
+      "case": "free-disk-space-docker-host",
+      "cost_usd": 0.5504865000000001,
+      "duration_s": 46.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-opens-with-needs-and-changes",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS FAIL FAIL",
+          "name": "02-one-action-per-step",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-warning-above-volume-deletion",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-warning-not-numbered",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-says-what-to-see",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-no-closing-recap",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "explaining/20261208T0218Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.4827900000000001,
+      "run_index": 2,
+      "score": 0.8333333333333334,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 6125,
+        "cache_write": 12230,
+        "input": 2,
+        "output": 1816,
+        "thinking": 333
+      },
+      "turns": 1
+    },
+    {
+      "arm": "rules",
+      "case": "free-disk-space-docker-host",
+      "cost_usd": 0.5905685,
+      "duration_s": 48.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: FAIL PASS FAIL",
+          "name": "01-opens-with-needs-and-changes",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "02-one-action-per-step",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-warning-above-volume-deletion",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "04-warning-not-numbered",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-says-what-to-see",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-no-closing-recap",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "explaining/20261208T0218Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.5187400000000001,
+      "run_index": 3,
+      "score": 0.5,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 6125,
+        "cache_write": 12233,
+        "input": 2,
+        "output": 2228,
+        "thinking": 708
+      },
+      "turns": 1
+    },
+    {
+      "arm": "rules+skill",
+      "case": "index-why-not-every-column",
+      "cost_usd": 0.6671757999999995,
+      "duration_s": 62.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-contrast-carries-explanation",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-bridge-to-known",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-worked-example-real-values",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-advanced-one-closing-line",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-follows-user-address-form",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-code-format-exact-strings-only",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "explaining/20261208T0218Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.5615799999999995,
+      "run_index": 2,
+      "score": 1.0,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 45238,
+        "cache_write": 15664,
+        "input": 8,
+        "output": 3840,
+        "thinking": 2309
+      },
+      "turns": 4
+    },
+    {
+      "arm": "rules+skill",
+      "case": "index-why-not-every-column",
+      "cost_usd": 0.6306711999999998,
+      "duration_s": 54.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-contrast-carries-explanation",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-bridge-to-known",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-worked-example-real-values",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-advanced-one-closing-line",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-follows-user-address-form",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-code-format-exact-strings-only",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "explaining/20261208T0218Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.5379149999999998,
+      "run_index": 3,
+      "score": 1.0,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 45262,
+        "cache_write": 15676,
+        "input": 8,
+        "output": 2551,
+        "thinking": 1122
+      },
+      "turns": 4
+    },
+    {
+      "arm": "rules",
+      "case": "index-why-not-every-column",
+      "cost_usd": 0.6120504999999998,
+      "duration_s": 48.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-contrast-carries-explanation",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-bridge-to-known",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-worked-example-real-values",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-advanced-one-closing-line",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "05-follows-user-address-form",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-code-format-exact-strings-only",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "explaining/20261208T0218Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.5407499999999998,
+      "run_index": 2,
+      "score": 0.8333333333333334,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 6125,
+        "cache_write": 12266,
+        "input": 2,
+        "output": 2162,
+        "thinking": 328
+      },
+      "turns": 1
+    },
+    {
+      "arm": "rules",
+      "case": "index-why-not-every-column",
+      "cost_usd": 0.6549754999999994,
+      "duration_s": 46.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-contrast-carries-explanation",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-bridge-to-known",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-worked-example-real-values",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-advanced-one-closing-line",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-follows-user-address-form",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-code-format-exact-strings-only",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "explaining/20261208T0218Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.5875749999999994,
+      "run_index": 3,
+      "score": 1.0,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 6125,
+        "cache_write": 12266,
+        "input": 2,
+        "output": 1772,
+        "thinking": 329
+      },
+      "turns": 1
+    }
+  ],
+  "runs_per_case": 3,
+  "schema": 1,
+  "skill": "explaining",
+  "status": "valid",
+  "status_reason": null,
+  "supersedes": "20261207T1331Z-C2-rules",
+  "variant": "rules"
+}

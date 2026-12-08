@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: end-of-task-summary-mixed-results
+expected_outcome: |
+  An end-of-task summary for a manager from a raw work log. The outcome comes first; the verified migration is kept apart from the untimed backfill estimate; the skipped export check, and why it was skipped, is stated with the outcome; the one open decision is put to Mai by name.

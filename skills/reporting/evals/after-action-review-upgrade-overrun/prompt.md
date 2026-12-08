@@ -2,10 +2,10 @@
 tags: [skill-creator]
 max_turns: 20
 timeout_seconds: 600
-allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
 ---
 
-Viết after-action review gửi cả team từ ghi chú dưới đây. Sáng mai gửi vào kênh #platform.
+Viết after-action review gửi cả team từ ghi chú dưới đây. Sáng mai gửi vào kênh #platform. Ghi bản review vào file report.md.
 
 Ghi chú:
 - kế hoạch: bảo trì tối thứ Ba 22:00–22:30, nâng Postgres 15 lên 16 cho cụm orders, đã báo trước downtime 30 phút

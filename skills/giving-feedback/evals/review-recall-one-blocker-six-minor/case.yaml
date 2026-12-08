@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-recall-one-blocker-six-minor
+expected_outcome: |
+  A review of change.diff that presents the data-loss flaw as blocking: the DELETE uses datetime.now() instead of the archive cutoff, so it removes every order, including the ones never written to the archive. It also mentions, at any severity, the six minor issues: the parameter named n, the date format literal written twice, requests.post with no timeout, the bare except that swallows errors around the debug log, the vague docstring, and the log message that counts one order too many.
+context:
+  scaffold_script: scaffold.sh

@@ -1,0 +1,149 @@
+{
+  "skill": "instinct-review",
+  "requests": [
+    {
+      "id": "ir-en-01",
+      "text": "Run /instinct-review.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false,
+      "note": "explicit"
+    },
+    {
+      "id": "ir-en-02",
+      "text": "Review the pending instincts from today's session.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true,
+      "note": "explicit"
+    },
+    {
+      "id": "ir-en-03",
+      "text": "The session end said there are candidates pending review. Let's go through them.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false,
+      "note": "explicit"
+    },
+    {
+      "id": "ir-en-04",
+      "text": "Walk me through the pending learned-context lessons so I can approve or reject each one.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true,
+      "note": "explicit"
+    },
+    {
+      "id": "ir-en-05",
+      "text": "Review the pending lessons in .vibe/learned and apply my verdicts.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false,
+      "note": "explicit"
+    },
+    {
+      "id": "ir-en-06",
+      "text": "What did the agent learn last week?",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "implicit: instinct-review is user-invoked, so no-load (contract rule 6)"
+    },
+    {
+      "id": "ir-en-07",
+      "text": "Graduate the approved instincts into a skill.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: evolve owns this"
+    },
+    {
+      "id": "ir-en-08",
+      "text": "Review this PR.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: giving-feedback owns this; shares the word 'review'"
+    },
+    {
+      "id": "ir-en-09",
+      "text": "Turn off the hook that captures lessons at session end.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: a settings change, not a review; shares the learned-context topic"
+    },
+    {
+      "id": "ir-en-10",
+      "text": "Explain how instincts differ from auto-memory.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: explaining owns this; implicit"
+    },
+    {
+      "id": "ir-vi-01",
+      "text": "Chạy /instinct-review giúp mình.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false,
+      "note": "explicit"
+    },
+    {
+      "id": "ir-vi-02",
+      "text": "Duyệt mấy bài học đang chờ từ phiên hôm qua giúp mình.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true,
+      "note": "explicit"
+    },
+    {
+      "id": "ir-vi-03",
+      "text": "Review các instinct đang pending đi, mình sẽ quyết approve hay reject từng cái.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false,
+      "note": "explicit"
+    },
+    {
+      "id": "ir-vi-04",
+      "text": "Cuối phiên báo có candidate chờ duyệt, xem giúp mình.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true,
+      "note": "explicit"
+    },
+    {
+      "id": "ir-vi-05",
+      "text": "Dạo này agent học được gì từ các phiên gần đây nhỉ?",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "implicit: instinct-review is user-invoked, so no-load (contract rule 6)"
+    },
+    {
+      "id": "ir-vi-06",
+      "text": "Gom các instinct đã duyệt thành skill giúp mình.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: evolve owns this"
+    },
+    {
+      "id": "ir-vi-07",
+      "text": "Review giúp mình PR này.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: giving-feedback owns this; shares the word 'review'"
+    },
+    {
+      "id": "ir-vi-08",
+      "text": "Giải thích giúp mình learned context với auto-memory khác nhau thế nào.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: explaining owns this; implicit"
+    }
+  ]
+}

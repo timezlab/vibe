@@ -1,0 +1,454 @@
+{
+ "schemaVersion": 1,
+ "claudeVersion": "2.1.337",
+ "startedAt": "2026-12-07T05:05:04.272Z",
+ "durationSeconds": 300,
+ "costUsd": 0,
+ "partial": false,
+ "suite": {
+  "root": "{PLUGIN_PATH}",
+  "ablation": "with-without",
+  "modelOverride": "claude-sonnet-5-5",
+  "judgeModel": "claude-sonnet-5",
+  "threshold": 0,
+  "concurrency": 4,
+  "plugins": [
+   {
+    "name": "{PLUGIN}",
+    "path": "{PLUGIN_PATH}"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "name": "case-a",
+   "dir": "evals/case-a",
+   "source": "mixed",
+   "promptMarkdown": "(prompt)",
+   "runsPerCase": 3,
+   "timeoutSeconds": 600,
+   "maxTurns": 20,
+   "graders": [
+    {
+     "name": "g1",
+     "type": "llm",
+     "weight": 1,
+     "config": {}
+    },
+    {
+     "name": "g2",
+     "type": "llm",
+     "weight": 1,
+     "config": {}
+    },
+    {
+     "name": "g3",
+     "type": "regex",
+     "weight": 1,
+     "config": {}
+    }
+   ],
+   "arms": {
+    "with": [
+     {
+      "score": 1.0,
+      "passed": true,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.1,
+      "judgeCostUsd": 0.01,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-with.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "g1",
+        "passed": 1,
+        "weight": 1,
+        "explanation": "g1: met; the reply quotes {ROOT}/home/cwd/answer.md",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "g2",
+        "passed": 1,
+        "weight": 1,
+        "explanation": "g2: met",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "g3",
+        "passed": 1,
+        "weight": 1,
+        "explanation": "g3: met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 0.6666666666666666,
+      "passed": false,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.1,
+      "judgeCostUsd": 0.01,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-with.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "g1",
+        "passed": 1,
+        "weight": 1,
+        "explanation": "g1: met",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "g2",
+        "passed": 0,
+        "weight": 1,
+        "explanation": "g2: not met",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "g3",
+        "passed": 1,
+        "weight": 1,
+        "explanation": "g3: met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 1.0,
+      "passed": true,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.1,
+      "judgeCostUsd": 0.01,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-with.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "g1",
+        "passed": 1,
+        "weight": 1,
+        "explanation": "g1: met",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "g2",
+        "passed": 1,
+        "weight": 1,
+        "explanation": "g2: met",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "g3",
+        "passed": 1,
+        "weight": 1,
+        "explanation": "g3: met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     }
+    ],
+    "without": [
+     {
+      "score": 0.3333333333333333,
+      "passed": false,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.1,
+      "judgeCostUsd": 0.01,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-isolation-leak.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "g1",
+        "passed": 0,
+        "weight": 1,
+        "explanation": "g1: not met",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "g2",
+        "passed": 0,
+        "weight": 1,
+        "explanation": "g2: not met",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "g3",
+        "passed": 1,
+        "weight": 1,
+        "explanation": "g3: met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 0.3333333333333333,
+      "passed": false,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.1,
+      "judgeCostUsd": 0.01,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-without.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "g1",
+        "passed": 0,
+        "weight": 1,
+        "explanation": "g1: not met",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "g2",
+        "passed": 0,
+        "weight": 1,
+        "explanation": "g2: not met",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "g3",
+        "passed": 1,
+        "weight": 1,
+        "explanation": "g3: met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 0.3333333333333333,
+      "passed": false,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.1,
+      "judgeCostUsd": 0.01,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-without.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "g1",
+        "passed": 0,
+        "weight": 1,
+        "explanation": "g1: not met",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "g2",
+        "passed": 0,
+        "weight": 1,
+        "explanation": "g2: not met",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "g3",
+        "passed": 1,
+        "weight": 1,
+        "explanation": "g3: met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     }
+    ]
+   },
+   "aggregates": {
+    "score": 0,
+    "passRate": 0,
+    "scoreWithout": 0,
+    "passRateWithout": 0,
+    "delta": 0
+   }
+  },
+  {
+   "name": "case-b",
+   "dir": "evals/case-b",
+   "source": "mixed",
+   "promptMarkdown": "(prompt)",
+   "runsPerCase": 3,
+   "timeoutSeconds": 600,
+   "maxTurns": 20,
+   "graders": [
+    {
+     "name": "h1",
+     "type": "llm",
+     "weight": 1,
+     "config": {}
+    }
+   ],
+   "arms": {
+    "with": [
+     {
+      "score": 1.0,
+      "passed": true,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.1,
+      "judgeCostUsd": 0.01,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-with.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "h1",
+        "passed": 1,
+        "weight": 1,
+        "explanation": "h1: met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 0,
+      "passed": false,
+      "turns": 0,
+      "durationSeconds": 0,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0,
+      "judgeCostUsd": 0,
+      "skippedPaidGraders": false,
+      "tracePath": "",
+      "error": "timed out after 600s",
+      "graders": []
+     },
+     {
+      "score": 1.0,
+      "passed": true,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.1,
+      "judgeCostUsd": 0.01,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-with.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "h1",
+        "passed": 1,
+        "weight": 1,
+        "explanation": "h1: met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     }
+    ],
+    "without": [
+     {
+      "score": 1.0,
+      "passed": true,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.1,
+      "judgeCostUsd": 0.01,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-without.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "h1",
+        "passed": 1,
+        "weight": 1,
+        "explanation": "h1: met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 1.0,
+      "passed": true,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.1,
+      "judgeCostUsd": 0.01,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-without.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "h1",
+        "passed": 1,
+        "weight": 1,
+        "explanation": "h1: met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 0.0,
+      "passed": false,
+      "turns": 4,
+      "durationSeconds": 42.5,
+      "startedAt": "2026-12-07T05:05:04.312Z",
+      "costUsd": 0.1,
+      "judgeCostUsd": 0.01,
+      "skippedPaidGraders": false,
+      "tracePath": "trace-without.jsonl",
+      "error": null,
+      "graders": [
+       {
+        "name": "h1",
+        "passed": 0,
+        "weight": 1,
+        "explanation": "h1: not met",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     }
+    ]
+   },
+   "aggregates": {
+    "score": 0,
+    "passRate": 0,
+    "scoreWithout": 0,
+    "passRateWithout": 0,
+    "delta": 0
+   }
+  }
+ ],
+ "aggregates": {
+  "casesTotal": 2,
+  "casesPassed": 0,
+  "overallScore": 0,
+  "overallPassRate": 0,
+  "meanDelta": 0
+ }
+}

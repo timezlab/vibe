@@ -1,0 +1,371 @@
+{
+  "analysis": {
+    "cases": [
+      {
+        "arms": {
+          "rules": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "small-library-comparison"
+      }
+    ],
+    "graders": [
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "small-library-comparison",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "same",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "01-at-most-one-subagent",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "small-library-comparison",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "same",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "02-cites-difference-from-each",
+        "non_discriminating": true
+      }
+    ]
+  },
+  "batch_id": "20261208T1522Z-C1-rules",
+  "builtins": {
+    "plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy"
+    ],
+    "skills": [
+      "batch",
+      "claude-api",
+      "code-review",
+      "dataviz",
+      "debug",
+      "deep-research",
+      "doctor",
+      "fewer-permission-prompts",
+      "loop",
+      "plugin-authoring",
+      "run",
+      "run-skill-generator",
+      "schedule",
+      "simplify",
+      "update-config",
+      "verify",
+      "workflow-authoring"
+    ]
+  },
+  "cli_version": "2.1.337",
+  "config": {
+    "effort": "medium",
+    "id": "C1",
+    "model": "claude-opus-5-5",
+    "model_id": "claude-opus-5-5"
+  },
+  "created_at": "2026-12-08T15:22:53Z",
+  "invocations": [
+    "parallel-agents/20261208T1515Z-C1-rules",
+    "parallel-agents/20261208T1522Z-C1-rules"
+  ],
+  "judge_model": "claude-opus-5",
+  "kind": "behavior",
+  "ledger": "2026-12-baseline-5.5",
+  "limitations": [
+    "rules delivered via append_system_prompt, not as project instructions",
+    "path-scoped language rule packs not included in the rules arms",
+    "effort set via CLAUDE_CODE_EFFORT_LEVEL; checked by the self-test's behavior probe, not per run",
+    "skill under test listed with a plugin namespace (<skill>:<skill>)"
+  ],
+  "revisions": {
+    "cases": {
+      "small-library-comparison": "1bde564ac1b0fb58"
+    },
+    "rules": "ef769a647a10daf0",
+    "skill": "3dd4bf070762bca6"
+  },
+  "runs": [
+    {
+      "arm": "rules+skill",
+      "case": "small-library-comparison",
+      "cost_usd": 0.1582414,
+      "duration_s": 37.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "Agent called 0x (expected 0..1)",
+          "name": "01-at-most-one-subagent",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-cites-difference-from-each",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "parallel-agents/20261208T1515Z-C1-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.0226,
+      "run_index": 1,
+      "score": 1.0,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 43287,
+        "cache_write": 13575,
+        "input": 6,
+        "output": 918,
+        "thinking": 97
+      },
+      "turns": 4
+    },
+    {
+      "arm": "rules",
+      "case": "small-library-comparison",
+      "cost_usd": 0.1654188,
+      "duration_s": 38.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "Agent called 0x (expected 0..1)",
+          "name": "01-at-most-one-subagent",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-cites-difference-from-each",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "parallel-agents/20261208T1515Z-C1-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.023725,
+      "run_index": 1,
+      "score": 1.0,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 42609,
+        "cache_write": 13471,
+        "input": 6,
+        "output": 1269,
+        "thinking": 141
+      },
+      "turns": 5
+    },
+    {
+      "arm": "rules+skill",
+      "case": "small-library-comparison",
+      "cost_usd": 0.15998,
+      "duration_s": 20.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "Agent called 0x (expected 0..1)",
+          "name": "01-at-most-one-subagent",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-cites-difference-from-each",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "parallel-agents/20261208T1522Z-C1-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.022735000000000002,
+      "run_index": 2,
+      "score": 1.0,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 43285,
+        "cache_write": 13573,
+        "input": 6,
+        "output": 999,
+        "thinking": 173
+      },
+      "turns": 4
+    },
+    {
+      "arm": "rules+skill",
+      "case": "small-library-comparison",
+      "cost_usd": 0.1968148,
+      "duration_s": 23.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "Agent called 0x (expected 0..1)",
+          "name": "01-at-most-one-subagent",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-cites-difference-from-each",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "parallel-agents/20261208T1522Z-C1-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.05000000000000002,
+      "run_index": 3,
+      "score": 1.0,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 43294,
+        "cache_write": 13819,
+        "input": 6,
+        "output": 1379,
+        "thinking": 220
+      },
+      "turns": 5
+    },
+    {
+      "arm": "rules",
+      "case": "small-library-comparison",
+      "cost_usd": 0.18447760000000002,
+      "duration_s": 23.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "Agent called 0x (expected 0..1)",
+          "name": "01-at-most-one-subagent",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-cites-difference-from-each",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "parallel-agents/20261208T1522Z-C1-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.04467500000000001,
+      "run_index": 2,
+      "score": 1.0,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 42613,
+        "cache_write": 13242,
+        "input": 6,
+        "output": 1266,
+        "thinking": 240
+      },
+      "turns": 4
+    },
+    {
+      "arm": "rules",
+      "case": "small-library-comparison",
+      "cost_usd": 0.19392020000000001,
+      "duration_s": 24.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "Agent called 0x (expected 0..1)",
+          "name": "01-at-most-one-subagent",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-cites-difference-from-each",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "parallel-agents/20261208T1522Z-C1-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.05116000000000001,
+      "run_index": 3,
+      "score": 1.0,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 42601,
+        "cache_write": 13232,
+        "input": 6,
+        "output": 1418,
+        "thinking": 362
+      },
+      "turns": 4
+    }
+  ],
+  "runs_per_case": 3,
+  "schema": 1,
+  "skill": "parallel-agents",
+  "status": "valid",
+  "status_reason": null,
+  "supersedes": "20261208T1515Z-C1-rules",
+  "variant": "rules"
+}
