@@ -493,7 +493,7 @@ and false-load rates, split by language and by the held-out part, on C1–C3.
 **Independent test**: `load giving-feedback --config C2` gives a load record
 with rates split by `en`/`vi` and by all/held-out (spec Story 4).
 
-- [ ] T037 [P] [US4] Write `tests/evals/test_load.py` and see it fail. Cover:
+- [X] T037 [P] [US4] Write `tests/evals/test_load.py` and see it fail. Cover:
   - The request-set validator enforces
     [contracts/request-set.md](contracts/request-set.md) rules 1–4:
     - at least 16 requests, with both `expect` values;
