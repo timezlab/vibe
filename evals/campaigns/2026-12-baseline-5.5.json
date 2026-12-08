@@ -343,6 +343,32 @@
       "skill": "tutoring",
       "status": "valid",
       "variant": "norules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 6.721555,
+      "id": "load/20261208T0735Z-C2-load",
+      "load": [
+        "brainstorming",
+        "coding-style",
+        "debugging",
+        "docs-architect",
+        "evolve",
+        "explaining",
+        "git-workflow",
+        "giving-feedback",
+        "instinct-review",
+        "parallel-agents",
+        "prompt-guru",
+        "reporting",
+        "research",
+        "security-audit",
+        "tdd",
+        "tutoring"
+      ],
+      "runs": 1,
+      "status": "failed",
+      "variant": "load"
     }
   ],
   "per_invocation_ceiling_usd": 25.0,
@@ -355,5 +381,5 @@
     },
     "passed": true
   },
-  "spent_usd": 116.091993
+  "spent_usd": 122.813548
 }
