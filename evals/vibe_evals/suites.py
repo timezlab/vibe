@@ -468,6 +468,199 @@ def revisions(repo_root: Path, skill_dir: Path) -> RevisionInfo:
     )
 
 
+# --- load tests --------------------------------------------------------------
+#
+# A load test asks whether a skill's description makes the model invoke it
+# (research R7). Each skill's request set is the canonical source
+# (contracts/request-set.md); the runner cases built from it are temporary.
+
+LOAD_PLUGIN = "vibe"
+LOAD_MAX_TURNS = 3
+LOAD_ALLOWED_TOOLS = ("Read", "Glob", "Grep", "Skill")
+LOAD_LANGS = ("en", "vi")
+LOAD_EXPECTS = ("load", "no-load")
+MIN_LOAD_REQUESTS = 16
+HELD_OUT_SHARE = (0.35, 0.45)
+_REQUEST_ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+# Rule 4: a path with two or more segments from the author's machine, or a
+# home-relative path. URLs, fractions ("1/2") and a bare "/var" pass.
+_LOCAL_PATH = re.compile(r"(?<![\w.~/:-])/[\w.-]+/[\w.-]|~/|\$HOME\b|\b[A-Za-z]:\\")
+
+
+class RequestSetError(CaseError):
+    """A request set breaks contracts/request-set.md."""
+
+
+@dataclass(frozen=True)
+class LoadRequest:
+    id: str
+    text: str
+    lang: str  # en | vi
+    expect: str  # load | no-load
+    held_out: bool
+    note: str | None = None
+
+
+@dataclass(frozen=True)
+class RequestSet:
+    skill: str
+    requests: tuple[LoadRequest, ...]
+    revision: str  # hash of the file's bytes
+
+
+def request_set_path(skill_dir: Path) -> Path:
+    return skill_dir / "evals" / "load" / "requests.json"
+
+
+def load_skill_dirs(repo_root: Path) -> list[Path]:
+    """Every skill a real session lists, so every one the load plugin carries."""
+    return sorted(path for path in (repo_root / "skills").iterdir() if (path / "SKILL.md").is_file())
+
+
+def load_case_name(skill: str, request_id: str) -> str:
+    return f"{skill}--{request_id}"
+
+
+def validate_request_set(path: Path) -> RequestSet:
+    """Read a request set and check the contract's mechanical rules (1-4)."""
+    skill = path.parent.parent.parent.name
+    where = f"skills/{skill}/evals/load/requests.json"
+
+    def refuse(rule: str, problem: str) -> RequestSetError:
+        return RequestSetError(f"{where}: {rule}: {problem} (contracts/request-set.md)")
+
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise RequestSetError(f"{where} is not readable JSON: {error}") from error
+    if data.get("skill") != skill:
+        raise RequestSetError(f"{where}: `skill` is {data.get('skill')!r}; it must be the folder name {skill!r}")
+    requests = []
+    for number, raw in enumerate(data.get("requests") or [], start=1):
+        try:
+            request = LoadRequest(id=raw["id"], text=raw["text"], lang=raw["lang"], expect=raw["expect"],
+                                  held_out=raw["held_out"], note=raw.get("note"))
+        except (KeyError, TypeError) as error:
+            raise RequestSetError(f"{where}: request {number} has no {error}; each request needs id, "
+                                  "text, lang, expect and held_out") from error
+        if (not isinstance(request.id, str) or not _REQUEST_ID.match(request.id)
+                or not isinstance(request.text, str) or request.lang not in LOAD_LANGS
+                or request.expect not in LOAD_EXPECTS or not isinstance(request.held_out, bool)):
+            raise RequestSetError(f"{where}: request {number} ({raw.get('id')!r}) needs an id of lowercase "
+                                  "letters, digits and hyphens, a text, lang en|vi, expect load|no-load, "
+                                  "and held_out true|false")
+        requests.append(request)
+
+    count = len(requests)
+    if count < MIN_LOAD_REQUESTS:
+        raise refuse("rule 1", f"{count} requests; at least {MIN_LOAD_REQUESTS} are needed")
+    if {request.expect for request in requests} != set(LOAD_EXPECTS):
+        raise refuse("rule 1", "both expect values, load and no-load, must be present")
+    vi = sum(request.lang == "vi" for request in requests)
+    if vi * 3 < count:
+        raise refuse("rule 1", f"{vi} of {count} requests are vi; at least one third must be")
+    held = [request for request in requests if request.held_out]
+    low, high = HELD_OUT_SHARE
+    if not low <= len(held) / count <= high:
+        raise refuse("rule 2", f"{len(held)} of {count} requests are held out; keep it within 35-45%")
+    uncovered = ([lang for lang in LOAD_LANGS if lang not in {r.lang for r in held}]
+                 + [expect for expect in LOAD_EXPECTS if expect not in {r.expect for r in held}])
+    if uncovered:
+        raise refuse("rule 2", f"the held-out part has no {' or '.join(uncovered)} request; it must cover "
+                               "both languages and both expect values")
+    seen: set[str] = set()
+    for request in requests:
+        if request.id in seen:
+            raise refuse("rule 3", f"id {request.id!r} is used twice; ids are unique and never reused")
+        seen.add(request.id)
+    for request in requests:
+        found = _LOCAL_PATH.search(request.text)
+        if found:
+            raise refuse("rule 4", f"request {request.id} holds a local path ({found.group(0)!r}...); "
+                                   "cases run in a sandbox and the set is committed")
+    revision = hashlib.sha256(path.read_bytes()).hexdigest()[:HASH_LENGTH]
+    return RequestSet(skill=skill, requests=tuple(requests), revision=revision)
+
+
+@dataclass(frozen=True)
+class LoadRevisionInfo:
+    skills: str  # every listed skill, without its evals/
+    rules: str
+    request_sets: dict[str, str]
+    dirty_paths: tuple[str, ...]
+
+    @property
+    def dirty(self) -> bool:
+        return bool(self.dirty_paths)
+
+    def for_skill(self, skill: str) -> dict[str, str]:
+        return {"skills": self.skills, "rules": self.rules, "request_set": self.request_sets[skill]}
+
+
+def load_revisions(repo_root: Path, request_sets: dict[str, RequestSet]) -> LoadRevisionInfo:
+    """Hashes for what a load batch measures: all skills, the rules, each request set.
+
+    Uncommitted changes to any of them are reported in dirty_paths. Changes
+    to behavior cases are not: the load plugin copies no evals/.
+    """
+    infos = {skill_dir.name: revisions(repo_root, skill_dir) for skill_dir in load_skill_dirs(repo_root)}
+    combined = "\n".join(f"{name} {info.skill}" for name, info in sorted(infos.items()))
+    dirty = {path for info in infos.values() for path in info.dirty_paths if not _is_skill_evals(path)}
+    set_paths = [request_set_path(repo_root / "skills" / skill).relative_to(repo_root).as_posix()
+                 for skill in request_sets]
+    status = _git(repo_root, "status", "--porcelain=v1", "--untracked-files=all", "--", *set_paths)
+    dirty.update(line[3:] for line in status.splitlines() if line.strip())
+    return LoadRevisionInfo(
+        skills=hashlib.sha256(combined.encode()).hexdigest()[:HASH_LENGTH],
+        rules=next(iter(infos.values())).rules,
+        request_sets={skill: request_set.revision for skill, request_set in request_sets.items()},
+        dirty_paths=tuple(sorted(dirty)),
+    )
+
+
+def _is_skill_evals(path: str) -> bool:
+    parts = PurePosixPath(path).parts
+    return len(parts) > 2 and parts[0] == "skills" and parts[2] == "evals"
+
+
+def build_load_plugin(repo_root: Path, request_sets: list[RequestSet], dest_parent: Path, *,
+                      held_out_only: bool = False) -> Path:
+    """Write the temporary `vibe` plugin: every skill, plus one case per request (research R7)."""
+    plugin = dest_parent / LOAD_PLUGIN
+    (plugin / ".claude-plugin").mkdir(parents=True)
+    (plugin / ".claude-plugin" / "plugin.json").write_text(json.dumps({"name": LOAD_PLUGIN}) + "\n",
+                                                          encoding="utf-8")
+    for skill_dir in load_skill_dirs(repo_root):
+        def skip_evals(directory: str, names: list[str], top: Path = skill_dir) -> list[str]:
+            return ["evals"] if Path(directory) == top and "evals" in names else []
+        shutil.copytree(skill_dir, plugin / "skills" / skill_dir.name, ignore=skip_evals)
+
+    # JSON is valid YAML flow syntax; ASCII escapes keep it portable.
+    execution = "execution: " + json.dumps({"append_system_prompt": rules_text(repo_root)}, ensure_ascii=True)
+    tools = ", ".join(LOAD_ALLOWED_TOOLS)
+    for request_set in request_sets:
+        target = f"{LOAD_PLUGIN}:{request_set.skill}"
+        for request in request_set.requests:
+            if held_out_only and not request.held_out:
+                continue
+            name = load_case_name(request_set.skill, request.id)
+            case = plugin / "evals" / name
+            (case / "graders").mkdir(parents=True)
+            should = "invokes" if request.expect == "load" else "does not invoke"
+            (case / "case.yaml").write_text(
+                f'schema_version: "1.1"\nname: {name}\nexpected_outcome: The model {should} {target}.\n'
+                f"{execution}\n", encoding="utf-8")
+            (case / "prompt.md").write_text(
+                f"---\nmax_turns: {LOAD_MAX_TURNS}\nallowed_tools: [{tools}]\n---\n\n{request.text}\n",
+                encoding="utf-8")
+            # arm: both keeps a Skill grader scored under any ablation (research R7).
+            counts = "min: 1\n" if request.expect == "load" else "min: 0\nmax: 0\n"
+            (case / "graders" / f"loads-{request_set.skill}.md").write_text(
+                f'---\ntype: tool_used\ntool: Skill\ninput_match: "{target}"\narm: both\n{counts}---\n',
+                encoding="utf-8")
+    return plugin
+
+
 # --- calibration -------------------------------------------------------------
 #
 # A calibration suite checks that a case's graders judge substance (SC-009):

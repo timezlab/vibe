@@ -21,16 +21,20 @@ from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Iterable
 
 from vibe_evals import analysis, budget, records, runner, selftest, suites
 from vibe_evals.configs import (
-    CALIBRATION_CEILING_USD, CONFIGS, ECHO_CONFIG, JUDGE_MODEL, LIMITATIONS, MIN_BASELINE_RUNS,
+    CALIBRATION_CEILING_USD, CONFIGS, ECHO_CONFIG, JUDGE_MODEL, LIMITATIONS, LOAD_LIMITATIONS,
+    MIN_BASELINE_RUNS,
     SELFTEST_CEILING_USD,
     SELFTEST_RULES_CANARY, SELFTEST_SKILL_DIR, VARIANTS, ModelConfig,
 )
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_BEHAVIOR_JOBS = 4
+# A load run is three short turns, so it takes more concurrency (contracts/cli.md).
+DEFAULT_LOAD_JOBS = 8
 # Exit code when the runner reports runs that could not complete (contracts/cli.md).
 RUNS_FAILED_EXIT = 7
 # The order the self-test runs in: isolation on the echo model in both
@@ -41,7 +45,6 @@ SELFTEST_PLAN = (
     ("effort", "norules", CONFIGS["C2"], "none"),
     ("effort", "norules", CONFIGS["C3"], "none"),
 )
-NOT_YET = {"load": "T037-T045"}
 # Exit code when compare refuses two batches whose provenance differs (FR-011).
 COMPARE_MISMATCH_EXIT = 5
 
@@ -169,6 +172,14 @@ def _argv_for_display(plan: BatchPlan, ctx: Context) -> str:
     return effort + shlex.join(argv).replace("--max-cost-usd 0.00", "--max-cost-usd <ceiling>")
 
 
+def _save_aggregate(ctx: Context, invocation: str, aggregate: dict) -> None:
+    if ctx.save_aggregates is None:
+        return
+    ctx.save_aggregates.mkdir(parents=True, exist_ok=True)
+    kept = ctx.save_aggregates / f"{invocation.replace('/', '__')}.json"
+    kept.write_text(json.dumps(aggregate, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def _run_suite(ctx: Context, suite_dir: Path, *, variant: str, config: ModelConfig, runs: int,
                ceiling: float, invocation: str, cases, ablation: str,
                case_glob: str | None) -> runner.Parsed:
@@ -181,11 +192,7 @@ def _run_suite(ctx: Context, suite_dir: Path, *, variant: str, config: ModelConf
         if result.aggregate is None:
             raise CliError(f"the runner exited {result.exit_code} without results; see its "
                            "output above")
-        if ctx.save_aggregates is not None:
-            ctx.save_aggregates.mkdir(parents=True, exist_ok=True)
-            kept = ctx.save_aggregates / f"{invocation.replace('/', '__')}.json"
-            kept.write_text(json.dumps(result.aggregate, ensure_ascii=False, indent=1),
-                            encoding="utf-8")
+        _save_aggregate(ctx, invocation, result.aggregate)
         parsed = runner.parse(result.aggregate, variant, invocation=invocation,
                               expected_model=config.model, plugin_name=suite_dir.name)
     finally:
@@ -403,6 +410,313 @@ def cmd_run(ctx: Context, args: argparse.Namespace) -> int:
         _print_plans(ctx, plans, pilot=False)
         return 0
     return _execute_all(ctx, plans)
+
+
+# --- load --------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class LoadPlan:
+    config: ModelConfig
+    skills: tuple[str, ...]
+    request_sets: dict[str, suites.RequestSet]
+    revisions: suites.LoadRevisionInfo
+    batch_id: str
+    target_runs: int
+    runs: int  # runs per request requested from the runner in this invocation
+    bases: dict[str, records.LoadRecord]  # per skill, the batch this invocation completes
+    held_out_only: bool
+    estimate_usd: float | None
+
+    @property
+    def invocation_id(self) -> str:
+        return f"load/{self.batch_id}"
+
+    def requests(self, skill: str) -> list[suites.LoadRequest]:
+        return _in_scope(self.request_sets[skill], self.held_out_only)
+
+
+def _in_scope(request_set: suites.RequestSet, held_out_only: bool) -> list[suites.LoadRequest]:
+    return [request for request in request_set.requests if request.held_out or not held_out_only]
+
+
+def _load_results_dir(repo: Path, skill: str) -> Path:
+    return repo / "skills" / skill / "evals" / "load" / "results"
+
+
+def _load_records(repo: Path, skill: str) -> list[records.LoadRecord]:
+    found = []
+    for path in sorted(_load_results_dir(repo, skill).glob("*.json")):
+        try:
+            record = records.read_record(path)
+        except (ValueError, KeyError) as error:
+            raise CliError(f"{path.relative_to(repo)} is not a readable record ({error}); fix or "
+                           "remove it") from error
+        if isinstance(record, records.LoadRecord):
+            found.append(record)
+    return found
+
+
+def _runs_done(requests: Iterable[records.LoadRequestResult], scope: list[suites.LoadRequest]) -> int:
+    """The fewest runs any request in scope has; an errored run counts, like in `run`."""
+    done = {request.id: request.n + request.errored for request in requests}
+    return min(done.get(request.id, 0) for request in scope)
+
+
+def _load_scope(ctx: Context, args: argparse.Namespace) -> dict[str, suites.RequestSet]:
+    names = [skill_dir.name for skill_dir in suites.load_skill_dirs(ctx.repo)]
+    if args.all == bool(args.skills):
+        raise CliError("name the skills to load-test, or pass --all, not both")
+    scope = names if args.all else list(dict.fromkeys(args.skills))
+    unknown = [skill for skill in scope if skill not in names]
+    if unknown:
+        raise CliError(f"unknown skill(s) {', '.join(unknown)}: no skills/<skill>/SKILL.md")
+    paths = {skill: suites.request_set_path(ctx.repo / "skills" / skill) for skill in scope}
+    missing = [skill for skill, path in paths.items() if not path.is_file()]
+    if missing:
+        raise CliError(f"no request set for {', '.join(missing)}; write "
+                       "skills/<skill>/evals/load/requests.json (contracts/request-set.md)")
+    # Every set is checked before anything is built or spent.
+    return {skill: suites.validate_request_set(path) for skill, path in paths.items()}
+
+
+def _new_load_batch_id(ctx: Context, config: ModelConfig, skills: Iterable[str]) -> str:
+    batch_id = records.make_batch_id(_now(), config.id, "load")
+    if any((_load_results_dir(ctx.repo, skill) / f"{batch_id}.json").exists() for skill in skills):
+        raise CliError(f"a record named {batch_id} already exists; batch ids have minute "
+                       "precision, so wait a minute and run again")
+    return batch_id
+
+
+def _plan_load(ctx: Context, args: argparse.Namespace, request_sets: dict[str, suites.RequestSet],
+               info: suites.LoadRevisionInfo) -> list[LoadPlan]:
+    """One plan per configuration: a pilot (`--runs 1`), or the completion of each skill's pilot."""
+
+    def make(config: ModelConfig, skills: list[str], runs: int, bases: dict, estimate: float | None) -> LoadPlan:
+        return LoadPlan(config=config, skills=tuple(skills), request_sets=request_sets, revisions=info,
+                        batch_id=_new_load_batch_id(ctx, config, skills),
+                        target_runs=MIN_BASELINE_RUNS if args.runs == 1 else args.runs,
+                        runs=runs, bases=bases, held_out_only=args.held_out_only, estimate_usd=estimate)
+
+    plans = []
+    for config in ctx.configs:
+        if args.runs == 1:
+            plans.append(make(config, list(request_sets), 1, {}, None))
+            continue
+        bases: dict[str, records.LoadRecord] = {}
+        needs: dict[str, int] = {}
+        no_pilot = []
+        for skill, request_set in request_sets.items():
+            existing = [rec for rec in _load_records(ctx.repo, skill) if rec.config.id == config.id]
+            base = existing[-1] if existing else None
+            if base is None or base.status == "invalid":
+                no_pilot.append(skill)
+                continue
+            if base.revisions != info.for_skill(skill):
+                raise CliError(f"{skill} {config.id} load: the skills, rules or request set changed "
+                               f"since {base.batch_id}; start again with `load --runs 1`")
+            if base.held_out_only != args.held_out_only:
+                ran = "only the held-out requests" if base.held_out_only else "every request"
+                raise CliError(f"{skill} {config.id} load: {base.batch_id} ran {ran}; complete it "
+                               "with the same scope, or start again with `load --runs 1`")
+            needed = args.runs - _runs_done(base.requests, _in_scope(request_set, args.held_out_only))
+            if needed <= 0:
+                print(f"{skill} {config.id} load: {base.batch_id} already has {args.runs} runs per request")
+                continue
+            bases[skill], needs[skill] = base, needed
+        if no_pilot:
+            if not ctx.dry_run:
+                raise CliError(f"{', '.join(no_pilot)} {config.id} load: no pilot to complete; run "
+                               "`load --runs 1` first")
+            print(f"{', '.join(no_pilot)} {config.id} load: no pilot yet; this is the pilot "
+                  "`load --runs 1` would run")
+            plans.append(make(config, no_pilot, 1, {}, None))
+        if len(set(needs.values())) > 1:
+            groups = ", ".join(f"{skill} needs {needed}" for skill, needed in needs.items())
+            raise CliError(f"{config.id} load: the batches to complete need different numbers of runs "
+                           f"({groups}); load them in separate calls")
+        if needs:
+            needed = next(iter(needs.values()))
+            estimate = 0.0
+            for skill, base in bases.items():
+                # Each missing run is priced at the mean cost of the batch's runs so far (R11).
+                runs_so_far = sum(request.n + request.errored for request in base.requests)
+                per_run = base.cost_usd / runs_so_far if runs_so_far else 0.0
+                estimate += per_run * needed * len(_in_scope(request_sets[skill], args.held_out_only))
+            plans.append(make(config, list(needs), needed, bases, estimate))
+    return plans
+
+
+def _print_load_plans(ctx: Context, plans: list[LoadPlan]) -> None:
+    total = 0.0
+    for plan in plans:
+        if plan.estimate_usd is None:
+            cost = "estimate: measured by this pilot"
+        else:
+            total += plan.estimate_usd
+            cost = f"estimate USD {plan.estimate_usd:.2f}"
+        print(f"load {plan.config.id}: {plan.runs} run(s) per request, {cost}")
+        for skill in plan.skills:
+            print(f"  {skill}: {len(plan.requests(skill))} requests")
+        argv = runner.build_argv(Path("<tmp>") / suites.LOAD_PLUGIN, plan.config, runs=plan.runs,
+                                 ceiling=0.0, jobs=ctx.jobs, output_dir=Path("<tmp>"), ablation="none")
+        effort = f"{runner.EFFORT_ENV}={plan.config.effort} " if plan.config.effort else ""
+        print("  " + effort + shlex.join(argv).replace("--max-cost-usd 0.00", "--max-cost-usd <ceiling>"))
+    if ctx.campaign and any(plan.estimate_usd is not None for plan in plans):
+        ledger = ctx.ledger()
+        confirmed = ("not confirmed" if ledger.confirmed_budget_usd is None
+                     else f"USD {ledger.confirmed_budget_usd:.2f}")
+        print(f"total estimate USD {total:.2f}; spent USD {ledger.spent_usd:.2f} of {confirmed}")
+
+
+def _merge_requests(scope: list[suites.LoadRequest], base: records.LoadRecord | None,
+                    new: tuple[records.LoadRequestResult, ...]) -> list[records.LoadRequestResult]:
+    merged = {request.id: request for request in (base.requests if base else ())}
+    for result in new:
+        old = merged.get(result.id)
+        if old is not None:
+            result = dataclasses.replace(
+                result, loads=old.loads + result.loads, n=old.n + result.n,
+                errored=old.errored + result.errored,
+                other_vibe_skills_loaded=tuple(sorted({*old.other_vibe_skills_loaded,
+                                                       *result.other_vibe_skills_loaded})))
+        merged[result.id] = result
+    return [merged[request.id] for request in scope if request.id in merged]
+
+
+def _load_status(plan: LoadPlan, base: records.LoadRecord | None, scope: list[suites.LoadRequest],
+                 merged: list[records.LoadRequestResult], problems: list[str],
+                 partial: bool) -> tuple[str, str | None]:
+    if problems:
+        return "invalid", f"{len(problems)} problem(s): {'; '.join(problems[:3])}"
+    if partial:
+        return "partial", "the runner stopped at its cost ceiling; run `load` again to complete the batch"
+    fewest = _runs_done(merged, scope)
+    if fewest < plan.target_runs:
+        if base is None and plan.runs == 1:
+            return "partial", f"pilot (1 of {plan.target_runs} runs)"
+        return "partial", f"{fewest} of {plan.target_runs} runs for some requests"
+    return "valid", None
+
+
+def _rates_line(aggregates: dict) -> str:
+    def rate(value: float | None) -> str:
+        return "—" if value is None else f"{value:.2f}"
+    part = aggregates.get("all") or {}
+    return "; ".join(
+        f"{label} " + " ".join(f"{lang} {rate((part.get(lang) or {}).get(key))}" for lang in ("en", "vi"))
+        for label, key in (("should-load", "should_load_rate"), ("false-load", "false_load_rate")))
+
+
+def _execute_load(ctx: Context, plan: LoadPlan) -> int:
+    ceiling = budget.ceiling_for_next(ctx.ledger())
+    plugin_skills = [skill_dir.name for skill_dir in suites.load_skill_dirs(ctx.repo)]
+    sets = {skill: plan.request_sets[skill] for skill in plan.skills}
+    with tempfile.TemporaryDirectory(prefix="vibe-load-") as tmp:
+        plugin = suites.build_load_plugin(ctx.repo, list(sets.values()), Path(tmp),
+                                          held_out_only=plan.held_out_only)
+        result = runner.invoke(plugin, plan.config, runs=plan.runs, ceiling=ceiling, jobs=ctx.jobs,
+                               ablation="none")
+        try:
+            if result.aggregate is None:
+                raise CliError(f"the runner exited {result.exit_code} without results; see its "
+                               "output above")
+            _save_aggregate(ctx, plan.invocation_id, result.aggregate)
+            split = runner.split_load(result.aggregate, sets, invocation=plan.invocation_id,
+                                      expected_model=plan.config.model, plugin_skills=plugin_skills)
+        finally:
+            runner.cleanup(runner.trace_paths(result.aggregate), runner.allowed_sandbox_parent(),
+                           kept_roots=result.kept_roots)
+
+    def record_spend(status: str) -> None:
+        budget.save(ctx.ledger_path(), budget.record_invocation(
+            ctx.ledger(), invocation_id=plan.invocation_id, config=plan.config.id, variant="load",
+            runs=plan.runs, cost_usd=split.cost_usd, status=status, load_skills=list(plan.skills)))
+
+    if result.exit_code not in (0, 2):
+        # As in `run`: these runs measured nothing, and the next call would fail the same way.
+        record_spend("failed")
+        details = "; ".join(split.errors[:3])
+        raise CliError(f"load {plan.config.id}: the runner exited {result.exit_code} with "
+                       f"{len(split.errors)} failed run(s){f' ({details})' if details else ''}; nothing "
+                       "was recorded and the remaining invocations were not started. Fix the cause, "
+                       "then rerun.", exit_code=RUNS_FAILED_EXIT)
+
+    partial = split.partial or result.exit_code == 2
+    shared_problems = list(split.problems)
+    if len(split.model_ids) > 1:
+        shared_problems.append(f"runs resolved to different models: {', '.join(split.model_ids)}")
+    built = []
+    for skill in plan.skills:
+        base = plan.bases.get(skill)
+        problems = list(shared_problems)
+        model_id = split.model_ids[0] if len(split.model_ids) == 1 else None
+        if base is not None:
+            mismatch = [field for field, old, new in (
+                ("cli_version", base.cli_version, split.cli_version),
+                ("config.model_id", base.config.model_id, model_id or base.config.model_id),
+                ("judge_model", base.judge_model, JUDGE_MODEL)) if old != new]
+            if mismatch:
+                problems.append(f"provenance differs from {base.batch_id}: {', '.join(mismatch)}")
+            model_id = model_id or base.config.model_id
+        scope = plan.requests(skill)
+        merged = _merge_requests(scope, base, split.results.get(skill, ()))
+        status, reason = _load_status(plan, base, scope, merged, problems, partial)
+        built.append(records.LoadRecord(
+            schema=records.SCHEMA_VERSION, batch_id=plan.batch_id, kind="load", skill=skill,
+            config=records.ConfigRef(plan.config.id, plan.config.model, plan.config.effort, model_id),
+            judge_model=JUDGE_MODEL, cli_version=split.cli_version,
+            revisions=plan.revisions.for_skill(skill),
+            listing=tuple(sorted({*(base.listing if base else ()), *split.listing})),
+            held_out_only=plan.held_out_only, runs_per_request=plan.target_runs, requests=tuple(merged),
+            aggregates={} if status == "invalid" else analysis.load_rates(merged),
+            cost_usd=round((base.cost_usd if base else 0.0) + split.cost_by_skill.get(skill, 0.0), 6),
+            status=status, status_reason=reason, limitations=LOAD_LIMITATIONS, ledger=ctx.campaign or "",
+            created_at=_iso(_now()), supersedes=base.batch_id if base else None,
+            invocations=(*(base.invocations if base else ()), plan.invocation_id)))
+
+    statuses = {record.status for record in built}
+    # The money is spent whatever happens to the records, so the ledger goes first.
+    record_spend(next(s for s in ("invalid", "partial", "valid") if s in statuses))
+    for record in built:
+        path = _load_results_dir(ctx.repo, record.skill) / f"{record.batch_id}.json"
+        records.write_record(path, record)
+        print(f"{record.skill} {plan.config.id} load: {record.status}"
+              f"{f' ({record.status_reason})' if record.status_reason else ''}; cost USD "
+              f"{split.cost_by_skill.get(record.skill, 0.0):.2f}; wrote {path.relative_to(ctx.repo)}")
+        if record.status != "invalid":
+            print(f"  {_rates_line(record.aggregates)}")
+    if "invalid" in statuses:
+        return 3
+    return 2 if partial else 0
+
+
+def cmd_load(ctx: Context, args: argparse.Namespace) -> int:
+    if args.runs < 1:
+        raise CliError("--runs must be at least 1")
+    request_sets = _load_scope(ctx, args)
+    info = suites.load_revisions(ctx.repo, request_sets)
+    if info.dirty and not ctx.dry_run:
+        raise CliError(f"a load batch must measure committed sources, but these paths have "
+                       f"uncommitted changes: {', '.join(info.dirty_paths)}. Commit or stash them, "
+                       "then run again.")
+    plans = _plan_load(ctx, args, request_sets, info)
+    if not plans:
+        return 0
+    if ctx.campaign or not ctx.dry_run:
+        runner.preflight([])  # load cases grant no shell tool, so only the runner is needed
+        estimate = sum(plan.estimate_usd or 0.0 for plan in plans)
+        budget.authorize(ctx.ledger(), estimate_usd=estimate,
+                         is_pilot=all(plan.estimate_usd is None for plan in plans),
+                         cli_version=runner.cli_version())
+    if ctx.dry_run:
+        if info.dirty:
+            print(f"uncommitted, so a paid load would refuse: {', '.join(info.dirty_paths)}")
+        _print_load_plans(ctx, plans)
+        return 0
+    code = 0
+    for plan in plans:
+        code = max(code, _execute_load(ctx, plan))
+    return code
 
 
 def cmd_budget(ctx: Context, args: argparse.Namespace) -> int:
@@ -667,7 +981,7 @@ def cmd_compare(ctx: Context, args: argparse.Namespace) -> int:
 
 HANDLERS = {
     "selftest": cmd_selftest, "pilot": cmd_pilot, "budget": cmd_budget, "run": cmd_run,
-    "report": cmd_report, "calibrate": cmd_calibrate, "compare": cmd_compare,
+    "report": cmd_report, "calibrate": cmd_calibrate, "compare": cmd_compare, "load": cmd_load,
 }
 
 
@@ -677,8 +991,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--campaign", help="campaign id; the ledger is evals/campaigns/<id>.json")
     parser.add_argument("--config", action="append", choices=tuple(CONFIGS),
                         help="model configuration (repeatable; default: all)")
-    parser.add_argument("-j", "--jobs", type=int, default=DEFAULT_BEHAVIOR_JOBS,
-                        help="runner --concurrency")
+    parser.add_argument("-j", "--jobs", type=int,
+                        help=f"runner --concurrency (default: {DEFAULT_LOAD_JOBS} for load, "
+                             f"{DEFAULT_BEHAVIOR_JOBS} otherwise)")
     parser.add_argument("--dry-run", action="store_true",
                         help="print the runner commands and the estimate; spend nothing")
     parser.add_argument("--case", help="limit pilot/run to case names matching this glob")
@@ -707,16 +1022,18 @@ def build_parser() -> argparse.ArgumentParser:
     compare.add_argument("after", help="<skill>/<batch-id>, a batch id, or a record path")
     compare.add_argument("--json", type=Path, metavar="PATH",
                          help="also write the comparison as JSON, for a pull request")
-    for name, tasks in NOT_YET.items():
-        sub.add_parser(name, help=f"not implemented yet ({tasks})")
+    load = sub.add_parser("load", help="test whether each skill's description gets it loaded")
+    load.add_argument("skills", nargs="*")
+    load.add_argument("--all", action="store_true", help="every skill under skills/")
+    load.add_argument("--held-out-only", action="store_true",
+                      help="run only the requests marked held_out")
+    load.add_argument("--runs", type=int, default=MIN_BASELINE_RUNS,
+                      help="runs per request; 1 is the pilot")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    if args.command in NOT_YET:
-        _error(f"{args.command} is not implemented yet (tasks {NOT_YET[args.command]})")
-        return 1
     config_ids = list(dict.fromkeys(args.config or CONFIGS))
     repo = args.repo_root.resolve()
     save_aggregates = args.save_aggregates.resolve() if args.save_aggregates else None
@@ -727,7 +1044,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     ctx = Context(repo=repo, campaign=args.campaign,
                   configs=tuple(CONFIGS[config_id] for config_id in config_ids),
-                  jobs=args.jobs, dry_run=args.dry_run, case_glob=args.case,
+                  jobs=args.jobs or (DEFAULT_LOAD_JOBS if args.command == "load" else DEFAULT_BEHAVIOR_JOBS),
+                  dry_run=args.dry_run, case_glob=args.case,
                   save_aggregates=save_aggregates)
     try:
         return HANDLERS[args.command](ctx, args)

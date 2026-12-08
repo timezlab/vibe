@@ -85,13 +85,28 @@ Completes the batches that pilot started, up to N runs per case (default 3).
   stops the remaining invocations, and exits 7. `pilot` behaves the same.
 - Writes: `skills/<skill>/evals/results/<batch-id>.json` and the ledger.
 
-### `load [<skill>...|--all] [--held-out-only]`
+### `load [<skill>...|--all] [--held-out-only] [--runs N]`
 
 Builds the generated `vibe` plugin from all 16 skills and runs the request
 sets with the rules appended, under `--ablation none` (research R7).
 
 - Uses the same pilot, budget and ceiling rules as `run`. The pilot is
-  `load --runs 1`.
+  `load --runs 1`; `load` with the default 3 runs completes each skill's
+  latest pilot on that configuration, priced at the pilot's mean cost per
+  run. All skills in one invocation share it, so their batches must need
+  the same number of runs.
+- Every request set in scope is checked against
+  [request-set.md](request-set.md) rules 1–4 before anything is built
+  (exit 1, naming the rule). A paid load also refuses uncommitted changes to
+  any skill, the rules, or a request set in scope (exit 1).
+- `--held-out-only` runs only the held-out requests. A batch is completed
+  only with the scope its pilot used.
+- `--dry-run` needs no campaign: it validates, then prints each skill's
+  request count and the runner command. With no pilot yet, it shows the
+  pilot.
+- A load record is `invalid` when any run fails isolation, a run's listing
+  lacks one of the plugin's skills, or the runs resolve to different
+  models.
 - Writes: `skills/<skill>/evals/load/results/<batch-id>.json` for each skill
   in scope, and the ledger.
 

@@ -185,13 +185,18 @@ class LoadRecord:
     cli_version: str
     revisions: dict[str, str]  # skills, rules, request_set
     listing: tuple[str, ...]
+    held_out_only: bool  # the batch ran only the held-out requests
+    runs_per_request: int  # the target; a pilot has fewer
     requests: tuple[LoadRequestResult, ...]
     aggregates: dict
+    cost_usd: float  # this skill's share of every invocation the batch took
     status: str
     status_reason: str | None
     limitations: tuple[str, ...]
     ledger: str
     created_at: str
+    supersedes: str | None  # the pilot or partial batch this one completes
+    invocations: tuple[str, ...]
 
     @classmethod
     def from_dict(cls, data: dict) -> LoadRecord:
@@ -200,11 +205,13 @@ class LoadRecord:
             skill=data["skill"], config=ConfigRef.from_dict(data["config"]),
             judge_model=data["judge_model"], cli_version=data["cli_version"],
             revisions=dict(data["revisions"]), listing=tuple(data["listing"]),
+            held_out_only=bool(data["held_out_only"]), runs_per_request=int(data["runs_per_request"]),
             requests=tuple(LoadRequestResult.from_dict(req) for req in data["requests"]),
-            aggregates=data["aggregates"], status=data["status"],
+            aggregates=data["aggregates"], cost_usd=float(data["cost_usd"]), status=data["status"],
             status_reason=data.get("status_reason"),
             limitations=tuple(data.get("limitations", ())), ledger=data["ledger"],
-            created_at=data["created_at"],
+            created_at=data["created_at"], supersedes=data.get("supersedes"),
+            invocations=tuple(data.get("invocations", ())),
         )
 
 

@@ -515,7 +515,7 @@ with rates split by `en`/`vi` and by all/held-out (spec Story 4).
   - Splitting `aggregate-none.json` gives one `LoadRecord` per skill.
     `other_vibe_skills_loaded` is read from the `Skill` tool_use inputs in
     the traces.
-- [ ] T038 [US4] Implement `validate_request_set` and `build_load_plugin` in
+- [X] T038 [US4] Implement `validate_request_set` and `build_load_plugin` in
   `evals/vibe_evals/suites.py`, `split_load` in `evals/vibe_evals/runner.py`,
   and the `load` subcommand in `evals/cli.py`, so that T037 passes. `load`
   follows the same pilot, budget and ceiling rules as `run`, with `-j 8` as
@@ -546,7 +546,7 @@ with rates split by `en`/`vi` and by all/held-out (spec Story 4).
     (contract rule 6).
   - For `brainstorming`, an ordinary "I want to build…" with a clear spec is
     a near-miss.
-- [ ] T043 [US4] Run `python3 evals/cli.py load --all --dry-run` and fix every
+- [ ] T043 [US4] Run `python3 evals/cli.py --dry-run load --all` and fix every
   request set until it exits 0. This is free.
 - [ ] T044 [US4] PAID. Run
   `--campaign 2026-12-baseline-5.5 --config C2 load --all --runs 1` as the

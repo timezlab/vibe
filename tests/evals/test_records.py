@@ -52,11 +52,12 @@ def test_load_record_round_trips_through_json() -> None:
         config=r.ConfigRef(id="C2", model="claude-sonnet-5-5", effort="high", model_id="claude-sonnet-5-5"),
         judge_model="claude-sonnet-5", cli_version="2.1.337",
         revisions={"skills": "a" * 16, "rules": "b" * 16, "request_set": "d" * 16},
-        listing=("vibe:explaining", "vibe:tutoring"),
+        listing=("vibe:explaining", "vibe:tutoring"), held_out_only=False, runs_per_request=3,
         requests=(r.LoadRequestResult(id="ex-en-01", lang="en", expect="load", held_out=False,
                                       loads=3, n=3, errored=0, other_vibe_skills_loaded=()),),
-        aggregates={"all": {}}, status="valid", status_reason=None, limitations=(),
+        aggregates={"all": {}}, cost_usd=0.15, status="valid", status_reason=None, limitations=(),
         ledger="2026-12-baseline-5.5", created_at="2026-12-07T05:05:00Z",
+        supersedes="20261207T0500Z-C2-load", invocations=("load/20261207T0500Z-C2-load",),
     )
 
     assert r.record_from_json(r.to_json(load)) == load

@@ -20,11 +20,11 @@ import tempfile
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable
+from typing import Iterable, Mapping
 
 from vibe_evals.configs import JUDGE_MODEL, SANDBOX_ROOT_PATTERNS, VARIANTS, ModelConfig
-from vibe_evals.records import GraderVerdict, RunRecord, Tokens, trim_explanation
-from vibe_evals.suites import CaseInfo
+from vibe_evals.records import GraderVerdict, LoadRequestResult, RunRecord, Tokens, trim_explanation
+from vibe_evals.suites import LOAD_PLUGIN, CaseInfo, RequestSet, load_case_name
 
 EFFORT_ENV = "CLAUDE_CODE_EFFORT_LEVEL"
 SANDBOX_TOOLS = ("bwrap", "socat")
@@ -174,9 +174,10 @@ def invoke(variant_dir: Path, config: ModelConfig, *, runs: int, ceiling: float,
 
 # --- traces ------------------------------------------------------------------
 
-def _read_trace(path: Path) -> tuple[dict | None, dict | None, int]:
-    """The init event, the last result event, and the number of subagent spawns."""
-    init, result, subagents = None, None, 0
+def _read_trace(path: Path) -> tuple[dict | None, dict | None, int, list[str]]:
+    """The init event, the last result event, the number of subagent spawns, and the
+    skills the run invoked through the Skill tool, in order."""
+    init, result, subagents, skills = None, None, 0, []
     for line in path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
@@ -188,9 +189,13 @@ def _read_trace(path: Path) -> tuple[dict | None, dict | None, int]:
             result = event
         elif kind == "assistant":
             for block in (event.get("message") or {}).get("content") or []:
-                if block.get("type") == "tool_use" and block.get("name") in SUBAGENT_TOOL_NAMES:
+                if block.get("type") != "tool_use":
+                    continue
+                if block.get("name") in SUBAGENT_TOOL_NAMES:
                     subagents += 1
-    return init, result, subagents
+                elif block.get("name") == "Skill":
+                    skills.append(str((block.get("input") or {}).get("skill", "")))
+    return init, result, subagents, skills
 
 
 def _tokens(result: dict | None) -> Tokens | None:
@@ -262,15 +267,20 @@ def _verdict(grader: dict) -> str:
     return "pass" if bool(passed) else "fail"
 
 
+def _plugin_paths(aggregate: dict) -> list[str]:
+    """The plugin paths an aggregate names, longest first, for scrubbing."""
+    suite = aggregate.get("suite") or {}
+    paths = [p["path"] for p in suite.get("plugins") or [] if p.get("path")]
+    if suite.get("root"):
+        paths.append(suite["root"])
+    return sorted(paths, key=len, reverse=True)
+
+
 def parse(aggregate: dict, variant: str, *, invocation: str, expected_model: str,
           plugin_name: str) -> Parsed:
     """Turn the runner's aggregate plus each run's trace into RunRecords."""
     arm_names = VARIANTS[variant]
-    suite = aggregate.get("suite") or {}
-    plugin_paths = [p["path"] for p in suite.get("plugins") or [] if p.get("path")]
-    if suite.get("root"):
-        plugin_paths.append(suite["root"])
-    plugin_paths.sort(key=len, reverse=True)
+    plugin_paths = _plugin_paths(aggregate)
 
     runs, trace_paths, model_ids = [], [], set()
     builtins: dict[str, set[str]] = defaultdict(set)
@@ -291,7 +301,7 @@ def parse(aggregate: dict, variant: str, *, invocation: str, expected_model: str
                 if trace_path:
                     trace_paths.append(trace_path)
                     if Path(trace_path).exists():
-                        init, result, subagents = _read_trace(Path(trace_path))
+                        init, result, subagents, _skills = _read_trace(Path(trace_path))
                         tokens = _tokens(result)
                         if init is None:
                             notes.append("trace has no init event")
@@ -343,6 +353,110 @@ def parse(aggregate: dict, variant: str, *, invocation: str, expected_model: str
         builtins={key: sorted(values) for key, values in sorted(builtins.items())},
         cli_version=str(aggregate.get("claudeVersion", "")),
         partial=bool(aggregate.get("partial")), trace_paths=tuple(trace_paths), cost_usd=cost,
+    )
+
+
+# --- load tests --------------------------------------------------------------
+
+@dataclass(frozen=True)
+class LoadSplit:
+    """One load invocation's aggregate, split back into per-skill request results."""
+
+    results: dict[str, tuple[LoadRequestResult, ...]]
+    cost_by_skill: dict[str, float]
+    listing: tuple[str, ...]  # every skill any run's init listed
+    model_ids: tuple[str, ...]
+    cli_version: str
+    partial: bool
+    # Absolute paths, used for cleanup only; never written to a record.
+    trace_paths: tuple[str, ...]
+    cost_usd: float
+    problems: tuple[str, ...]  # isolation or listing failures; any one voids the batch
+    errors: tuple[str, ...]  # runs that ended on an error, scrubbed
+
+
+def split_load(aggregate: dict, request_sets: Mapping[str, RequestSet], *, invocation: str,
+               expected_model: str, plugin_skills: Iterable[str],
+               plugin_name: str = LOAD_PLUGIN) -> LoadSplit:
+    """Count, per request, the runs that invoked its skill (research R7).
+
+    `loads` comes from the runner's tool_used verdict: a load request's
+    grader passes when the skill was invoked, a no-load request's when it
+    was not. Other vibe skills a run invoked are read from its trace, to
+    diagnose misrouting. Every run must list every skill in the plugin, or
+    the model could not have chosen it.
+    """
+    lookup = {load_case_name(skill, request.id): (skill, request)
+              for skill, request_set in request_sets.items() for request in request_set.requests}
+    prefix = f"{plugin_name}:"
+    expected_listing = {prefix + skill for skill in plugin_skills}
+    plugin_paths = _plugin_paths(aggregate)
+    counts: dict[str, list] = {}  # case -> [loads, n, errored, other skills]
+    cost_by_skill: dict[str, float] = defaultdict(float)
+    listing, model_ids, trace_list, problems, errors = set(), set(), [], [], []
+    for case in aggregate.get("cases") or []:
+        name = case["name"]
+        if name not in lookup:
+            raise ValueError(f"runner case {name!r} matches no request in the request sets")
+        skill, request = lookup[name]
+        tally = counts.setdefault(name, [0, 0, 0, set()])
+        for runner_arm, arm_runs in (case.get("arms") or {}).items():
+            if runner_arm != "with":
+                raise ValueError(f"unexpected runner arm {runner_arm!r}; load runs use --ablation none")
+            for run in arm_runs:
+                cost_by_skill[skill] += float(run.get("costUsd") or 0)
+                trace_path = run.get("tracePath") or ""
+                roots = [Path(trace_path).parent.parent] if trace_path else []
+                if trace_path:
+                    trace_list.append(trace_path)
+                    if Path(trace_path).exists():
+                        init, _result, _subagents, invoked = _read_trace(Path(trace_path))
+                        tally[3].update(skill_name[len(prefix):] for skill_name in invoked
+                                        if skill_name.startswith(prefix) and skill_name != prefix + skill)
+                        if init is None:
+                            problems.append(f"{name}: trace has no init event")
+                        else:
+                            model_ids.add(init.get("model") or "")
+                            problems.extend(f"{name}: {note}" for note in check_isolation(
+                                init, is_with_arm=True, plugin_name=plugin_name,
+                                expected_model=expected_model, sandbox_root=roots[0]))
+                            seen = set(init.get("skills") or [])
+                            listing.update(seen)
+                            missing = sorted(expected_listing - seen)
+                            if missing:
+                                problems.append(f"{name}: {', '.join(missing)} not listed, so the "
+                                                "model could not choose it")
+                    else:
+                        problems.append(f"{name}: trace file is missing, so isolation cannot be checked")
+                elif not run.get("error"):
+                    problems.append(f"{name}: run has no trace, so isolation cannot be checked")
+
+                error = _scrub(run.get("error"), roots, plugin_paths)
+                verdict = next((g.get("passed") for g in run.get("graders") or []
+                                if g.get("name") == f"loads-{skill}"), None)
+                if error or verdict is None:
+                    tally[2] += 1
+                    if error:
+                        errors.append(f"{name}: {error}")
+                    continue
+                tally[1] += 1
+                tally[0] += int(bool(verdict) == (request.expect == "load"))
+
+    results = {
+        skill: tuple(
+            LoadRequestResult(
+                id=request.id, lang=request.lang, expect=request.expect, held_out=request.held_out,
+                loads=counts[case][0], n=counts[case][1], errored=counts[case][2],
+                other_vibe_skills_loaded=tuple(sorted(counts[case][3])))
+            for request in request_set.requests
+            if (case := load_case_name(skill, request.id)) in counts)
+        for skill, request_set in request_sets.items()
+    }
+    return LoadSplit(
+        results=results, cost_by_skill=dict(cost_by_skill), listing=tuple(sorted(listing)),
+        model_ids=tuple(sorted(model_ids)), cli_version=str(aggregate.get("claudeVersion", "")),
+        partial=bool(aggregate.get("partial")), trace_paths=tuple(trace_list),
+        cost_usd=sum(cost_by_skill.values()), problems=tuple(problems), errors=tuple(errors),
     )
 
 

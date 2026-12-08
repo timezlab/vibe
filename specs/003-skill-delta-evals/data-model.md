@@ -170,15 +170,21 @@ flag.
 It has the same provenance fields as a BatchRecord, plus:
 
 - `kind: load`;
-- `request_set_hash`;
-- `listing`, the vibe skills present in the generated plugin.
+- `revisions`: `skills` (every listed skill, without its `evals/`), `rules`,
+  and `request_set`;
+- `listing`, every skill the runs' init events listed: all 16 vibe skills
+  plus the built-in ones;
+- `held_out_only`, whether only the held-out requests ran;
+- `runs_per_request`, the target; a pilot has fewer;
+- `cost_usd`, this skill's share of every invocation the batch took;
+- `supersedes` and `invocations`, as in a BatchRecord.
 
 Each request has a result:
 
 | Field | Type |
 |---|---|
 | `id`, `lang`, `expect`, `held_out` | as in the request set |
-| `loads` | int, runs in which `vibe:<skill>` was invoked |
+| `loads` | int, runs in which `vibe:<skill>` was invoked, read from the runner's `tool_used` verdict |
 | `n` | int |
 | `other_vibe_skills_loaded` | str[], for diagnosing misrouting |
 
