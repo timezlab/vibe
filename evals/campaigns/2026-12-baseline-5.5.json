@@ -244,6 +244,51 @@
       "skill": "reporting",
       "status": "partial",
       "variant": "rules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 2.689696,
+      "id": "docs-architect/20261208T0218Z-C2-rules",
+      "runs": 2,
+      "skill": "docs-architect",
+      "status": "valid",
+      "variant": "rules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 4.956008,
+      "id": "explaining/20261208T0218Z-C2-rules",
+      "runs": 2,
+      "skill": "explaining",
+      "status": "valid",
+      "variant": "rules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 5.963531,
+      "id": "giving-feedback/20261208T0218Z-C2-rules",
+      "runs": 2,
+      "skill": "giving-feedback",
+      "status": "valid",
+      "variant": "rules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 4.778802,
+      "id": "reporting/20261208T0218Z-C2-rules",
+      "runs": 2,
+      "skill": "reporting",
+      "status": "valid",
+      "variant": "rules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 2.266057,
+      "id": "tutoring/20261208T0218Z-C2-rules",
+      "runs": 2,
+      "skill": "tutoring",
+      "status": "valid",
+      "variant": "rules"
     }
   ],
   "per_invocation_ceiling_usd": 25.0,
@@ -256,5 +301,5 @@
     },
     "passed": true
   },
-  "spent_usd": 73.791988
+  "spent_usd": 94.446082
 }

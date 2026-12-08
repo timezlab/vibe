@@ -390,7 +390,7 @@ per (case, arm) and flagged graders first (spec Story 1; SC-002).
   changes), then run
   `python3 evals/cli.py --campaign 2026-12-baseline-5.5 budget --confirm <usd>`.
   Record the figure and the reasoning in the ledger commit message.
-- [ ] T028 [US1] PAID. Run
+- [X] T028 [US1] PAID. Run
   `python3 evals/cli.py --campaign 2026-12-baseline-5.5 --config C2 run docs-architect explaining giving-feedback reporting tutoring --variant rules`.
   - Open one Vietnamese-reply run per case with Vietnamese replies and check
     the judge's verdicts against your own reading (spec, Edge Cases). Pass
