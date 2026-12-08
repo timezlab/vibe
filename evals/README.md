@@ -111,6 +111,9 @@ Lessons from the 2026-12 campaign:
   invocation that hits a usage limit, so one call per skill loses at most
   that skill's runs.
 - **Never run two paid commands at once.** Both write the same ledger.
+- **Wait a minute between two commands on the same skill.** Batch ids have
+  minute precision, so a `load --held-out-only` that starts in the minute
+  its pilot ended is refused (nothing is spent; run it again).
 - **A load verdict reads the held-out requests.** `--held-out-only`
   completes the held-out part of a pilot that ran every request; the other
   requests stay at one run and are for iterating on the wording.
