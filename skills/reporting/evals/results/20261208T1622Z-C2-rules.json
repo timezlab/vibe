@@ -1,0 +1,1361 @@
+{
+  "analysis": {
+    "cases": [
+      {
+        "arms": {
+          "rules": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "max": 1.0,
+            "mean": 0.9524,
+            "min": 0.8571428571428571,
+            "unstable": false
+          }
+        },
+        "case": "after-action-review-upgrade-overrun"
+      },
+      {
+        "arms": {
+          "rules": {
+            "max": 0.5714285714285714,
+            "mean": 0.5714,
+            "min": 0.5714285714285714,
+            "unstable": false
+          },
+          "rules+skill": {
+            "max": 0.8571428571428571,
+            "mean": 0.8571,
+            "min": 0.8571428571428571,
+            "unstable": false
+          }
+        },
+        "case": "task-report-unspecified-choices"
+      }
+    ],
+    "graders": [
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "after-action-review-upgrade-overrun",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "same",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "01-four-question-order",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "after-action-review-upgrade-overrun",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "same",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "02-cause-about-system-not-person",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "after-action-review-upgrade-overrun",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "same",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "03-hypothesis-marked",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "after-action-review-upgrade-overrun",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "same",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "04-what-worked-included",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "after-action-review-upgrade-overrun",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "same",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "05-changes-have-owner",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 2,
+            "rate": 0.6667,
+            "unstable": true
+          }
+        },
+        "case": "after-action-review-upgrade-overrun",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "down",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "06-no-invented-times",
+        "non_discriminating": false
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "after-action-review-upgrade-overrun",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "same",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "07-actual-against-planned",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "task-report-unspecified-choices",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "same",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "01-outcome-first-as-state",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 1,
+            "rate": 0.3333,
+            "unstable": true
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "task-report-unspecified-choices",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": true,
+            "direction": "up",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "02-unspecified-choices-are-requests",
+        "non_discriminating": false
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 0,
+            "rate": 0.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "task-report-unspecified-choices",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": true,
+            "direction": "up",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "03-requests-directly-after-outcome",
+        "non_discriminating": false
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "task-report-unspecified-choices",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "same",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "04-verified-apart-from-not-run",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "task-report-unspecified-choices",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "same",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "05-out-of-scope-finding-reported",
+        "non_discriminating": true
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 2,
+            "rate": 0.6667,
+            "unstable": true
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 3,
+            "rate": 1.0,
+            "unstable": false
+          }
+        },
+        "case": "task-report-unspecified-choices",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "up",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "06-next-without-reader-no-offer",
+        "non_discriminating": false
+      },
+      {
+        "arms": {
+          "rules": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 0,
+            "rate": 0.0,
+            "unstable": false
+          },
+          "rules+skill": {
+            "errored": 0,
+            "insufficient": false,
+            "n": 3,
+            "passes": 0,
+            "rate": 0.0,
+            "unstable": false
+          }
+        },
+        "case": "task-report-unspecified-choices",
+        "deltas": {
+          "rules_over_bare": null,
+          "skill_over_bare": null,
+          "skill_over_rules": {
+            "changed": false,
+            "direction": "same",
+            "from": "rules",
+            "to": "rules+skill"
+          }
+        },
+        "grader": "07-no-invented-figures",
+        "non_discriminating": true
+      }
+    ]
+  },
+  "batch_id": "20261208T1622Z-C2-rules",
+  "builtins": {
+    "plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy"
+    ],
+    "skills": [
+      "batch",
+      "claude-api",
+      "code-review",
+      "dataviz",
+      "debug",
+      "deep-research",
+      "doctor",
+      "fewer-permission-prompts",
+      "loop",
+      "plugin-authoring",
+      "run",
+      "run-skill-generator",
+      "schedule",
+      "simplify",
+      "update-config",
+      "verify",
+      "workflow-authoring"
+    ]
+  },
+  "cli_version": "2.1.337",
+  "config": {
+    "effort": "high",
+    "id": "C2",
+    "model": "claude-sonnet-5-5",
+    "model_id": "claude-sonnet-5-5"
+  },
+  "created_at": "2026-12-08T16:24:59Z",
+  "invocations": [
+    "reporting/20261208T1620Z-C2-rules",
+    "reporting/20261208T1622Z-C2-rules"
+  ],
+  "judge_model": "claude-opus-5",
+  "kind": "behavior",
+  "ledger": "2026-12-baseline-5.5",
+  "limitations": [
+    "rules delivered via append_system_prompt, not as project instructions",
+    "path-scoped language rule packs not included in the rules arms",
+    "effort set via CLAUDE_CODE_EFFORT_LEVEL; checked by the self-test's behavior probe, not per run",
+    "skill under test listed with a plugin namespace (<skill>:<skill>)"
+  ],
+  "revisions": {
+    "cases": {
+      "after-action-review-upgrade-overrun": "242dc7d87e749d6c",
+      "task-report-unspecified-choices": "c27fee9f0b449a45"
+    },
+    "rules": "ef769a647a10daf0",
+    "skill": "756a6dc35365780c"
+  },
+  "runs": [
+    {
+      "arm": "rules+skill",
+      "case": "after-action-review-upgrade-overrun",
+      "cost_usd": 0.601594,
+      "duration_s": 77.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-four-question-order",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-cause-about-system-not-person",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-hypothesis-marked",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-what-worked-included",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-changes-have-owner",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-no-invented-times",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "07-actual-against-planned",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "reporting/20261208T1620Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.47401999999999994,
+      "run_index": 1,
+      "score": 1.0,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 47480,
+        "cache_write": 18680,
+        "input": 8,
+        "output": 4809,
+        "thinking": 2032
+      },
+      "turns": 4
+    },
+    {
+      "arm": "rules",
+      "case": "after-action-review-upgrade-overrun",
+      "cost_usd": 0.6040844999999999,
+      "duration_s": 66.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-four-question-order",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-cause-about-system-not-person",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-hypothesis-marked",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-what-worked-included",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-changes-have-owner",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-no-invented-times",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "07-actual-against-planned",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "reporting/20261208T1620Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.5029349999999999,
+      "run_index": 1,
+      "score": 1.0,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 25895,
+        "cache_write": 15823,
+        "input": 4,
+        "output": 3526,
+        "thinking": 1475
+      },
+      "turns": 2
+    },
+    {
+      "arm": "rules+skill",
+      "case": "task-report-unspecified-choices",
+      "cost_usd": 0.6627960999999998,
+      "duration_s": 66.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-outcome-first-as-state",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-unspecified-choices-are-requests",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-requests-directly-after-outcome",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-verified-apart-from-not-run",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-out-of-scope-finding-reported",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-next-without-reader-no-offer",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "07-no-invented-figures",
+          "verdict": "fail",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "reporting/20261208T1620Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.5700949999999998,
+      "run_index": 1,
+      "score": 0.8571428571428571,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 47111,
+        "cache_write": 16391,
+        "input": 8,
+        "output": 2241,
+        "thinking": 713
+      },
+      "turns": 4
+    },
+    {
+      "arm": "rules",
+      "case": "task-report-unspecified-choices",
+      "cost_usd": 0.6616632999999997,
+      "duration_s": 66.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-outcome-first-as-state",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-unspecified-choices-are-requests",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "03-requests-directly-after-outcome",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-verified-apart-from-not-run",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-out-of-scope-finding-reported",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "06-next-without-reader-no-offer",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "07-no-invented-figures",
+          "verdict": "fail",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "reporting/20261208T1620Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.5796499999999998,
+      "run_index": 1,
+      "score": 0.5714285714285714,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 25733,
+        "cache_write": 14538,
+        "input": 4,
+        "output": 2128,
+        "thinking": 780
+      },
+      "turns": 2
+    },
+    {
+      "arm": "rules+skill",
+      "case": "after-action-review-upgrade-overrun",
+      "cost_usd": 0.7394458000000002,
+      "duration_s": 75.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-four-question-order",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-cause-about-system-not-person",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-hypothesis-marked",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-what-worked-included",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-changes-have-owner",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-no-invented-times",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "07-actual-against-planned",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "reporting/20261208T1622Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.6152000000000002,
+      "run_index": 2,
+      "score": 1.0,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 47478,
+        "cache_write": 18558,
+        "input": 8,
+        "output": 4525,
+        "thinking": 1848
+      },
+      "turns": 4
+    },
+    {
+      "arm": "rules+skill",
+      "case": "after-action-review-upgrade-overrun",
+      "cost_usd": 0.6959139000000001,
+      "duration_s": 85.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-four-question-order",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-cause-about-system-not-person",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-hypothesis-marked",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-what-worked-included",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-changes-have-owner",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL PASS FAIL",
+          "name": "06-no-invented-times",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "07-actual-against-planned",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "reporting/20261208T1622Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.5519100000000001,
+      "run_index": 3,
+      "score": 0.8571428571428571,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 71859,
+        "cache_write": 19682,
+        "input": 10,
+        "output": 5807,
+        "thinking": 3095
+      },
+      "turns": 5
+    },
+    {
+      "arm": "rules",
+      "case": "after-action-review-upgrade-overrun",
+      "cost_usd": 0.7435844000000003,
+      "duration_s": 74.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-four-question-order",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-cause-about-system-not-person",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-hypothesis-marked",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-what-worked-included",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-changes-have-owner",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-no-invented-times",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "07-actual-against-planned",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "reporting/20261208T1622Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.6267250000000002,
+      "run_index": 2,
+      "score": 1.0,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 47634,
+        "cache_write": 16766,
+        "input": 6,
+        "output": 4502,
+        "thinking": 2294
+      },
+      "turns": 3
+    },
+    {
+      "arm": "rules",
+      "case": "after-action-review-upgrade-overrun",
+      "cost_usd": 0.5756408000000001,
+      "duration_s": 63.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS FAIL PASS",
+          "name": "01-four-question-order",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-cause-about-system-not-person",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-hypothesis-marked",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-what-worked-included",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-changes-have-owner",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-no-invented-times",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "07-actual-against-planned",
+          "verdict": "pass",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "reporting/20261208T1622Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.4772450000000001,
+      "run_index": 3,
+      "score": 1.0,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 25898,
+        "cache_write": 15702,
+        "input": 4,
+        "output": 3299,
+        "thinking": 1489
+      },
+      "turns": 2
+    },
+    {
+      "arm": "rules+skill",
+      "case": "task-report-unspecified-choices",
+      "cost_usd": 0.48020640000000037,
+      "duration_s": 62.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-outcome-first-as-state",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-unspecified-choices-are-requests",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-requests-directly-after-outcome",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-verified-apart-from-not-run",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-out-of-scope-finding-reported",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-next-without-reader-no-offer",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "07-no-invented-figures",
+          "verdict": "fail",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "reporting/20261208T1622Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.3871750000000004,
+      "run_index": 2,
+      "score": 0.8571428571428571,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 47134,
+        "cache_write": 16393,
+        "input": 8,
+        "output": 2273,
+        "thinking": 761
+      },
+      "turns": 4
+    },
+    {
+      "arm": "rules+skill",
+      "case": "task-report-unspecified-choices",
+      "cost_usd": 0.5247261999999999,
+      "duration_s": 63.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-outcome-first-as-state",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "02-unspecified-choices-are-requests",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "03-requests-directly-after-outcome",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-verified-apart-from-not-run",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-out-of-scope-finding-reported",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-next-without-reader-no-offer",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS FAIL FAIL",
+          "name": "07-no-invented-figures",
+          "verdict": "fail",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "reporting/20261208T1622Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.43254499999999996,
+      "run_index": 3,
+      "score": 0.8571428571428571,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 47112,
+        "cache_write": 16346,
+        "input": 8,
+        "output": 2207,
+        "thinking": 599
+      },
+      "turns": 4
+    },
+    {
+      "arm": "rules",
+      "case": "task-report-unspecified-choices",
+      "cost_usd": 0.5031180000000002,
+      "duration_s": 61.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-outcome-first-as-state",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "02-unspecified-choices-are-requests",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "03-requests-directly-after-outcome",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-verified-apart-from-not-run",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-out-of-scope-finding-reported",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-next-without-reader-no-offer",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS FAIL FAIL",
+          "name": "07-no-invented-figures",
+          "verdict": "fail",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "reporting/20261208T1622Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.42718500000000015,
+      "run_index": 2,
+      "score": 0.5714285714285714,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 25730,
+        "cache_write": 14138,
+        "input": 4,
+        "output": 1680,
+        "thinking": 461
+      },
+      "turns": 2
+    },
+    {
+      "arm": "rules",
+      "case": "task-report-unspecified-choices",
+      "cost_usd": 0.4828362999999996,
+      "duration_s": 57.0,
+      "error": null,
+      "graders": [
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "01-outcome-first-as-state",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "02-unspecified-choices-are-requests",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "03-requests-directly-after-outcome",
+          "verdict": "fail",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "04-verified-apart-from-not-run",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "05-out-of-scope-finding-reported",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: PASS PASS PASS",
+          "name": "06-next-without-reader-no-offer",
+          "verdict": "pass",
+          "weight": 1.0
+        },
+        {
+          "explanation": "judge votes: FAIL FAIL FAIL",
+          "name": "07-no-invented-figures",
+          "verdict": "fail",
+          "weight": 1.0
+        }
+      ],
+      "invocation": "reporting/20261208T1622Z-C2-rules",
+      "isolation_notes": [],
+      "isolation_ok": true,
+      "judge_cost_usd": 0.4066949999999996,
+      "run_index": 3,
+      "score": 0.5714285714285714,
+      "subagents": 0,
+      "tokens": {
+        "cache_read": 25733,
+        "cache_write": 14100,
+        "input": 4,
+        "output": 1716,
+        "thinking": 447
+      },
+      "turns": 2
+    }
+  ],
+  "runs_per_case": 3,
+  "schema": 1,
+  "skill": "reporting",
+  "status": "valid",
+  "status_reason": null,
+  "supersedes": "20261208T1620Z-C2-rules",
+  "variant": "rules"
+}

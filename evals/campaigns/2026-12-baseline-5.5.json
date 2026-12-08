@@ -1,5 +1,5 @@
 {
-  "confirmed_budget_usd": 220.0,
+  "confirmed_budget_usd": 225.0,
   "id": "2026-12-baseline-5.5",
   "invocations": [
     {
@@ -919,6 +919,15 @@
       "skill": "reporting",
       "status": "partial",
       "variant": "rules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 4.745472,
+      "id": "reporting/20261208T1622Z-C2-rules",
+      "runs": 2,
+      "skill": "reporting",
+      "status": "valid",
+      "variant": "rules"
     }
   ],
   "per_invocation_ceiling_usd": 25.0,
@@ -931,5 +940,5 @@
     },
     "passed": true
   },
-  "spent_usd": 217.532049
+  "spent_usd": 222.277521
 }

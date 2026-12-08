@@ -11,6 +11,7 @@
    - Trên C1, case mới tăng 2 grader: outcome đứng đầu (0/3 → 2/3) và bước bị bỏ qua nêu cùng kết quả (0/3 → 3/3).
    - Trên C2 và C3, skill làm tụt AAR 01 (thứ tự bốn câu hỏi) từ 3/3 xuống 0/3.
    - Xoá đoạn After-action review không làm AAR 01 hồi lại (T032), nên nguyên nhân nằm ở phần khác của skill.
+   - Sau campaign đã tìm ra nguyên nhân: rule 2 đưa mọi request lên ngay sau kết quả, nên danh sách thay đổi của AAR bị kéo lên trước câu trả lời đầu tiên. Bản sửa ngày 2026-12-08 đưa AAR 01 trên C2 từ 0/3 lên 3/3 ([changelog của reporting](../../skills/reporting/MAINTENANCE.md#6-changelog)).
 3. **Chưa thấy recall giảm như bản review nghi ngờ.** Với security-audit và giving-feedback trên C2, arm có skill và arm không có skill cho kết quả như nhau.
 4. **prompt-guru: chưa thấy lỗi nào cần sửa.** Skill thêm bước kiểm tra chạy được (1/3 → 3/3). Bản đầu của báo cáo này ghi rằng skill còn chèn câu tự kiểm chung chung (3/3 → 1/3); đó là grader báo sai. Regex khớp ở phần ghi chú sau prompt, nơi model nói đã bỏ câu "verify your work"; hai system prompt bị đánh trượt không chứa câu đó. Grader đã được sửa để chỉ chấm file prompt (đính chính 2026-12-08). Vì vậy, phần nguyên tắc 9 trong mục 2.5 của bản review chưa có bằng chứng ủng hộ.
 5. **Load: ba skill gần như không được nạp với request tiếng Anh.** tdd, coding-style và parallel-agents có should-load bằng 0,00 trên phần held-out; security-audit 0,33. Trên held-out, không skill nào bị nạp nhầm.
@@ -422,7 +423,7 @@ Record: [20261208T1529Z-C1-rules](../../skills/reporting/evals/results/20261208T
 
 ## 7. Chi phí so với ngân sách
 
-Ledger [`evals/campaigns/2026-12-baseline-5.5.json`](../../evals/campaigns/2026-12-baseline-5.5.json): **215,00 trên 220 USD quy đổi**. Tài khoản là gói Max 20x nên con số này không bị trừ tiền; giới hạn thật là quota tuần. Một lượt load trên C2 (288 run) tốn từ 2% quota tuần trở lên, con số đó gồm cả phiên điều phối.
+Ledger [`evals/campaigns/2026-12-baseline-5.5.json`](../../evals/campaigns/2026-12-baseline-5.5.json): **215,00 trên 220 USD quy đổi**. Sau đó, batch so sánh cho bản sửa reporting (Phase 2) chi thêm 7,28 trên cùng ledger, và ngân sách được nâng lên 225. Tài khoản là gói Max 20x nên con số này không bị trừ tiền; giới hạn thật là quota tuần. Một lượt load trên C2 (288 run) tốn từ 2% quota tuần trở lên, con số đó gồm cả phiên điều phối.
 
 | Phần | USD quy đổi |
 |---|---|
