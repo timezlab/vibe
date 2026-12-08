@@ -739,7 +739,7 @@ Rules for all seven cases:
   The decision: a behavior change to a skill or rule merges only with a
   `compare` result, measured with `claude plugin eval` plus the
   rules-variant wrapper. Link it from `docs/index.md` and `CONTRIBUTING.md`.
-- [ ] T060 Run the final checks:
+- [X] T060 Run the final checks:
   - `pytest tests/`;
   - the SC-008 scan
     `grep -rnE '/(home|Users|tmp)/|claude-eval-' skills/*/evals/results skills/*/evals/load/results evals/campaigns`,
