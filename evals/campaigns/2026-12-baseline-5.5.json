@@ -1012,6 +1012,24 @@
       "skill": "docs-architect",
       "status": "valid",
       "variant": "rules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 0.727847,
+      "id": "docs-architect/20261208T1718Z-C2-rules",
+      "runs": 1,
+      "skill": "docs-architect",
+      "status": "partial",
+      "variant": "rules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 2.455066,
+      "id": "docs-architect/20261208T1721Z-C2-rules",
+      "runs": 2,
+      "skill": "docs-architect",
+      "status": "valid",
+      "variant": "rules"
     }
   ],
   "per_invocation_ceiling_usd": 25.0,
@@ -1024,5 +1042,5 @@
     },
     "passed": true
   },
-  "spent_usd": 234.915307
+  "spent_usd": 238.098221
 }
