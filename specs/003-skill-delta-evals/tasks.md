@@ -304,7 +304,8 @@ ledger records a passed self-test for the installed CLI version.
 ## Phase 3: User Story 1: See what each existing skill adds (P1) 🎯 MVP
 
 **Goal**: valid rules-variant baselines (rules vs rules+skill) for the five
-existing suites on C1–C3, graded by graders that judge substance.
+existing suites on C2, and on C1 and C3 where FR-014 names a model-specific
+behavior, graded by graders that judge substance.
 
 **Independent test**: for each of the five skills, `python3 evals/cli.py
 report <skill>` lists a valid C1, C2 and C3 rules-variant batch with 3 runs
@@ -399,11 +400,12 @@ per (case, arm) and flagged graders first (spec Story 1; SC-002).
   - Note the result in the commit body.
   - Commit the `skills/*/evals/results/*-C2-rules.json` records and the
     ledger.
-- [ ] T029 [US1] PAID. For each skill a Phase 2–3 change will touch (per
-  `docs/reference/harness-review-2026-12-07.md`), repeat T028 for that skill
-  with `--config C3`, then with `--config C1`, before the change merges
-  (FR-014, narrowed 2026-12-07). Pilot C3 and C1 first, using T026's command
-  with that config. Commit each configuration separately.
+- [ ] T029 [US1] PAID. Before the reporting change of review item 2.8
+  merges, run reporting in the rules variant on C1, then on C3 (FR-014,
+  narrowed 2026-12-08): `--config C1 pilot reporting --variant rules`, then
+  `--config C1 run reporting --variant rules`; the same for C3. Commit each
+  configuration separately. Another skill joins only if the review names a
+  model-specific behavior for it.
 
 **Checkpoint**: Story 1's independent test passes for all five skills.
 
@@ -473,11 +475,10 @@ the always-on rules cost in tokens.
 
   See the test fail.
 - [X] T035 [US3] Extend `report` in `evals/cli.py` so that T034 passes.
-- [ ] T036 [US3] PAID. Run
+- [X] T036 [US3] PAID. Run
   `--config C2 run docs-architect explaining giving-feedback reporting tutoring --variant norules`,
-  using the pilots from T026. For the skills T029 covers, repeat with
-  `--config C3`, then `--config C1`, using T029's pilots (FR-014, narrowed
-  2026-12-07).
+  using the pilots from T026. Rules versus no rules is measured on C2 only
+  (FR-014, narrowed 2026-12-08), so no C3 or C1 repeat.
   - Commit each configuration's `*-norules.json` records and the ledger.
   - Check `report` for each skill.
 
@@ -488,7 +489,8 @@ the always-on rules cost in tokens.
 ## Phase 6: User Story 4: Know whether each skill gets loaded (P2)
 
 **Goal**: request sets for all 16 skills, plus load records with should-load
-and false-load rates, split by language and by the held-out part, on C1–C3.
+and false-load rates, split by language and by the held-out part, on C2
+(FR-014, narrowed 2026-12-08).
 
 **Independent test**: `load giving-feedback --config C2` gives a load record
 with rates split by `en`/`vi` and by all/held-out (spec Story 4).
@@ -548,17 +550,20 @@ with rates split by `en`/`vi` and by all/held-out (spec Story 4).
     a near-miss.
 - [X] T043 [US4] Run `python3 evals/cli.py --dry-run load --all` and fix every
   request set until it exits 0. This is free.
-- [ ] T044 [US4] PAID. Run
+- [X] T044 [US4] PAID. Run
   `--campaign 2026-12-baseline-5.5 --config C2 load --all --runs 1` as the
-  pilot. Check that the budget still covers the remaining runs on C2, C3 and
+  pilot. (Done 2026-12-08, one skill per call so a quota stop loses one
+  skill. Gate outcome: budget USD 220 in the ledger; scope narrowed to C2,
+  held-out requests completed to 3 runs, in FR-014/FR-016/SC-003.) Check that the budget still covers the remaining runs on C2, C3 and
   C1. If it does not, stop at a **GATE**: the maintainer either raises the
   budget or limits the scope, for example to `--held-out-only` on C1, and
   the choice is recorded in the ledger.
-- [ ] T045 [US4] PAID. Run `load --all` for C2, then C3, then C1. Commit each
-  configuration's `skills/*/evals/load/results/*.json` records and the
+- [ ] T045 [US4] PAID. Run `--config C2 load <skill> --held-out-only` for each
+  skill, one skill per call, to complete the T044 pilot's held-out requests
+  to 3 runs. Commit the `skills/*/evals/load/results/*.json` records and the
   ledger.
 
-**Checkpoint**: SC-003. All 16 skills have load records on C1–C3, with the
+**Checkpoint**: SC-003. All 16 skills have load records on C2, with the
 held-out split fixed.
 
 ---
@@ -566,7 +571,7 @@ held-out split fixed.
 ## Phase 7: User Story 5: Settle the review's uncertain verdicts (P3)
 
 **Goal**: seven new cases, each measuring the quantity the review was unsure
-of, with baselines in both variants on C1–C3.
+of, with rules-variant baselines on the configuration FR-014 names for each.
 
 **Independent test**: SC-004. In each new case, at least one grader
 separates bare from rules+skill, or the record shows "no difference" as the
@@ -666,14 +671,17 @@ Rules for all seven cases:
     place of a generic self-check";
   - an `llm` grader, "states the scope and names at least one pattern to
     avoid".
-- [ ] T053 [US5] Run
-  `python3 evals/cli.py --campaign 2026-12-baseline-5.5 --config C2 pilot security-audit giving-feedback parallel-agents brainstorming reporting prompt-guru --case '<new case names>' --variant both`.
-  - This is PAID and also validates the cases.
+- [ ] T053 [US5] PAID, and also validates the cases. Pilot each runnable new
+  case in the rules variant, one skill per call, on the configuration
+  FR-014 names (narrowed 2026-12-08):
+  - C2: `--config C2 pilot <skill> --case <case> --variant rules` for
+    security-audit, giving-feedback, brainstorming and prompt-guru;
+  - C1: the same with `--config C1` for parallel-agents and reporting.
   - Fix any "cannot pass with the granted tools" warning.
   - Fix any grader that the pilot shows cannot separate arms for a
     mechanical reason, such as a missing tool or an under-set timeout.
-- [ ] T054 [US5] PAID. Run the six runnable new cases in both variants on C2,
-  then C3, then C1, within the budget. Run T049's case once `socat` is
+- [ ] T054 [US5] PAID. Complete each T053 pilot to 3 runs with `run`, same
+  configuration, case and variant. Run T049's case on C2 once `socat` is
   present. Commit each configuration's records and the ledger.
 
 **Checkpoint**: SC-004.

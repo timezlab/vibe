@@ -224,7 +224,7 @@ def repo(tmp_repo: Path, stub_claude: StubClaude, monkeypatch: pytest.MonkeyPatc
     return tmp_repo
 
 
-def load_aggregate(runs: int) -> dict:
+def load_aggregate(runs: int, *, held_out_only: bool = False) -> dict:
     """The runner's answer for the reporting set: the skill loads exactly when it should."""
     data = {key: copy.deepcopy(value)
             for key, value in json.loads((FIXTURE_DIR / "aggregate-none.json").read_text()).items()
@@ -240,7 +240,7 @@ def load_aggregate(runs: int) -> dict:
             "graders": [{"name": "loads-reporting", "passed": True, "weight": 1,
                          "explanation": "Skill called", "withOnly": False, "scored": True}],
         } for _ in range(runs)]},
-    } for req in request_set()["requests"]]
+    } for req in request_set()["requests"] if req["held_out"] or not held_out_only]
     return data
 
 
@@ -293,6 +293,30 @@ def test_pilot_then_budget_then_load_completes_the_batch(repo: Path, stub_claude
     assert full.aggregates["all"]["all"]["false_load_rate"] == 0.0
     assert full.revisions == pilot.revisions and set(full.revisions) == {"skills", "rules", "request_set"}
     assert full.cost_usd == pytest.approx(18 * 3 * 0.02)
+
+
+def test_held_out_only_completes_the_held_out_part_of_a_full_pilot(
+        repo: Path, stub_claude: StubClaude, capsys: pytest.CaptureFixture[str]) -> None:
+    # The verdict on a description change reads the held-out requests, so only
+    # they need the full run count; the pilot already ran them once.
+    stub_claude.respond({"aggregate": load_aggregate(1)}, {"aggregate": load_aggregate(2, held_out_only=True)})
+    assert load(repo, "load", "reporting", "--runs", "1") == 0
+    [pilot] = load_records(repo)
+    assert cli.main(["--repo-root", str(repo), "--campaign", CAMPAIGN, "budget", "--confirm", "10"]) == 0
+
+    assert load(repo, "load", "reporting", "--held-out-only") == 0
+
+    done = load_records(repo)[-1]
+    assert (done.status, done.held_out_only, done.supersedes, done.runs_per_request) == (
+        "valid", True, pilot.batch_id, 3)
+    assert option(stub_claude.calls[1]["argv"], "--runs") == "2"
+    assert sorted(req.id for req in done.requests) == [f"rp-{i:02d}" for i in sorted(HELD_OUT)]
+    assert {req.n for req in done.requests} == {3}
+    assert done.cost_usd == pytest.approx(18 * 0.02 + len(HELD_OUT) * 2 * 0.02)
+
+    # The held-out batch cannot stand in for the requests it never ran.
+    assert load(repo, "load", "reporting") == 1
+    assert "ran only the held-out requests" in capsys.readouterr().err
 
 
 def test_a_paid_load_refuses_an_uncommitted_request_set(repo: Path, stub_claude: StubClaude,

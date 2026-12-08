@@ -514,10 +514,12 @@ def _plan_load(ctx: Context, args: argparse.Namespace, request_sets: dict[str, s
             if base.revisions != info.for_skill(skill):
                 raise CliError(f"{skill} {config.id} load: the skills, rules or request set changed "
                                f"since {base.batch_id}; start again with `load --runs 1`")
-            if base.held_out_only != args.held_out_only:
-                ran = "only the held-out requests" if base.held_out_only else "every request"
-                raise CliError(f"{skill} {config.id} load: {base.batch_id} ran {ran}; complete it "
-                               "with the same scope, or start again with `load --runs 1`")
+            # A batch over every request holds the held-out ones, so it can be
+            # completed for them alone; the reverse lacks the other requests.
+            if base.held_out_only and not args.held_out_only:
+                raise CliError(f"{skill} {config.id} load: {base.batch_id} ran only the held-out "
+                               "requests; complete it with --held-out-only, or start again with "
+                               "`load --runs 1`")
             needed = args.runs - _runs_done(base.requests, _in_scope(request_set, args.held_out_only))
             if needed <= 0:
                 print(f"{skill} {config.id} load: {base.batch_id} already has {args.runs} runs per request")

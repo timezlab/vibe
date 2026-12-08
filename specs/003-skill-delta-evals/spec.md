@@ -369,14 +369,24 @@ the reporting no-op check).
   that first proposes to edit it, with its before batch recorded first.
   Today these are git-workflow, debugging, and research.
 - **FR-014**: Recorded baselines MUST cover:
-  - the five existing suites on C2, in all four arms; and on C1 and C3, in
-    all four arms, for each skill a Phase 2–3 change will touch, recorded
-    before that change merges (narrowed 2026-12-07: on a Pro subscription
-    the full matrix needs about 20–30 five-hour usage windows; research
-    R14);
-  - load rates for all 16 skills;
-  - the new cases from FR-018, on the same configurations and arms as the
-    existing suites.
+  - the five existing suites on C2, in all four arms;
+  - on C1 and C3, only where the review names a model-specific behavior
+    of a skill that a Phase 2–3 change will touch, in the rules variant
+    (rules, rules+skill), recorded before that change merges. Today that is
+    reporting: the review asks whether it is a no-op on Opus 5.5 (items 1.4,
+    2.8) and requires Sonnet 5.5 at low effort to keep its pass rate when
+    its body is cut (item 2.8);
+  - load rates for all 16 skills on C2 (FR-016);
+  - the new cases from FR-018, in the rules variant, on the configuration
+    the review names for each: C1 for parallel-agents (Opus 5.5 delegates
+    readily) and reporting (the Opus 5.5 no-op question), C2 for the
+    others.
+
+  Narrowed 2026-12-07 (a Pro subscription needed about 20–30 five-hour
+  windows for the full matrix) and again 2026-12-08: one 288-run load pass
+  took 2% or more of a weekly Max 20x quota, and the matrix as first
+  written needed about 8 such passes for load alone. Rules versus no rules
+  (Story 3) is measured once, on C2, on the five existing suites.
 
 **Load testing**
 
@@ -388,7 +398,9 @@ the reporting no-op check).
     created.
 - **FR-016**: A load test MUST record, per skill, per model configuration and
   per language, the should-load rate and the false-load rate over at least 3
-  runs per request. The listing the model sees MUST hold all 16 vibe skills
+  runs per held-out request and at least 1 run per other request (narrowed
+  2026-12-08, FR-014). The verdict on a description change reads the
+  held-out requests; the others are for iterating on the wording. The listing the model sees MUST hold all 16 vibe skills
   and a fixed, recorded set of other skills, and the rule packs MUST be
   present, as in a real session in this repository.
 
@@ -463,10 +475,12 @@ the reporting no-op check).
   graders the skill moves, which the model passes unaided, and which are
   flagged. The test is reading the result, not rerunning it.
 - **SC-003**: All 16 skills have recorded should-load and false-load rates,
-  in English and in Vietnamese, on C1–C3, with the held-out split fixed.
+  in English and in Vietnamese, on C2 (Sonnet 5.5, the model review item 1.2
+  names because it is the one that skips skills), with the held-out split
+  fixed (narrowed 2026-12-08, FR-014).
 - **SC-004**: All seven Story 5 cases exist. Each has at least one grader
-  that separates the bare and rules+skill arms, or a recorded "no difference"
-  finding.
+  that separates the rules and rules+skill arms, or a recorded "no
+  difference" finding.
 - **SC-005**: No invocation spends more than its ceiling, and the full
   initial baseline campaign stays within the total the maintainer confirmed
   after the pilot.

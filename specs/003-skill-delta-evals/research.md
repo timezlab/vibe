@@ -393,6 +393,16 @@ If the account is a subscription rather than per-token billing, these figures
 are API-equivalent. The real limit is then the plan's usage allowance, so the
 campaign should run in stages: C2 first, then C3, then C1.
 
+**Measured 2026-12-08.** The account is a Max 20x subscription. One load
+pass on C2 (288 runs, one per request) cost USD 30.89 API-equivalent,
+about 0.107 a run, and took 2% or more of the weekly quota, a figure that
+includes the orchestrating session. About 85–90% of a load run is the
+cache write of the session's opening prompt (about 20K tokens, of which
+the rules are 9–13K), not the turns: a one-turn run cost 0.088. The load
+matrix above needs about 8 such passes, so FR-014 was narrowed: load on
+C2 only, held-out requests to 3 runs; C1 and C3 only where the review
+names a model-specific behavior.
+
 ## R12. New cases: fixtures and tools
 
 **Decision.**

@@ -99,8 +99,11 @@ sets with the rules appended, under `--ablation none` (research R7).
   [request-set.md](request-set.md) rules 1–4 before anything is built
   (exit 1, naming the rule). A paid load also refuses uncommitted changes to
   any skill, the rules, or a request set in scope (exit 1).
-- `--held-out-only` runs only the held-out requests. A batch is completed
-  only with the scope its pilot used.
+- `--held-out-only` runs only the held-out requests. A pilot over every
+  request can be completed with `--held-out-only`: the new record holds the
+  held-out requests only, at the full run count, and the pilot stays as the
+  one-run record of the others. A held-out-only batch cannot be completed
+  over every request (exit 1).
 - `--dry-run` needs no campaign: it validates, then prints each skill's
   request count and the runner command. With no pilot yet, it shows the
   pilot.
