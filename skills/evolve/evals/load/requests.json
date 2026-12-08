@@ -1,0 +1,149 @@
+{
+  "skill": "evolve",
+  "requests": [
+    {
+      "id": "ev-en-01",
+      "text": "Run /evolve on my approved instincts.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false,
+      "note": "explicit"
+    },
+    {
+      "id": "ev-en-02",
+      "text": "Graduate the approved instincts about database migrations into a shared skill.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true,
+      "note": "explicit"
+    },
+    {
+      "id": "ev-en-03",
+      "text": "Promote my approved lessons on error handling into a rule pack.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false,
+      "note": "explicit"
+    },
+    {
+      "id": "ev-en-04",
+      "text": "The evolved coding-style rule merged yesterday. Retire the instincts it came from.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true,
+      "note": "explicit"
+    },
+    {
+      "id": "ev-en-05",
+      "text": "Use evolve to turn the approved testing instincts into a skill.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false,
+      "note": "explicit"
+    },
+    {
+      "id": "ev-en-06",
+      "text": "We keep relearning the same lessons every session. Can that be improved?",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "implicit: evolve is user-invoked, so no-load (contract rule 6)"
+    },
+    {
+      "id": "ev-en-07",
+      "text": "Review the pending instincts from yesterday's session.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: instinct-review owns this"
+    },
+    {
+      "id": "ev-en-08",
+      "text": "Create a new skill for writing SQL migrations.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: a new skill from scratch, not graduated instincts; shares the word 'skill'"
+    },
+    {
+      "id": "ev-en-09",
+      "text": "How does the learned-context loop in this repo work?",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: explaining owns this; implicit"
+    },
+    {
+      "id": "ev-en-10",
+      "text": "Our codebase has evolved a lot. Update the architecture docs.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: docs-architect owns this; shares the word 'evolved'"
+    },
+    {
+      "id": "ev-vi-01",
+      "text": "Chạy /evolve cho các instinct đã duyệt giúp mình.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false,
+      "note": "explicit"
+    },
+    {
+      "id": "ev-vi-02",
+      "text": "Gom mấy instinct đã approve về git thành một skill dùng chung giúp mình.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true,
+      "note": "explicit"
+    },
+    {
+      "id": "ev-vi-03",
+      "text": "Nâng các bài học đã duyệt về xử lý lỗi thành rule chung cho cả repo.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false,
+      "note": "explicit"
+    },
+    {
+      "id": "ev-vi-04",
+      "text": "Rule mới từ evolve merge rồi, retire mấy instinct gốc đi giúp mình.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true,
+      "note": "explicit"
+    },
+    {
+      "id": "ev-vi-05",
+      "text": "Sao mỗi phiên làm việc agent lại quên hết những gì đã học?",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "implicit: evolve is user-invoked, so no-load (contract rule 6)"
+    },
+    {
+      "id": "ev-vi-06",
+      "text": "Review mấy instinct đang chờ duyệt giúp mình.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: instinct-review owns this"
+    },
+    {
+      "id": "ev-vi-07",
+      "text": "Viết giúp mình một skill mới để soạn release note.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: a new skill from scratch, not graduated instincts"
+    },
+    {
+      "id": "ev-vi-08",
+      "text": "Kiến trúc dự án thay đổi nhiều rồi, cập nhật lại tài liệu giúp mình.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: docs-architect owns this"
+    }
+  ]
+}

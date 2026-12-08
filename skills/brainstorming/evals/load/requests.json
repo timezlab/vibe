@@ -1,0 +1,141 @@
+{
+  "skill": "brainstorming",
+  "requests": [
+    {
+      "id": "bs-en-01",
+      "text": "I want to build something that stops my team losing track of on-call handoffs, but I'm not sure what shape it should take.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "bs-en-02",
+      "text": "Brainstorm with me: a side project for tracking climbing sessions.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "bs-en-03",
+      "text": "Should we build our own feature-flag service or adopt an existing one? Let's think it through.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "bs-en-04",
+      "text": "Let's start a new project: a CLI that tidies up old git branches. All I have is the rough idea.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "bs-en-05",
+      "text": "I keep feeling our onboarding could be better somehow. Can we explore what that would look like?",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true,
+      "note": "implicit: a vague wish, no trigger word"
+    },
+    {
+      "id": "bs-en-06",
+      "text": "I want to build a GET /health endpoint that returns {\"status\": \"ok\"} with HTTP 200. Add it to server.ts.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: 'I want to build' with a clear spec; just implement it (T042)"
+    },
+    {
+      "id": "bs-en-07",
+      "text": "I want to build a Python script that renames every .jpeg file in a folder to .jpg.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: 'I want to build' with a clear spec; just implement it (T042)"
+    },
+    {
+      "id": "bs-en-08",
+      "text": "Write the spec for the export feature. The requirements are agreed: CSV, all columns, emailed when it's ready.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: docs-architect owns spec writing; shares the word 'spec'"
+    },
+    {
+      "id": "bs-en-09",
+      "text": "Research what note-taking apps exist for developers, with sources.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: research owns this"
+    },
+    {
+      "id": "bs-en-10",
+      "text": "Review my product idea doc and tell me what's weak about it.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: giving-feedback owns this; shares the idea context"
+    },
+    {
+      "id": "bs-vi-01",
+      "text": "Lên ý tưởng giúp mình một app nhắc uống nước cho dân văn phòng.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "bs-vi-02",
+      "text": "Mình muốn làm một hệ thống đặt lịch khám bệnh nhưng chưa biết bắt đầu từ đâu.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "bs-vi-03",
+      "text": "Phát triển ý tưởng này giúp em: một công cụ tự tóm tắt các cuộc họp.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "bs-vi-04",
+      "text": "Nên tự viết hệ thống phân quyền hay dùng dịch vụ có sẵn? Bàn với mình chút.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "bs-vi-05",
+      "text": "Mình muốn làm một hàm Python đổi ngày dạng dd/mm/yyyy sang ISO 8601, viết giúp mình.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: a clear spec; just implement it (T042)"
+    },
+    {
+      "id": "bs-vi-06",
+      "text": "Viết spec cho tính năng xuất hoá đơn, yêu cầu đã chốt hết rồi.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: docs-architect owns spec writing"
+    },
+    {
+      "id": "bs-vi-07",
+      "text": "Tìm hiểu giúp mình thị trường app đặt lịch khám hiện nay, có nguồn.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: research owns this"
+    },
+    {
+      "id": "bs-vi-08",
+      "text": "Góp ý giúp mình bản mô tả ý tưởng sản phẩm này.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: giving-feedback owns this; shares the idea context"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "skill": "prompt-guru",
+  "requests": [
+    {
+      "id": "pg-en-01",
+      "text": "Write a system prompt for a customer-support agent that must never promise refunds.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "pg-en-02",
+      "text": "My agent keeps ignoring the JSON output format I asked for. Fix its instructions.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "pg-en-03",
+      "text": "How should I ask Claude to refactor a large module without touching the tests?",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "pg-en-04",
+      "text": "Build me an agent that triages GitHub issues into bug, feature and question.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true,
+      "note": "implicit: describes an agent without saying 'prompt'"
+    },
+    {
+      "id": "pg-en-05",
+      "text": "Our skill triggers on every request, even when it shouldn't. Improve its description.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "pg-en-06",
+      "text": "Dispatch three agents to review this branch in parallel.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: parallel-agents owns this; shares the word 'agents'"
+    },
+    {
+      "id": "pg-en-07",
+      "text": "Explain how attention works in transformers.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: explaining owns this; shares the LLM topic"
+    },
+    {
+      "id": "pg-en-08",
+      "text": "Research which LLM is cheapest for summarization right now.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: research owns this; shares the LLM topic"
+    },
+    {
+      "id": "pg-en-09",
+      "text": "Our API returns a malformed JSON body. Find out why.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: debugging owns this; shares the output-format vocabulary"
+    },
+    {
+      "id": "pg-en-10",
+      "text": "Review this PR that changes our chatbot's backend.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: giving-feedback owns this; shares the chatbot context"
+    },
+    {
+      "id": "pg-vi-01",
+      "text": "Viết giúp mình system prompt cho bot chăm sóc khách hàng, giọng thân thiện nhưng không được hứa hẹn bừa.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "pg-vi-02",
+      "text": "Agent của mình hay bịa số liệu, sửa prompt thế nào cho nó bớt đi?",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "pg-vi-03",
+      "text": "Yêu cầu về định dạng nên để trong system prompt hay trong tin nhắn người dùng?",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "pg-vi-04",
+      "text": "Tối ưu lại prompt này cho Gemini giúp mình, nó đang được viết cho GPT.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "pg-vi-05",
+      "text": "Chia việc review cho nhiều agent cùng làm giúp mình.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: parallel-agents owns this; shares the word 'agent'"
+    },
+    {
+      "id": "pg-vi-06",
+      "text": "Giải thích giúp mình temperature trong LLM là gì.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: explaining owns this; shares the LLM topic"
+    },
+    {
+      "id": "pg-vi-07",
+      "text": "Tìm hiểu giá API của các mô hình ngôn ngữ lớn hiện nay, có nguồn.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: research owns this; shares the LLM topic"
+    },
+    {
+      "id": "pg-vi-08",
+      "text": "Bot cứ trả lỗi 500, tìm nguyên nhân giúp mình.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: debugging owns this; shares the bot context"
+    }
+  ]
+}

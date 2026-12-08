@@ -538,7 +538,7 @@ with rates split by `en`/`vi` and by all/held-out (spec Story 4).
   `skills/{git-workflow,parallel-agents,research,docs-architect}/evals/load/requests.json`.
   Same rules. Include the small-comparison request that should not trigger
   parallel-agents fan-out but may load research.
-- [ ] T042 [P] [US4] Write request sets for the meta skills:
+- [X] T042 [P] [US4] Write request sets for the meta skills:
   `skills/{brainstorming,prompt-guru,evolve,instinct-review}/evals/load/requests.json`.
   Same rules.
   - For `evolve` and `instinct-review`, only explicit requests (`/evolve`,
