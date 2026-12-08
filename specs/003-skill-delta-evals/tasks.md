@@ -385,7 +385,7 @@ per (case, arm) and flagged graders first (spec Story 1; SC-002).
     docs-architect and reporting cases moved from `focus: trace` to the
     file they ask for, and were piloted again. No "cannot pass with the
     granted tools" warning was printed.
-- [ ] T027 [US1] **GATE (maintainer)**. Read the T026 estimates, extrapolate
+- [X] T027 [US1] **GATE (maintainer)**. Read the T026 estimates, extrapolate
   for the C2 baselines (FR-014 narrowed C1 and C3 to the skills Phase 2–3
   changes), then run
   `python3 evals/cli.py --campaign 2026-12-baseline-5.5 budget --confirm <usd>`.
