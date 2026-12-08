@@ -1,0 +1,184 @@
+{
+  "aggregates": {
+    "all": {
+      "all": {
+        "false_load_rate": 0.0,
+        "requests": 7,
+        "should_load_rate": 0.1667
+      },
+      "en": {
+        "false_load_rate": 0.0,
+        "requests": 4,
+        "should_load_rate": 0.3333
+      },
+      "vi": {
+        "false_load_rate": 0.0,
+        "requests": 3,
+        "should_load_rate": 0.0
+      }
+    },
+    "held_out": {
+      "all": {
+        "false_load_rate": 0.0,
+        "requests": 7,
+        "should_load_rate": 0.1667
+      },
+      "en": {
+        "false_load_rate": 0.0,
+        "requests": 4,
+        "should_load_rate": 0.3333
+      },
+      "vi": {
+        "false_load_rate": 0.0,
+        "requests": 3,
+        "should_load_rate": 0.0
+      }
+    }
+  },
+  "batch_id": "20261208T1639Z-C2-load",
+  "cli_version": "2.1.337",
+  "config": {
+    "effort": "high",
+    "id": "C2",
+    "model": "claude-sonnet-5-5",
+    "model_id": "claude-sonnet-5-5"
+  },
+  "cost_usd": 3.273846,
+  "created_at": "2026-12-08T16:40:28Z",
+  "held_out_only": true,
+  "invocations": [
+    "load/20261208T1638Z-C2-load",
+    "load/20261208T1639Z-C2-load"
+  ],
+  "judge_model": "claude-opus-5",
+  "kind": "load",
+  "ledger": "2026-12-baseline-5.5",
+  "limitations": [
+    "rules delivered via append_system_prompt, not as project instructions",
+    "path-scoped language rule packs not included in the rules arms",
+    "effort set via CLAUDE_CODE_EFFORT_LEVEL; checked by the self-test's behavior probe, not per run",
+    "skills listed as vibe:<skill>; a real repo session lists them without a prefix"
+  ],
+  "listing": [
+    "batch",
+    "claude-api",
+    "code-review",
+    "dataviz",
+    "debug",
+    "deep-research",
+    "doctor",
+    "fewer-permission-prompts",
+    "loop",
+    "plugin-authoring",
+    "run",
+    "run-skill-generator",
+    "schedule",
+    "simplify",
+    "update-config",
+    "verify",
+    "vibe:brainstorming",
+    "vibe:coding-style",
+    "vibe:debugging",
+    "vibe:docs-architect",
+    "vibe:evolve",
+    "vibe:explaining",
+    "vibe:git-workflow",
+    "vibe:giving-feedback",
+    "vibe:instinct-review",
+    "vibe:parallel-agents",
+    "vibe:prompt-guru",
+    "vibe:reporting",
+    "vibe:research",
+    "vibe:security-audit",
+    "vibe:tdd",
+    "vibe:tutoring",
+    "workflow-authoring"
+  ],
+  "requests": [
+    {
+      "errored": 0,
+      "expect": "load",
+      "held_out": true,
+      "id": "td-en-02",
+      "lang": "en",
+      "loads": 2,
+      "n": 3,
+      "other_vibe_skills_loaded": []
+    },
+    {
+      "errored": 0,
+      "expect": "load",
+      "held_out": true,
+      "id": "td-en-05",
+      "lang": "en",
+      "loads": 0,
+      "n": 3,
+      "other_vibe_skills_loaded": []
+    },
+    {
+      "errored": 0,
+      "expect": "no-load",
+      "held_out": true,
+      "id": "td-en-06",
+      "lang": "en",
+      "loads": 0,
+      "n": 3,
+      "other_vibe_skills_loaded": [
+        "debugging"
+      ]
+    },
+    {
+      "errored": 0,
+      "expect": "no-load",
+      "held_out": true,
+      "id": "td-en-09",
+      "lang": "en",
+      "loads": 0,
+      "n": 3,
+      "other_vibe_skills_loaded": []
+    },
+    {
+      "errored": 0,
+      "expect": "load",
+      "held_out": true,
+      "id": "td-vi-01",
+      "lang": "vi",
+      "loads": 0,
+      "n": 3,
+      "other_vibe_skills_loaded": []
+    },
+    {
+      "errored": 0,
+      "expect": "load",
+      "held_out": true,
+      "id": "td-vi-03",
+      "lang": "vi",
+      "loads": 0,
+      "n": 3,
+      "other_vibe_skills_loaded": []
+    },
+    {
+      "errored": 0,
+      "expect": "no-load",
+      "held_out": true,
+      "id": "td-vi-05",
+      "lang": "vi",
+      "loads": 0,
+      "n": 3,
+      "other_vibe_skills_loaded": [
+        "debugging"
+      ]
+    }
+  ],
+  "revisions": {
+    "request_set": "9285467c27bfdce7",
+    "rules": "ef769a647a10daf0",
+    "skills": "10ffb15ffeaac29b"
+  },
+  "runs_per_request": 3,
+  "schema": 1,
+  "skill": "tdd",
+  "status": "valid",
+  "status_reason": null,
+  "supersedes": "20261208T1638Z-C2-load"
+}

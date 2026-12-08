@@ -1,5 +1,5 @@
 {
-  "confirmed_budget_usd": 225.0,
+  "confirmed_budget_usd": 240.0,
   "id": "2026-12-baseline-5.5",
   "invocations": [
     {
@@ -928,6 +928,72 @@
       "skill": "reporting",
       "status": "valid",
       "variant": "rules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 2.001138,
+      "id": "load/20261208T1638Z-C2-load",
+      "load": [
+        "tdd"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.272708,
+      "id": "load/20261208T1639Z-C2-load",
+      "load": [
+        "tdd"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.945086,
+      "id": "load/20261208T1641Z-C2-load",
+      "load": [
+        "coding-style"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.40038,
+      "id": "load/20261208T1643Z-C2-load",
+      "load": [
+        "coding-style"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.816466,
+      "id": "load/20261208T1645Z-C2-load",
+      "load": [
+        "parallel-agents"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.274636,
+      "id": "load/20261208T1647Z-C2-load",
+      "load": [
+        "parallel-agents"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
     }
   ],
   "per_invocation_ceiling_usd": 25.0,
@@ -940,5 +1006,5 @@
     },
     "passed": true
   },
-  "spent_usd": 222.277521
+  "spent_usd": 231.987935
 }
