@@ -775,6 +775,123 @@
       "skill": "giving-feedback",
       "status": "partial",
       "variant": "rules"
+    },
+    {
+      "config": "C1",
+      "cost_usd": 0.32366,
+      "id": "parallel-agents/20261208T1515Z-C1-rules",
+      "runs": 1,
+      "skill": "parallel-agents",
+      "status": "partial",
+      "variant": "rules"
+    },
+    {
+      "config": "C1",
+      "cost_usd": 0.478762,
+      "id": "reporting/20261208T1516Z-C1-rules",
+      "runs": 1,
+      "skill": "reporting",
+      "status": "partial",
+      "variant": "rules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.546926,
+      "id": "security-audit/20261208T1517Z-C2-rules",
+      "runs": 2,
+      "skill": "security-audit",
+      "status": "valid",
+      "variant": "rules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 2.656585,
+      "id": "giving-feedback/20261208T1517Z-C2-rules",
+      "runs": 2,
+      "skill": "giving-feedback",
+      "status": "valid",
+      "variant": "rules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 0.871727,
+      "id": "brainstorming/20261208T1519Z-C2-rules",
+      "runs": 2,
+      "skill": "brainstorming",
+      "status": "valid",
+      "variant": "rules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.575194,
+      "id": "prompt-guru/20261208T1520Z-C2-rules",
+      "runs": 2,
+      "skill": "prompt-guru",
+      "status": "valid",
+      "variant": "rules"
+    },
+    {
+      "config": "C1",
+      "cost_usd": 0.735193,
+      "id": "parallel-agents/20261208T1522Z-C1-rules",
+      "runs": 2,
+      "skill": "parallel-agents",
+      "status": "valid",
+      "variant": "rules"
+    },
+    {
+      "config": "C1",
+      "cost_usd": 0.998952,
+      "id": "reporting/20261208T1522Z-C1-rules",
+      "runs": 2,
+      "skill": "reporting",
+      "status": "valid",
+      "variant": "rules"
+    },
+    {
+      "config": "C3",
+      "cost_usd": 0.0,
+      "id": "reporting/20261208T1523Z-C3-rules",
+      "runs": 1,
+      "skill": "reporting",
+      "status": "failed",
+      "variant": "rules"
+    },
+    {
+      "config": "C3",
+      "cost_usd": 2.462637,
+      "id": "reporting/20261208T1524Z-C3-rules",
+      "runs": 1,
+      "skill": "reporting",
+      "status": "partial",
+      "variant": "rules"
+    },
+    {
+      "config": "C3",
+      "cost_usd": 4.754213,
+      "id": "reporting/20261208T1525Z-C3-rules",
+      "runs": 2,
+      "skill": "reporting",
+      "status": "valid",
+      "variant": "rules"
+    },
+    {
+      "config": "C1",
+      "cost_usd": 3.25788,
+      "id": "reporting/20261208T1527Z-C1-rules",
+      "runs": 1,
+      "skill": "reporting",
+      "status": "partial",
+      "variant": "rules"
+    },
+    {
+      "config": "C1",
+      "cost_usd": 6.378749,
+      "id": "reporting/20261208T1529Z-C1-rules",
+      "runs": 2,
+      "skill": "reporting",
+      "status": "valid",
+      "variant": "rules"
     }
   ],
   "per_invocation_ceiling_usd": 25.0,
@@ -787,5 +904,5 @@
     },
     "passed": true
   },
-  "spent_usd": 180.956381
+  "spent_usd": 206.996859
 }

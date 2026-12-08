@@ -400,10 +400,12 @@ per (case, arm) and flagged graders first (spec Story 1; SC-002).
   - Note the result in the commit body.
   - Commit the `skills/*/evals/results/*-C2-rules.json` records and the
     ledger.
-- [ ] T029 [US1] PAID. Before the reporting change of review item 2.8
+- [X] T029 [US1] PAID. Before the reporting change of review item 2.8
   merges, run reporting in the rules variant on C1, then on C3 (FR-014,
   narrowed 2026-12-08): `--config C1 pilot reporting --variant rules`, then
-  `--config C1 run reporting --variant rules`; the same for C3. Commit each
+  `--config C1 run reporting --variant rules`; the same for C3, each with
+  `--case '*-u*'`, which selects the two existing cases and not the T051
+  case (the runner's glob has no `[...]` classes). Commit each
   configuration separately. Another skill joins only if the review names a
   model-specific behavior for it.
 
@@ -671,7 +673,7 @@ Rules for all seven cases:
     place of a generic self-check";
   - an `llm` grader, "states the scope and names at least one pattern to
     avoid".
-- [ ] T053 [US5] PAID, and also validates the cases. Pilot each runnable new
+- [X] T053 [US5] PAID, and also validates the cases. Pilot each runnable new
   case in the rules variant, one skill per call, on the configuration
   FR-014 names (narrowed 2026-12-08):
   - C2: `--config C2 --case <case> pilot <skill> --variant rules` for
@@ -682,7 +684,8 @@ Rules for all seven cases:
     mechanical reason, such as a missing tool or an under-set timeout.
 - [ ] T054 [US5] PAID. Complete each T053 pilot to 3 runs with `run`, same
   configuration, case and variant. Run T049's case on C2 once `socat` is
-  present. Commit each configuration's records and the ledger.
+  present. Commit each configuration's records and the ledger. (Six runnable
+  cases done 2026-12-08; open only for T049's case.)
 
 **Checkpoint**: SC-004.
 
