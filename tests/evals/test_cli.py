@@ -270,6 +270,59 @@ def test_report_lists_flagged_graders_first(repo: Path, stub_claude: StubClaude,
     assert "C2" in out and "valid" in out
 
 
+def bare_trace(data: dict) -> dict:
+    """A norules aggregate whose bare arm read 5,200 fewer tokens: the rules' size (research R14)."""
+    for case in data["cases"]:
+        for bare_run in case["arms"]["without"]:
+            bare_run["tracePath"] = "trace-bare.jsonl"
+    return data
+
+
+def report_line(out: str, case_grader: str) -> str:
+    return next(line for line in out.splitlines() if case_grader in line)
+
+
+def test_report_with_both_variants_prints_three_deltas_and_the_rules_token_cost(
+        repo: Path, stub_claude: StubClaude, capsys: pytest.CaptureFixture[str]) -> None:
+    # --variant both runs norules first, then rules.
+    stub_claude.respond({"aggregate": bare_trace(aggregate(slice(0, 1)))}, {"aggregate": aggregate(slice(0, 1))},
+                        {"aggregate": bare_trace(aggregate(slice(1, 3)))}, {"aggregate": aggregate(slice(1, 3))})
+    assert main(repo, "--config", "C2", "pilot", "reporting", "--variant", "both") == 0
+    assert main(repo, "budget", "--confirm", "10") == 0
+    assert main(repo, "--config", "C2", "run", "reporting", "--variant", "both") == 0
+    capsys.readouterr()
+
+    assert cli.main(["--repo-root", str(repo), "report", "reporting"]) == 0
+
+    out = capsys.readouterr().out
+    line = report_line(out, f"{CASE_A}/g1")
+    # The fixture's g1 passes only in the runner's "with" arm.
+    for arm in ("bare 0/3", "skill 3/3", "rules 0/3", "rules+skill 3/3"):
+        assert arm in line
+    for delta in ("rules_over_bare: no change", "skill_over_rules: changed up", "skill_over_bare: changed up"):
+        assert delta in line
+    assert "—" not in out
+    # input 12 + cache_read 20,000 + cache_write 6,000 in the rules arm, 800 in the bare arm.
+    assert f"rules token cost per run: {CASE_A} +5200, {CASE_B} +5200" in out
+
+
+def test_report_with_one_variant_marks_the_missing_deltas(repo: Path, stub_claude: StubClaude,
+                                                          capsys: pytest.CaptureFixture[str]) -> None:
+    stub_claude.respond({"aggregate": aggregate(slice(0, 1))}, {"aggregate": aggregate(slice(1, 3))})
+    assert pilot(repo) == 0
+    assert main(repo, "budget", "--confirm", "10") == 0
+    assert run(repo) == 0
+    capsys.readouterr()
+
+    assert cli.main(["--repo-root", str(repo), "report", "reporting"]) == 0
+
+    out = capsys.readouterr().out
+    line = report_line(out, f"{CASE_A}/g1")
+    assert "rules_over_bare: —" in line and "skill_over_bare: —" in line
+    assert "skill_over_rules: changed up" in line
+    assert "rules token cost per run: —" in out
+
+
 def test_report_without_a_valid_batch_says_so(repo: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert cli.main(["--repo-root", str(repo), "report", "reporting"]) == 0
 
