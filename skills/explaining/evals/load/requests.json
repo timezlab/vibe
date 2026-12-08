@@ -1,0 +1,142 @@
+{
+  "skill": "explaining",
+  "requests": [
+    {
+      "id": "ex-en-01",
+      "text": "What's the difference between a Docker volume and a bind mount? I keep mixing them up when I write compose files.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "ex-en-02",
+      "text": "Why does git rebase rewrite commit hashes when merge doesn't?",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "ex-en-03",
+      "text": "Write the Getting started section of our README: clone the repo, install dependencies with uv, run the tests. The readers are new contributors.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "ex-en-04",
+      "text": "My manager asked why we picked Postgres over MongoDB for the orders service. Help me put the reasoning into words she'll follow; she isn't an engineer.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true,
+      "note": "implicit: no trigger word"
+    },
+    {
+      "id": "ex-en-05",
+      "text": "How do I rotate the TLS certificate on an nginx server without dropping connections? Step by step, please.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "ex-en-06",
+      "text": "Teach me how Raft leader election works, but don't just tell me. Ask me questions so I work it out myself.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: tutoring owns this"
+    },
+    {
+      "id": "ex-en-07",
+      "text": "Write a status update for the team: the migration finished, two tables still need a backfill, and I'm out tomorrow.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: reporting owns this"
+    },
+    {
+      "id": "ex-en-08",
+      "text": "Review this paragraph I wrote for our wiki and tell me what's wrong with it: 'A mutex is a semaphore with a count of one, so the two are interchangeable.'",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: giving-feedback owns this"
+    },
+    {
+      "id": "ex-en-09",
+      "text": "Our nightly job started failing with 'connection reset by peer' after Tuesday's deploy. Find out why.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: debugging owns this"
+    },
+    {
+      "id": "ex-en-10",
+      "text": "I want to build a tool that explains code changes to people who don't code. Where should I start?",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: brainstorming owns this; shares the word 'explains'"
+    },
+    {
+      "id": "ex-vi-01",
+      "text": "Giải thích giúp mình `git reset --soft` với `--hard` khác nhau chỗ nào, mình sợ lỡ tay mất code.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "ex-vi-02",
+      "text": "Sao thêm index lại làm câu INSERT chậm đi vậy anh? Em cứ tưởng index chỉ có lợi thôi.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "ex-vi-03",
+      "text": "Viết hướng dẫn từng bước để đội vận hành khôi phục database từ bản backup đêm qua, mấy bạn ấy không rành Postgres lắm.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "ex-vi-04",
+      "text": "Sếp hỏi sao mình chọn Redis làm hàng đợi mà không dùng RabbitMQ. Mình phải trả lời thế nào để sếp, vốn không làm kỹ thuật, nghe là hiểu?",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true,
+      "note": "implicit: no trigger word"
+    },
+    {
+      "id": "ex-vi-05",
+      "text": "Đừng giải thích hết, gợi ý thôi: bài two-sum này mình nên nghĩ theo hướng nào?",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: tutoring owns this; shares the word 'giải thích'"
+    },
+    {
+      "id": "ex-vi-06",
+      "text": "Viết giúp tin nhắn cập nhật cho kênh #ops: đã chuyển xong 3 trên 5 service sang cluster mới, 2 cái còn lại mai làm tiếp.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: reporting owns this"
+    },
+    {
+      "id": "ex-vi-07",
+      "text": "Góp ý giúp mình thiết kế API này trước khi gửi team: dùng POST /users/{id}/delete để xoá user.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: giving-feedback owns this"
+    },
+    {
+      "id": "ex-vi-08",
+      "text": "Test này cứ lúc pass lúc fail, tìm nguyên nhân giúp mình với.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: debugging owns this"
+    }
+  ]
+}

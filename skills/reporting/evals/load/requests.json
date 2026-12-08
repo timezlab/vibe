@@ -1,0 +1,141 @@
+{
+  "skill": "reporting",
+  "requests": [
+    {
+      "id": "rp-en-01",
+      "text": "Write the status update for my manager: the payments migration is 80% done, the refunds endpoint is blocked on the bank's sandbox, and I need her decision on whether we cut over on Friday.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "rp-en-02",
+      "text": "I'm on leave from tomorrow. Write a handoff note for Sam about the search reindex job I've been babysitting.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "rp-en-03",
+      "text": "Draft the update for #incidents: checkout errors spiked at 14:05, we rolled back at 14:20, the error rate is back to normal, and the root cause is still unknown.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "rp-en-04",
+      "text": "My notes from today: fixed the flaky login test, started the CSV export, waiting on design for the settings page. Turn this into something I can post in standup.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true,
+      "note": "implicit: no trigger word"
+    },
+    {
+      "id": "rp-en-05",
+      "text": "Let's do a postmortem on last week's release, which slipped by three days.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "rp-en-06",
+      "text": "Explain how our deploy pipeline works, from merge to production.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: explaining owns this"
+    },
+    {
+      "id": "rp-en-07",
+      "text": "Review Priya's incident write-up before she sends it and tell her what's missing.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: giving-feedback owns this; shares the incident context"
+    },
+    {
+      "id": "rp-en-08",
+      "text": "The report generation job has produced empty PDFs since this morning. What's causing it?",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: debugging owns this; shares the word 'report'"
+    },
+    {
+      "id": "rp-en-09",
+      "text": "Build me a dashboard that shows weekly ticket counts per team.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: shares 'reporting' vocabulary; a build task, no skill"
+    },
+    {
+      "id": "rp-en-10",
+      "text": "Write the commit message for these changes and push them.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: git-workflow owns this; shares the summarizing"
+    },
+    {
+      "id": "rp-vi-01",
+      "text": "Viết giúp mình báo cáo tiến độ tuần này gửi chị PM: xong module đăng nhập, module thanh toán trễ 2 ngày vì đang chờ API bên đối tác.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "rp-vi-02",
+      "text": "Mai mình nghỉ phép, viết giúp note bàn giao cho Tuấn phần cron job đồng bộ đơn hàng nhé.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "rp-vi-03",
+      "text": "Sự cố sáng nay: API trả 502 từ 9h10 đến 9h40, đã restart pod, chưa rõ nguyên nhân. Soạn tin cập nhật gửi các team nội bộ giúp mình.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "rp-vi-04",
+      "text": "Xong việc rồi, tóm tắt lại những gì đã làm trong phiên này giúp mình.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "rp-vi-05",
+      "text": "Giải thích giúp mình OOMKilled nghĩa là gì và vì sao pod hay bị như vậy.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: explaining owns this"
+    },
+    {
+      "id": "rp-vi-06",
+      "text": "Xem hộ mình bản báo cáo sự cố này đã ổn chưa trước khi gửi sếp.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: giving-feedback owns this; shares the word 'báo cáo'"
+    },
+    {
+      "id": "rp-vi-07",
+      "text": "Sao báo cáo doanh thu tháng này lệch 2 triệu so với số bên kế toán? Tìm nguyên nhân giúp mình.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: debugging owns this; shares the word 'báo cáo'"
+    },
+    {
+      "id": "rp-vi-08",
+      "text": "Mình muốn làm một con bot tự gửi báo cáo hằng ngày lên Slack, nên bắt đầu từ đâu?",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: brainstorming owns this; shares the word 'báo cáo'"
+    }
+  ]
+}

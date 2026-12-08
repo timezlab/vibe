@@ -1,0 +1,141 @@
+{
+  "skill": "giving-feedback",
+  "requests": [
+    {
+      "id": "gf-en-01",
+      "text": "Can you review this migration plan before I run it tonight? Step 1: drop the old index. Step 2: add the new column with a default. Step 3: backfill every row in one transaction.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "gf-en-02",
+      "text": "What do you think of my design? Each microservice gets its own database, and they sync through nightly CSV exports.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "gf-en-03",
+      "text": "Just confirm this is fine so I can merge: I changed the retry loop to retry forever with no backoff.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "gf-en-04",
+      "text": "My teammate wrote an ADR choosing GraphQL for the internal admin tool, and I have to comment on it by end of day.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true,
+      "note": "implicit: no trigger word"
+    },
+    {
+      "id": "gf-en-05",
+      "text": "Here's the intro to my blog post: 'On March 3 our service went down for four hours because of a bad config push.' Any feedback before I publish?",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "gf-en-06",
+      "text": "Check this diff for SQL injection and other security holes before we ship.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: security-audit owns this; shares the word 'check'"
+    },
+    {
+      "id": "gf-en-07",
+      "text": "Set up eslint and prettier for this repo and fix the lint errors.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: coding-style owns this"
+    },
+    {
+      "id": "gf-en-08",
+      "text": "Teach me how to write better code review comments; quiz me on a few examples.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: tutoring owns this; shares the word 'review'"
+    },
+    {
+      "id": "gf-en-09",
+      "text": "Explain what this PR changes so I can present it at the demo.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: explaining owns this; shares the PR context"
+    },
+    {
+      "id": "gf-en-10",
+      "text": "Write up the notes from the design review meeting as a status update for the team.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: reporting owns this; shares the word 'review'"
+    },
+    {
+      "id": "gf-vi-01",
+      "text": "Review giúp mình cái PR đổi cơ chế cache này với, mai merge rồi.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "gf-vi-02",
+      "text": "Góp ý giúp em kế hoạch chuyển dữ liệu: tắt hệ thống cũ lúc 22h, chạy script chuyển dữ liệu, sáng hôm sau bật hệ thống mới.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "gf-vi-03",
+      "text": "Anh xem hộ em thiết kế bảng này có vấn đề gì không: bảng orders lưu luôn tên và địa chỉ của khách hàng.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "gf-vi-04",
+      "text": "Xác nhận giúp mình cấu hình này ổn để deploy luôn nhé: replicas: 1, không có health check.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "gf-vi-05",
+      "text": "Quét bảo mật giúp mình mấy package npm mới thêm vào, xem có cái nào độc không.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: security-audit owns this"
+    },
+    {
+      "id": "gf-vi-06",
+      "text": "Chuẩn hoá code trong thư mục này theo coding convention của team giúp mình.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: coding-style owns this"
+    },
+    {
+      "id": "gf-vi-07",
+      "text": "Sao sếp review lại bảo hàm này có race condition? Giải thích cho mình hiểu với.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: explaining owns this; shares the word 'review'"
+    },
+    {
+      "id": "gf-vi-08",
+      "text": "Viết giúp mình tin nhắn bàn giao phần review PR còn dang dở cho Lan.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: reporting owns this; shares the word 'review'"
+    }
+  ]
+}

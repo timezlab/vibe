@@ -520,7 +520,7 @@ with rates split by `en`/`vi` and by all/held-out (spec Story 4).
   and the `load` subcommand in `evals/cli.py`, so that T037 passes. `load`
   follows the same pilot, budget and ceiling rules as `run`, with `-j 8` as
   its default.
-- [ ] T039 [P] [US4] Write request sets for the communication skills:
+- [X] T039 [P] [US4] Write request sets for the communication skills:
   `skills/{explaining,tutoring,reporting,giving-feedback}/evals/load/requests.json`.
   - Follow [contracts/request-set.md](contracts/request-set.md).
   - Each set's near-miss negatives point at the sibling that should win.

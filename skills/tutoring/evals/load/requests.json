@@ -1,0 +1,141 @@
+{
+  "skill": "tutoring",
+  "requests": [
+    {
+      "id": "tu-en-01",
+      "text": "I'm preparing for a system design interview. Quiz me on caching strategies and tell me where my answers fall short.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "tu-en-02",
+      "text": "Don't give me the answer. I want to figure out why my recursive Fibonacci is so slow; just point me in the right direction.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "tu-en-03",
+      "text": "Am I right that a hash map lookup is always O(1)?",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "tu-en-04",
+      "text": "I keep copying async/await code without really getting it. Help me actually understand it, one piece at a time.",
+      "lang": "en",
+      "expect": "load",
+      "held_out": true,
+      "note": "implicit: no trigger word"
+    },
+    {
+      "id": "tu-en-05",
+      "text": "My merge-intervals solution fails on one test case. Can you give me a hint rather than the fix?",
+      "lang": "en",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "tu-en-06",
+      "text": "Explain the CAP theorem in two paragraphs for our onboarding doc.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: explaining owns this"
+    },
+    {
+      "id": "tu-en-07",
+      "text": "Just give me the regex that matches ISO 8601 dates. I don't need a lesson.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: wants the answer, not to learn; no skill needed"
+    },
+    {
+      "id": "tu-en-08",
+      "text": "Review my LRU cache solution and tell me whether it's ready to submit.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: giving-feedback owns this"
+    },
+    {
+      "id": "tu-en-09",
+      "text": "A junior colleague keeps asking me how our deploys work. Write the explanation once so I can send it to her.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: explaining owns this; shares the teaching context"
+    },
+    {
+      "id": "tu-en-10",
+      "text": "I want to build an app that teaches kids fractions. Help me shape the idea.",
+      "lang": "en",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: brainstorming owns this; shares the word 'teaches'"
+    },
+    {
+      "id": "tu-vi-01",
+      "text": "Dạy mình về con trỏ trong C với, đọc mãi mà mình vẫn thấy mơ hồ.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "tu-vi-02",
+      "text": "Mình hiểu là biến khai báo bằng `let` trong JavaScript thì không bị hoist, đúng không?",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "tu-vi-03",
+      "text": "Tuần sau em thi môn cấu trúc dữ liệu, anh kiểm tra em phần cây nhị phân được không ạ?",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": false
+    },
+    {
+      "id": "tu-vi-04",
+      "text": "Gợi ý thôi nhé, đừng giải hộ: bài đảo ngược danh sách liên kết em bị kẹt ở chỗ giữ con trỏ next.",
+      "lang": "vi",
+      "expect": "load",
+      "held_out": true
+    },
+    {
+      "id": "tu-vi-05",
+      "text": "Giải thích ngắn gọn luồng authorization code của OAuth2 để mình dán vào tài liệu dự án.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: explaining owns this"
+    },
+    {
+      "id": "tu-vi-06",
+      "text": "Nhận xét giúp em bài tập lớn này trước khi nộp, em sợ bị trừ điểm phần trình bày.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": true,
+      "note": "near-miss: giving-feedback owns this"
+    },
+    {
+      "id": "tu-vi-07",
+      "text": "Tóm tắt buổi học hôm nay thành ghi chú gửi cả lớp giúp mình: đã học xong chương 3, tuần sau kiểm tra.",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: reporting owns this; shares the classroom context"
+    },
+    {
+      "id": "tu-vi-08",
+      "text": "Cho mình đáp án luôn: quicksort trong trường hợp xấu nhất có độ phức tạp bao nhiêu?",
+      "lang": "vi",
+      "expect": "no-load",
+      "held_out": false,
+      "note": "near-miss: wants the answer, not to learn; no skill needed"
+    }
+  ]
+}
