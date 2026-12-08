@@ -558,7 +558,7 @@ with rates split by `en`/`vi` and by all/held-out (spec Story 4).
   C1. If it does not, stop at a **GATE**: the maintainer either raises the
   budget or limits the scope, for example to `--held-out-only` on C1, and
   the choice is recorded in the ledger.
-- [ ] T045 [US4] PAID. Run `--config C2 load <skill> --held-out-only` for each
+- [X] T045 [US4] PAID. Run `--config C2 load <skill> --held-out-only` for each
   skill, one skill per call, to complete the T044 pilot's held-out requests
   to 3 runs. Commit the `skills/*/evals/load/results/*.json` records and the
   ledger.

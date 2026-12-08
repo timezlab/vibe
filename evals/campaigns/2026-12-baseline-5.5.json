@@ -1,5 +1,5 @@
 {
-  "confirmed_budget_usd": 160.0,
+  "confirmed_budget_usd": 220.0,
   "id": "2026-12-baseline-5.5",
   "invocations": [
     {
@@ -545,6 +545,236 @@
       "runs": 1,
       "status": "partial",
       "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 0.320759,
+      "id": "security-audit/20261208T1453Z-C2-rules",
+      "runs": 1,
+      "skill": "security-audit",
+      "status": "partial",
+      "variant": "rules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 0.330545,
+      "id": "giving-feedback/20261208T1454Z-C2-rules",
+      "runs": 1,
+      "skill": "giving-feedback",
+      "status": "partial",
+      "variant": "rules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 0.499782,
+      "id": "brainstorming/20261208T1455Z-C2-rules",
+      "runs": 1,
+      "skill": "brainstorming",
+      "status": "partial",
+      "variant": "rules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 0.732374,
+      "id": "prompt-guru/20261208T1457Z-C2-rules",
+      "runs": 1,
+      "skill": "prompt-guru",
+      "status": "partial",
+      "variant": "rules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.431288,
+      "id": "load/20261208T1457Z-C2-load",
+      "load": [
+        "brainstorming"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.458248,
+      "id": "load/20261208T1458Z-C2-load",
+      "load": [
+        "coding-style"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.431006,
+      "id": "load/20261208T1459Z-C2-load",
+      "load": [
+        "debugging"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.508843,
+      "id": "load/20261208T1500Z-C2-load",
+      "load": [
+        "docs-architect"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.347684,
+      "id": "load/20261208T1500Z-C2-load",
+      "load": [
+        "evolve"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.35329,
+      "id": "load/20261208T1501Z-C2-load",
+      "load": [
+        "explaining"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.491124,
+      "id": "load/20261208T1502Z-C2-load",
+      "load": [
+        "git-workflow"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.376187,
+      "id": "load/20261208T1502Z-C2-load",
+      "load": [
+        "giving-feedback"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.33078,
+      "id": "load/20261208T1503Z-C2-load",
+      "load": [
+        "instinct-review"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.283038,
+      "id": "load/20261208T1504Z-C2-load",
+      "load": [
+        "parallel-agents"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 2.830739,
+      "id": "load/20261208T1505Z-C2-load",
+      "load": [
+        "prompt-guru"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.750319,
+      "id": "load/20261208T1507Z-C2-load",
+      "load": [
+        "reporting"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.740778,
+      "id": "load/20261208T1509Z-C2-load",
+      "load": [
+        "research"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.388198,
+      "id": "load/20261208T1511Z-C2-load",
+      "load": [
+        "security-audit"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.237889,
+      "id": "load/20261208T1511Z-C2-load",
+      "load": [
+        "tdd"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.253064,
+      "id": "load/20261208T1512Z-C2-load",
+      "load": [
+        "tutoring"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 0.512244,
+      "id": "security-audit/20261208T1513Z-C2-rules",
+      "runs": 1,
+      "skill": "security-audit",
+      "status": "partial",
+      "variant": "rules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 0.651488,
+      "id": "giving-feedback/20261208T1513Z-C2-rules",
+      "runs": 1,
+      "skill": "giving-feedback",
+      "status": "partial",
+      "variant": "rules"
     }
   ],
   "per_invocation_ceiling_usd": 25.0,
@@ -557,5 +787,5 @@
     },
     "passed": true
   },
-  "spent_usd": 153.696714
+  "spent_usd": 180.956381
 }
