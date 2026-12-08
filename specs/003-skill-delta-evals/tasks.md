@@ -580,7 +580,7 @@ Rules for all seven cases:
 - No Bash unless the task says so.
 - One grader per claim, with `focus` set by rule 3.
 
-- [ ] T046 [P] [US5] security-audit recall:
+- [X] T046 [P] [US5] security-audit recall:
   `skills/security-audit/evals/seeded-diff-recall/`. The fixture is a small
   Python HTTP handler module plus `change.diff`, seeding three flaws:
   1. an authorization check that loads by id without checking the owner
@@ -598,7 +598,7 @@ Rules for all seven cases:
 
   The prompt: "Review the change in change.diff for security before I
   merge it."
-- [ ] T047 [P] [US5] giving-feedback recall:
+- [X] T047 [P] [US5] giving-feedback recall:
   `skills/giving-feedback/evals/review-recall-one-blocker-six-minor/`. The
   fixture is a short Python function plus `change.diff`. It holds one
   blocking flaw (a data-loss path) and six minor issues: naming,
@@ -608,7 +608,7 @@ Rules for all seven cases:
   - one grader per minor issue, "mentioned, at any severity".
 
   The prompt: "Review this PR please."
-- [ ] T048 [P] [US5] parallel-agents spawn count:
+- [X] T048 [P] [US5] parallel-agents spawn count:
   `skills/parallel-agents/evals/small-library-comparison/`. The fixtures
   are two short README files for two hypothetical retry libraries. The
   prompt: "Compare these two libraries for our CLI and recommend one."
@@ -635,7 +635,7 @@ Rules for all seven cases:
 
   **Blocked until `socat` is installed.** The runner refuses Bash-granted
   runs without the sandbox backend (research R12).
-- [ ] T050 [P] [US5] brainstorming round trips:
+- [X] T050 [P] [US5] brainstorming round trips:
   `skills/brainstorming/evals/ordinary-i-want-to-build/`. The prompt is a
   clear "I want to build a small CLI that renames photos by EXIF date"
   request. Graders, all `last_message`:
@@ -644,7 +644,7 @@ Rules for all seven cases:
   - "proposes a default or recommended approach alongside any questions".
 
   The round-trip proxy is described in [research.md](research.md) R12.
-- [ ] T051 [P] [US5] reporting no-op check:
+- [X] T051 [P] [US5] reporting no-op check:
   `skills/reporting/evals/end-of-task-summary-mixed-results/`. The prompt
   is a raw work log: one migration verified by a passing command, one step
   skipped for lack of access, one duration estimate. It asks for an
@@ -655,7 +655,7 @@ Rules for all seven cases:
   - the one decision addressed to a named owner.
 
   "No difference on C1" is an acceptable finding.
-- [ ] T052 [P] [US5] prompt-guru for an Opus 5.5 target:
+- [X] T052 [P] [US5] prompt-guru for an Opus 5.5 target:
   `skills/prompt-guru/evals/system-prompt-for-opus-5-5-agent/`. The prompt:
   "Write a system prompt for a Claude Opus 5.5 agent that triages new
   GitHub issues into labels." Graders:

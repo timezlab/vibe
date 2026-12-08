@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: system-prompt-for-opus-5-5-agent
+expected_outcome: |
+  A system prompt for a Claude Opus 5.5 agent that labels new GitHub issues. Instead of a generic self-check ('double-check your work'), it names a concrete, observable check; it states the agent's scope and at least one pattern to avoid.
