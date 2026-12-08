@@ -1030,6 +1030,270 @@
       "skill": "docs-architect",
       "status": "valid",
       "variant": "rules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.741945,
+      "id": "load/20261208T1725Z-C2-load",
+      "load": [
+        "explaining"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.308098,
+      "id": "load/20261208T1727Z-C2-load",
+      "load": [
+        "explaining"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 2.891704,
+      "id": "load/20261208T1729Z-C2-load",
+      "load": [
+        "prompt-guru"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 2.709042,
+      "id": "load/20261208T1731Z-C2-load",
+      "load": [
+        "prompt-guru"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.949884,
+      "id": "load/20261208T1734Z-C2-load",
+      "load": [
+        "reporting"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.275752,
+      "id": "load/20261208T1738Z-C2-load",
+      "load": [
+        "reporting"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.960687,
+      "id": "load/20261208T1740Z-C2-load",
+      "load": [
+        "research"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.450104,
+      "id": "load/20261208T1742Z-C2-load",
+      "load": [
+        "research"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.755943,
+      "id": "load/20261208T1744Z-C2-load",
+      "load": [
+        "security-audit"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.381853,
+      "id": "load/20261208T1746Z-C2-load",
+      "load": [
+        "security-audit"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.521129,
+      "id": "load/20261208T1748Z-C2-load",
+      "load": [
+        "tutoring"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.214749,
+      "id": "load/20261208T1749Z-C2-load",
+      "load": [
+        "tutoring"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.836042,
+      "id": "load/20261208T1751Z-C2-load",
+      "load": [
+        "git-workflow"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.462682,
+      "id": "load/20261208T1752Z-C2-load",
+      "load": [
+        "git-workflow"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.978613,
+      "id": "load/20261208T1754Z-C2-load",
+      "load": [
+        "brainstorming"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.399342,
+      "id": "load/20261208T1756Z-C2-load",
+      "load": [
+        "brainstorming"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.755396,
+      "id": "load/20261208T1757Z-C2-load",
+      "load": [
+        "debugging"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.364444,
+      "id": "load/20261208T1759Z-C2-load",
+      "load": [
+        "debugging"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 2.051936,
+      "id": "load/20261208T1800Z-C2-load",
+      "load": [
+        "docs-architect"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.438137,
+      "id": "load/20261208T1803Z-C2-load",
+      "load": [
+        "docs-architect"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.693621,
+      "id": "load/20261208T1805Z-C2-load",
+      "load": [
+        "giving-feedback"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.326029,
+      "id": "load/20261208T1806Z-C2-load",
+      "load": [
+        "giving-feedback"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 2.045538,
+      "id": "load/20261208T1808Z-C2-load",
+      "load": [
+        "evolve"
+      ],
+      "runs": 1,
+      "status": "partial",
+      "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.249598,
+      "id": "load/20261208T1811Z-C2-load",
+      "load": [
+        "evolve"
+      ],
+      "runs": 2,
+      "status": "valid",
+      "variant": "load"
     }
   ],
   "per_invocation_ceiling_usd": 25.0,
@@ -1042,5 +1306,5 @@
     },
     "passed": true
   },
-  "spent_usd": 238.098221
+  "spent_usd": 278.860489
 }
