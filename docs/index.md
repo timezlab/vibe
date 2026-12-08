@@ -28,7 +28,7 @@ Navigation only — content lives in the linked documents.
 - [0009 — Debugging/RCA harness](decisions/0009-adopt-a-debugging-rca-harness.md) — debugging floor rules + `debugging` skill + fresh-context `root-cause-analyst` lane; deliberately no hooks layer.
 - [0010 — Communication harness](decisions/0010-adopt-a-communication-harness.md) — *proposed*: `communication` rule floor + `explaining` / `reporting` / `giving-feedback` / `tutoring` skills; language-neutral bodies with per-language references; standards cited, never ported.
 - [0011 — Code-review lane built on giving-feedback](decisions/0011-add-a-code-review-lane-built-on-giving-feedback.md) — read-only `code-reviewer` agent preloading `giving-feedback`, `coding-style`, `git-workflow`; two finding classes, review pinned to base and head SHAs.
-- [0012 — Gate skill and rule behavior changes on eval comparisons](decisions/0012-gate-skill-behavior-changes-on-eval-comparisons.md) — *proposed*: a behavior change merges with a `compare` result from `claude plugin eval` plus the rules-variant wrapper; verdicts are read, not enforced in CI.
+- [0012 — Gate skill and rule behavior changes on eval comparisons](decisions/0012-gate-skill-behavior-changes-on-eval-comparisons.md) — a behavior change merges with a `compare` result from `claude plugin eval` plus the rules-variant wrapper; verdicts are read, not enforced in CI.
 
 ## Reference
 

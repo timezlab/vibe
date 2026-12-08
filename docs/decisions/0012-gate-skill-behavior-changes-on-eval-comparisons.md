@@ -1,6 +1,6 @@
 # Gate skill and rule behavior changes on eval comparisons
 
-**Status:** proposed
+**Status:** accepted
 **Date:** 2026-12-08
 **Deciders:** Liam Lee
 
