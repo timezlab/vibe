@@ -48,6 +48,7 @@ Don't update because time passed.
 - "Emphasis by position" lives here, not in `rules/common/communication.md` — it was observed in reports only.
 - The task-report row of the form table and rule 2 give one order: outcome, then decisions and requests, then what changed. A row that lists another order is a second instruction, and a model that follows the table literally puts the requests last.
 - A choice made where the instructions were silent, and that changes what the work does, is a request (rule 2), not a line under "what changed".
+- In an after-action review the changes stay in the fourth answer; the request line under the outcome points to them. Rule 2 alone sent Claude Sonnet 5.5 to list the changes above the first answer, which broke the four-question order (2026-12-08, §6).
 - SKILL.md body < 500 lines (currently ~85); all when-to-use information lives in the frontmatter `description`.
 - Boundaries stay one line each and name the sibling skill; root-cause work belongs to `debugging`, commit and pull-request text to `git-workflow`.
 
