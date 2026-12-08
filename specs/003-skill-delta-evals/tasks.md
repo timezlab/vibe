@@ -440,7 +440,7 @@ judge-mismatched pair refused with exit 5.
 
   Note both outcomes for the campaign summary (T055), then delete the
   branch.
-- [ ] T033 [US2] Add a "Changing a skill's behavior" section to
+- [X] T033 [US2] Add a "Changing a skill's behavior" section to
   `CONTRIBUTING.md`. It requires three things:
   - a `compare` result from a baseline on main against the branch, attached
     to the pull request;

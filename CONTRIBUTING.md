@@ -45,6 +45,38 @@ Validate before opening a PR:
 uvx --from 'skills-ref==0.1.1' agentskills validate skills/<skill-name>
 ```
 
+## Change a skill's behavior
+
+An edit that can change what an agent does with a skill — its `SKILL.md`,
+`references/`, or `description` — needs eval evidence in the pull request.
+A typo fix does not. The full procedure, including the paid steps and their
+budget, is in [evals/README.md](evals/README.md); command details are in the
+[CLI contract](specs/003-skill-delta-evals/contracts/cli.md).
+
+1. **A baseline on main, from the unchanged skill.** Use the skill's latest
+   batch under `skills/<skill>/evals/results/` when one exists.
+2. **No behavior case yet? Add one first.** In the same pull request, add
+   the case and record its before batch on the unchanged skill, then make
+   the edit. Today this applies to `git-workflow`, `debugging`, and
+   `research`.
+3. **Attach a comparison.** Run the same suite on your branch with the same
+   configuration, then compare the two batches:
+
+   ```bash
+   python3 evals/cli.py --campaign <id> --config C2 run <skill>
+   python3 evals/cli.py compare <skill>/<main-batch-id> <skill>/<branch-batch-id>
+   ```
+
+   Paste the verdicts into the pull request, or attach the file that
+   `--json <path>` writes. Exit 5 means the two batches differ in more than
+   the skill (judge, CLI version, configuration, or rules), so the verdicts
+   would not be about your edit: record the baseline on main again with
+   the current setup, then compare.
+4. **Leave `held_out` requests alone.** Never edit a request marked
+   `held_out` in `skills/<skill>/evals/load/requests.json` to raise a load
+   rate. Description edits are judged on those requests only, so editing
+   one turns the test set into training data.
+
 ## Add or update a rule pack
 
 Rules are the thin, always-on layer (format:
