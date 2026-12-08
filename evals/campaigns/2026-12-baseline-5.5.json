@@ -316,6 +316,33 @@
       "skill": "giving-feedback",
       "status": "failed",
       "variant": "norules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 6.192588,
+      "id": "giving-feedback/20261208T0611Z-C2-norules",
+      "runs": 2,
+      "skill": "giving-feedback",
+      "status": "valid",
+      "variant": "norules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 5.052361,
+      "id": "reporting/20261208T0611Z-C2-norules",
+      "runs": 2,
+      "skill": "reporting",
+      "status": "valid",
+      "variant": "norules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.980238,
+      "id": "tutoring/20261208T0611Z-C2-norules",
+      "runs": 2,
+      "skill": "tutoring",
+      "status": "valid",
+      "variant": "norules"
     }
   ],
   "per_invocation_ceiling_usd": 25.0,
@@ -328,5 +355,5 @@
     },
     "passed": true
   },
-  "spent_usd": 102.866807
+  "spent_usd": 116.091993
 }
