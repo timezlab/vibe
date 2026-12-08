@@ -417,16 +417,18 @@ The contributor procedure requires it for every behavior change to a skill.
 **Independent test**: SC-006, a throwaway edit compared against main, and a
 judge-mismatched pair refused with exit 5.
 
-- [ ] T030 [P] [US2] Write `tests/evals/test_compare.py` and see it fail. It
-  uses hand-made record fixtures in `tests/evals/fixtures/records/` and
-  covers:
+- [X] T030 [P] [US2] Write `tests/evals/test_compare.py` and see it fail. It
+  builds its records with `make_batch`/`make_run` from `test_records.py`
+  (one place for the record shape) instead of fixture files, and covers:
   - `compare <before> <after>` prints a verdict per (case, grader, arm,
     config);
   - `--json <path>` writes a `Comparison` record;
   - the command exits 5 and names `judge_model` for a judge mismatch, and
     likewise for each other field from T008;
-  - batch ids resolve from `skills/*/evals/results/`.
-- [ ] T031 [US2] Implement `compare` in `evals/cli.py` over
+  - batch ids resolve from `skills/*/evals/results/`; a bare id that more
+    than one skill has (one `run` gives five skills the same id) must be
+    written `<skill>/<batch-id>`.
+- [X] T031 [US2] Implement `compare` in `evals/cli.py` over
   `analysis.compare` (from T009) so that T030 passes.
 - [ ] T032 [US2] PAID (one C2 batch of reporting). Run the SC-006 check on a
   scratch branch that is never merged:

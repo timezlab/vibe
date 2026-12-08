@@ -41,7 +41,9 @@ SELFTEST_PLAN = (
     ("effort", "norules", CONFIGS["C2"], "none"),
     ("effort", "norules", CONFIGS["C3"], "none"),
 )
-NOT_YET = {"load": "T037-T045", "compare": "T030-T033"}
+NOT_YET = {"load": "T037-T045"}
+# Exit code when compare refuses two batches whose provenance differs (FR-011).
+COMPARE_MISMATCH_EXIT = 5
 
 
 class CliError(Exception):
@@ -590,9 +592,51 @@ def cmd_report(ctx: Context, args: argparse.Namespace) -> int:
     return 0
 
 
+def _resolve_batch(ctx: Context, ref: str) -> records.BatchRecord:
+    """A behavior batch from a record path, `<skill>/<batch-id>`, or a batch id only one skill has."""
+    path = Path(ref)
+    if ref.endswith(".json") and path.is_file():
+        candidates = [path]
+    else:
+        skill, _, batch_id = ref.rpartition("/")
+        candidates = sorted((ctx.repo / "skills").glob(f"{skill or '*'}/evals/results/{batch_id}.json"))
+    if not candidates:
+        raise CliError(f"no behavior batch {ref!r} under skills/*/evals/results/; pass "
+                       "<skill>/<batch-id> or the path of a record file")
+    if len(candidates) > 1:
+        # Batch ids repeat across skills: one `run` over five skills gives
+        # each the same id.
+        names = ", ".join(f"{found.parents[2].name}/{found.stem}" for found in candidates)
+        raise CliError(f"batch id {ref!r} matches more than one skill's batch ({names}); "
+                       "pass <skill>/<batch-id>")
+    record = records.read_record(candidates[0])
+    if not isinstance(record, records.BatchRecord):
+        raise CliError(f"{ref} is a load record; compare takes behavior batches")
+    return record
+
+
+def cmd_compare(ctx: Context, args: argparse.Namespace) -> int:
+    before, after = _resolve_batch(ctx, args.before), _resolve_batch(ctx, args.after)
+    comparison = analysis.compare(before, after)
+    if args.json is not None:
+        args.json.write_text(records.to_json(comparison), encoding="utf-8")
+    if comparison.mismatch:
+        _error(f"compare refused: {before.batch_id} and {after.batch_id} differ in "
+               f"{', '.join(comparison.mismatch)}; only the skill revision may differ (FR-011)")
+        return COMPARE_MISMATCH_EXIT
+    print(f"compare {after.skill} {after.config.id} ({after.config.model_id}, effort "
+          f"{after.config.effort}) {after.variant}: {before.batch_id} -> {after.batch_id}")
+    for verdict in comparison.verdicts:
+        print(f"  {verdict['case']}/{verdict['grader']}  {verdict['arm']}  "
+              f"{verdict['before']} -> {verdict['after']}  {verdict['verdict']}")
+    for arm, counts in comparison.summary.items():
+        print(f"summary {arm}: " + ", ".join(f"{name} {count}" for name, count in counts.items()))
+    return 0
+
+
 HANDLERS = {
     "selftest": cmd_selftest, "pilot": cmd_pilot, "budget": cmd_budget, "run": cmd_run,
-    "report": cmd_report, "calibrate": cmd_calibrate,
+    "report": cmd_report, "calibrate": cmd_calibrate, "compare": cmd_compare,
 }
 
 
@@ -627,6 +671,11 @@ def build_parser() -> argparse.ArgumentParser:
     report.add_argument("skills", nargs="*")
     calibrate = sub.add_parser("calibrate", help="check a case's graders against prepared replies")
     calibrate.add_argument("target", metavar="<skill>/<case>")
+    compare = sub.add_parser("compare", help="per-grader verdicts between two batches of one skill")
+    compare.add_argument("before", help="<skill>/<batch-id>, a batch id, or a record path")
+    compare.add_argument("after", help="<skill>/<batch-id>, a batch id, or a record path")
+    compare.add_argument("--json", type=Path, metavar="PATH",
+                         help="also write the comparison as JSON, for a pull request")
     for name, tasks in NOT_YET.items():
         sub.add_parser(name, help=f"not implemented yet ({tasks})")
     return parser

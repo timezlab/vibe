@@ -123,8 +123,11 @@ text the reply never had, so they are not evidence about the graders.
 
 ### `compare <before-batch> <after-batch>`
 
-Compares two behavior batches of the same skill. Batch ids are resolved under
-`skills/*/evals/results/`.
+Compares two behavior batches of the same skill. Each batch is named as
+`<skill>/<batch-id>`, as a bare batch id when only one skill has it, or as the
+path of a record file. Batch ids are resolved under `skills/*/evals/results/`;
+one `run` over several skills gives each the same id, so a shared bare id is
+refused with the matching `<skill>/<batch-id>` names (exit 1).
 
 - Prints a verdict per grader, per arm and per configuration, using the R10
   rule.
