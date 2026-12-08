@@ -18,6 +18,12 @@ def tree(root: Path) -> dict[str, bytes]:
     return {str(p.relative_to(root)): p.read_bytes() for p in sorted(root.rglob("*")) if p.is_file()}
 
 
+def without_records(files: dict[str, bytes]) -> dict[str, bytes]:
+    """A skill tree minus its record folders (results/, load/), which variants leave out."""
+    prefixes = tuple(f"evals/{folder}/" for folder in s.RECORD_DIRS)
+    return {k: v for k, v in files.items() if not k.startswith(prefixes)}
+
+
 def expected_rules_text(repo: Path) -> str:
     files = [repo / "rules" / "README.md", *sorted((repo / "rules" / "common").glob("*.md"))]
     blocks = [
@@ -50,8 +56,7 @@ def test_norules_variant_is_a_copy_named_after_the_skill(tmp_repo: Path, tmp_pat
     out = s.build_variant(skill, "norules", tmp_path / "v", repo_root=tmp_repo)
 
     assert out == tmp_path / "v" / "reporting"
-    source = {k: v for k, v in tree(skill).items() if not k.startswith("evals/results/")}
-    assert tree(out) == source
+    assert tree(out) == without_records(tree(skill))
 
 
 def test_rules_variant_appends_the_rules_to_each_case_yaml(tmp_repo: Path, tmp_path: Path) -> None:
@@ -59,7 +64,7 @@ def test_rules_variant_appends_the_rules_to_each_case_yaml(tmp_repo: Path, tmp_p
 
     out = s.build_variant(skill, "rules", tmp_path / "v", repo_root=tmp_repo)
 
-    source, built = tree(skill), tree(out)
+    source, built = without_records(tree(skill)), tree(out)
     assert built.keys() == source.keys()
     case_yamls = [k for k in source if k.endswith("/case.yaml")]
     assert len(case_yamls) == 2

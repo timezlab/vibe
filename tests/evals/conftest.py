@@ -92,14 +92,32 @@ def stub_claude(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> StubClaude:
     return stub
 
 
+# The tests name these cases. A case added to the real suite later must not
+# change what the fixture holds, so every other case folder is left out.
+FIXTURE_CASES = {
+    "reporting": ("after-action-review-upgrade-overrun", "task-report-unspecified-choices"),
+    "giving-feedback": ("confirm-repeated-bulk-price-update", "review-backup-script-single-copy"),
+}
+
+
+def _only_cases(evals_dir: Path, cases: tuple[str, ...]):
+    def ignore(folder: str, names: list[str]) -> set[str]:
+        skipped = {name for name in names if name == "results"}
+        if Path(folder) == evals_dir:
+            skipped |= {name for name in names
+                        if (evals_dir / name / "prompt.md").exists() and name not in cases}
+        return skipped
+    return ignore
+
+
 @pytest.fixture
 def tmp_repo(tmp_path: Path) -> Path:
     """A one-commit git repo: two skills with suites, the rules, the self-test, calibration."""
     repo = tmp_path / "repo"
     repo.mkdir()
-    for skill in ("reporting", "giving-feedback"):
+    for skill, cases in FIXTURE_CASES.items():
         shutil.copytree(REPO_ROOT / "skills" / skill, repo / "skills" / skill,
-                        ignore=shutil.ignore_patterns("results"))
+                        ignore=_only_cases(REPO_ROOT / "skills" / skill / "evals", cases))
     (repo / "rules" / "common").mkdir(parents=True)
     shutil.copy2(REPO_ROOT / "rules" / "README.md", repo / "rules" / "README.md")
     for rule in (REPO_ROOT / "rules" / "common").glob("*.md"):
