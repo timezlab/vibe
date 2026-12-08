@@ -18,7 +18,7 @@ Spec Kit generates the scaffolding; this reference governs what makes the conten
 A spec must answer the questions implementation would otherwise answer by accident. Before accepting a `spec.md` (generated or hand-written), check:
 
 - [ ] **Concrete scope** — not "improve UX" or "support auth"; named behaviors, endpoints, screens
-- [ ] **Observable acceptance criteria** — verifiable by reading code or running a command; each requirement names its trigger and its response (§4)
+- [ ] **Observable acceptance criteria** — verifiable by reading code or running a command; each requirement names its trigger and one response with one keyword: read every FR line for a second MUST, MUST NOT, SHOULD, or MAY, and split each line that has one (§4)
 - [ ] **Non-goals are non-empty** — even small features name 1–2 things deliberately not done; empty non-goals = unchecked scope creep
 - [ ] **Named users/callers/systems affected**
 - [ ] **Open questions separated from settled decisions** — no hidden policy inside code examples; a value the request did not give is marked or listed as an assumption (§4)
@@ -69,7 +69,7 @@ General rule: if the task could mean five things to five agents, it's a topic, n
 
 ### Requirement sentences: when, then what
 
-A requirement that names no trigger is the usual source of two readings ("the system locks the account" — after what, and for how long?). Give each functional requirement the clause order of EARS (Easy Approach to Requirements Syntax): the state and the trigger first, then one system and one observable response.
+A requirement that names no trigger is the usual source of two readings ("the system locks the account" — after what, and for how long?). Give each functional requirement the clause order of EARS (Easy Approach to Requirements Syntax): the state and the trigger first, then one system and one observable response. A second response is a second requirement, most often in unwanted-behaviour lines: "IF Redis is unreachable, THEN the API MUST fail the login with 503 and MUST NOT create a session" becomes two FR lines with the same condition, so each carries one keyword and gets its own check.
 
 | Pattern | Shape | Example |
 |---------|-------|---------|
@@ -90,7 +90,7 @@ MUST, SHOULD, and MAY carry their RFC 2119 meaning only in capitals (RFC 8174); 
 - **MUST / MUST NOT** — acceptance depends on it. Each one needs a check someone can run.
 - **SHOULD / SHOULD NOT** — expected, with a named case where doing otherwise is acceptable. A SHOULD with no stated exception is a MUST or an opinion; decide which.
 - **MAY** — permitted, not required. Use it only where a reader would otherwise assume the thing is forbidden or required.
-- One keyword per requirement, and none in narrative prose — capitals everywhere stop meaning anything.
+- One keyword per requirement line, and a repeated keyword counts: "MUST … and MUST NOT …" is two requirements, so split it as above. None in narrative prose — capitals everywhere stop meaning anything.
 
 A keyword marks how binding a requirement is; it does not make the requirement testable. The trigger, the threshold, and the handling of each edge case do that.
 

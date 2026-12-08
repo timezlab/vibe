@@ -1,5 +1,5 @@
 {
-  "confirmed_budget_usd": 240.0,
+  "confirmed_budget_usd": 285.0,
   "id": "2026-12-baseline-5.5",
   "invocations": [
     {
@@ -994,6 +994,42 @@
       "runs": 2,
       "status": "valid",
       "variant": "load"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 0.935347,
+      "id": "docs-architect/20261208T1712Z-C2-rules",
+      "runs": 1,
+      "skill": "docs-architect",
+      "status": "partial",
+      "variant": "rules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 1.992025,
+      "id": "docs-architect/20261208T1714Z-C2-rules",
+      "runs": 2,
+      "skill": "docs-architect",
+      "status": "valid",
+      "variant": "rules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 0.727847,
+      "id": "docs-architect/20261208T1718Z-C2-rules",
+      "runs": 1,
+      "skill": "docs-architect",
+      "status": "partial",
+      "variant": "rules"
+    },
+    {
+      "config": "C2",
+      "cost_usd": 2.455066,
+      "id": "docs-architect/20261208T1721Z-C2-rules",
+      "runs": 2,
+      "skill": "docs-architect",
+      "status": "valid",
+      "variant": "rules"
     }
   ],
   "per_invocation_ceiling_usd": 25.0,
@@ -1006,5 +1042,5 @@
     },
     "passed": true
   },
-  "spent_usd": 231.987935
+  "spent_usd": 238.098221
 }
