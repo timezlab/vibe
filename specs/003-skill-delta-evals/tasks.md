@@ -546,7 +546,7 @@ with rates split by `en`/`vi` and by all/held-out (spec Story 4).
     (contract rule 6).
   - For `brainstorming`, an ordinary "I want to build…" with a clear spec is
     a near-miss.
-- [ ] T043 [US4] Run `python3 evals/cli.py --dry-run load --all` and fix every
+- [X] T043 [US4] Run `python3 evals/cli.py --dry-run load --all` and fix every
   request set until it exits 0. This is free.
 - [ ] T044 [US4] PAID. Run
   `--campaign 2026-12-baseline-5.5 --config C2 load --all --runs 1` as the
