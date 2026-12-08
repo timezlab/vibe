@@ -142,7 +142,7 @@ def test_the_load_plugin_lists_every_skill_and_holds_one_case_per_request(tmp_re
 
     load_case = plugin / "evals" / "reporting--rp-01"
     prompt, body = s.parse_frontmatter((load_case / "prompt.md").read_text(encoding="utf-8"))
-    assert prompt == {"max_turns": 3, "allowed_tools": ["Read", "Glob", "Grep", "Skill"]}
+    assert prompt == {"max_turns": s.LOAD_MAX_TURNS, "allowed_tools": ["Read", "Glob", "Grep", "Skill"]}
     assert body.strip() == "Write the status update for task 1."
     case_yaml = (load_case / "case.yaml").read_text(encoding="utf-8")
     assert json.loads(case_yaml.splitlines()[-1][len("execution: "):]) == {

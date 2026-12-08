@@ -475,7 +475,10 @@ def revisions(repo_root: Path, skill_dir: Path) -> RevisionInfo:
 # (contracts/request-set.md); the runner cases built from it are temporary.
 
 LOAD_PLUGIN = "vibe"
-LOAD_MAX_TURNS = 3
+# A model that loads the skill keeps working; at 3 turns 26 of 64 pilot runs
+# stopped at the limit, and the runner does not grade a run it stopped
+# (T044 pilot, 2026-12-08). Completed runs used at most 7.
+LOAD_MAX_TURNS = 10
 LOAD_ALLOWED_TOOLS = ("Read", "Glob", "Grep", "Skill")
 LOAD_LANGS = ("en", "vi")
 LOAD_EXPECTS = ("load", "no-load")

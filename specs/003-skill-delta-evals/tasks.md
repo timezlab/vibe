@@ -506,7 +506,7 @@ with rates split by `en`/`vi` and by all/held-out (spec Story 4).
   - `build_load_plugin()` gives a temporary directory `vibe/` containing:
     - `.claude-plugin/plugin.json` with `{"name": "vibe"}`;
     - `skills/<16 names>/`, copies without `evals/`;
-    - one case per request: `max_turns: 3`,
+    - one case per request: `max_turns: 10`,
       `allowed_tools: [Read, Glob, Grep, Skill]`, the rules
       `append_system_prompt`, and a `tool_used` grader with
       `input_match: "vibe:<skill>"`, `arm: both`, and `min: 1` or

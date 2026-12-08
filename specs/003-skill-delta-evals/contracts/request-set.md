@@ -61,7 +61,7 @@ skill, it is committed, and it is the canonical source. The runner cases that
 
 The generated case has:
 
-- `prompt.md`: `max_turns: 3`, `allowed_tools: [Read, Glob, Grep, Skill]`,
+- `prompt.md`: `max_turns: 10`, `allowed_tools: [Read, Glob, Grep, Skill]`,
   and the body set to `text`.
 - `case.yaml`: `execution.append_system_prompt` set to the rules text
   (research R3).

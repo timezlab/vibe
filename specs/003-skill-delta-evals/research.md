@@ -229,7 +229,7 @@ recorded number.
     - `min: 1` for should-load requests;
     - `min: 0`, `max: 0` for should-not-load requests.
 - Every request runs with the rules appended (R3), `--ablation none`,
-  `allowed_tools: [Read, Glob, Grep, Skill]` and `max_turns: 3`.
+  `allowed_tools: [Read, Glob, Grep, Skill]` and `max_turns: 10`.
 - The wrapper splits the aggregate back into one load record per skill.
 
 **Rationale.**
@@ -237,9 +237,15 @@ recorded number.
 - The same sandbox and cost accounting apply as for behavior evals.
 - `arm: both` keeps the Skill grader scored. Verified: without it the
   grader would be display-only under ablation.
-- Inferred: three turns let the model look around before deciding, which
+- Inferred: a few turns let the model look around before deciding, which
   matches real sessions better than skill-creator's "kill at the first tool
   call".
+- Measured (T044 pilot, 2026-12-08): the first limit, 3 turns, was too low.
+  A model that loads the skill keeps working, and 26 of 64 runs stopped at
+  the limit. The runner does not grade a run it stopped, so the invocation
+  failed. Completed runs used at most 7 turns; the limit is now 10. A run
+  cost about USD 0.10 whatever its turn count, so the limit barely moves
+  the cost.
 
 **Recorded limitation.** In the eval, skills are listed as `vibe:<name>`. A
 real repo session lists them without the prefix.
