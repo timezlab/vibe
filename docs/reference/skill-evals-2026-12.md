@@ -12,7 +12,7 @@
    - Trên C2 và C3, skill làm tụt AAR 01 (thứ tự bốn câu hỏi) từ 3/3 xuống 0/3.
    - Xoá đoạn After-action review không làm AAR 01 hồi lại (T032), nên nguyên nhân nằm ở phần khác của skill.
 3. **Chưa thấy recall giảm như bản review nghi ngờ.** Với security-audit và giving-feedback trên C2, arm có skill và arm không có skill cho kết quả như nhau.
-4. **prompt-guru có cả mặt được lẫn mặt mất.** Skill thêm bước kiểm tra cụ thể (1/3 → 3/3), nhưng cũng chèn câu tự kiểm chung chung: số run không có câu đó giảm từ 3/3 xuống 1/3. Đây đúng là điểm mục 2.5 của bản review định sửa.
+4. **prompt-guru: chưa thấy lỗi nào cần sửa.** Skill thêm bước kiểm tra chạy được (1/3 → 3/3). Bản đầu của báo cáo này ghi rằng skill còn chèn câu tự kiểm chung chung (3/3 → 1/3); đó là grader báo sai. Regex khớp ở phần ghi chú sau prompt, nơi model nói đã bỏ câu "verify your work"; hai system prompt bị đánh trượt không chứa câu đó. Grader đã được sửa để chỉ chấm file prompt (đính chính 2026-12-08). Vì vậy, phần nguyên tắc 9 trong mục 2.5 của bản review chưa có bằng chứng ủng hộ.
 5. **Load: ba skill gần như không được nạp với request tiếng Anh.** tdd, coding-style và parallel-agents có should-load bằng 0,00 trên phần held-out; security-audit 0,33. Trên held-out, không skill nào bị nạp nhầm.
 6. **Rules không làm tụt grader nào và làm tăng 5 grader:** docs-architect 1, explaining 2, reporting 2. Đổi lại, mỗi run một lượt tốn thêm khoảng 7.050 token context.
 7. **Ở 3 run, luật R10 có thể bắt nhầm nhiễu.** Trong T032, arm rules không thấy skill mà vẫn ra một verdict "regressed". Khi đọc verdict của arm có skill, đối chiếu với arm rules.
@@ -335,7 +335,7 @@ Record: [20261208T1529Z-C1-rules](../../skills/reporting/evals/results/20261208T
    </details>
 7. **prompt-guru viết prompt cho target Opus 5.5** (C2):
    - Skill tăng bước kiểm tra cụ thể (1/3 → 3/3).
-   - Nhưng số run không có câu tự kiểm chung chung giảm từ 3/3 xuống 1/3.
+   - Grader 01 ghi 3/3 → 1/3, nhưng đó là báo sai: hai run trượt chỉ nhắc cụm "verify your work" trong ghi chú để nói đã bỏ nó, system prompt không chứa nó. Sau campaign, case được sửa để ghi prompt vào `system-prompt.md` và cả ba grader chấm file đó; record dưới đây đo bằng grader cũ ([TD-011](../tech-debt.md#td-011-prompt-guru-has-no-baseline-for-its-corrected-case)).
    - Grader về phạm vi và mẫu cần tránh qua 3/3 ở cả hai arm.
 
    Record: [20261208T1520Z-C2-rules](../../skills/prompt-guru/evals/results/20261208T1520Z-C2-rules.json)

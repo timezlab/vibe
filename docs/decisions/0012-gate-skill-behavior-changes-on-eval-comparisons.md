@@ -102,3 +102,13 @@ The runner can load project instructions or unprefixed project skills
 (TD-005, TD-007); a model release changes the cost of a batch enough to
 make comparisons rare; three runs prove too noisy to decide merges; or
 gating CI on scores becomes affordable and stable.
+
+## Correction (2026-12-08)
+
+The fourth point under Context is wrong. The prompt-guru grader that
+seemed to find generic self-check wording matched the notes after the
+prompt, where the reply said it had left such a line out; the prompts
+held none. The decision stands. The error is one more reason to read a
+surprising verdict against the text the judge saw before acting on it
+([skill-evals-2026-12](../reference/skill-evals-2026-12.md), TD-011 in
+[tech-debt](../tech-debt.md)).

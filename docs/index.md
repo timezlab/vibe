@@ -39,4 +39,4 @@ Navigation only — content lives in the linked documents.
 
 ## Debt
 
-- [tech-debt.md](tech-debt.md) — flat, grep-able debt log (TD-001 to TD-010).
+- [tech-debt.md](tech-debt.md) — flat, grep-able debt log (TD-001 to TD-011).

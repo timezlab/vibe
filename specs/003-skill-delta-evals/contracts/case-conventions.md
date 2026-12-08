@@ -30,7 +30,12 @@ skills/<skill>/evals/<case>/
      prerequisite.
    *Checked for `tool_used` and `file_exists` graders.*
 3. **Focus.** `last_message` unless the criterion concerns process; process
-   criteria use `trace`. *Reviewed.*
+   criteria use `trace`. A criterion about an artifact the task produces (a
+   report, a spec, a prompt) has the case write it to a file and reads that
+   file (`{source: file, path}`), for `regex` graders too: the reply around
+   an artifact can quote what the artifact avoids (prompt-guru, 2026-12-08),
+   and a trace costs several times as much (reporting, docs-architect).
+   *Reviewed.*
 4. **Substance, not wording (FR-017).**
    - A grader never needs a specific label when the same meaning can be
      written another way: "under must-fix" becomes "presented as blocking".

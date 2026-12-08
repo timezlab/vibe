@@ -85,3 +85,10 @@ Entry schema — copy for each new item:
 - **Why deferred:** rewording the grader changes the case revision and voids its recorded baselines on C1, C2, and C3.
 - **Trigger to fix:** the next re-baseline of reporting, or before a Phase 2 reporting change is judged on AAR 02.
 - **Created:** 2026-12-08
+
+## TD-011: prompt-guru has no baseline for its corrected case
+- **Where:** `skills/prompt-guru/evals/system-prompt-for-opus-5-5-agent/`; record `skills/prompt-guru/evals/results/20261208T1520Z-C2-rules.json`
+- **Symptom:** the record was graded with a regex over the whole reply, which failed two runs whose notes said they had left out "verify your work". The case now writes the prompt to `system-prompt.md` and all three graders read that file, so the record no longer matches the case and `compare` refuses it (exit 5).
+- **Why deferred:** no prompt-guru change is proposed on the evidence so far, and a C2 rules batch spends quota.
+- **Trigger to fix:** before a prompt-guru change is judged: record a C2 rules baseline of the corrected case from the unchanged skill.
+- **Created:** 2026-12-08
